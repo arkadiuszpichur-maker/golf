@@ -115,6 +115,9 @@ label.f input,label.f select,textarea,.inp{border:1px solid var(--line);backgrou
 .gb{display:inline-flex;align-items:center;justify-content:center;min-width:2.3em;height:1.9em;border-radius:6px;color:#fff;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.05rem;padding:0 .3em}
 .gb.g0{background:var(--g0)}.gb.g1{background:var(--g1)}.gb.g2{background:var(--g2)}.gb.g3{background:var(--g3)}.gb.g4{background:var(--g4)}
 .entry{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.shots .penrow{display:flex;align-items:center;gap:10px;padding:3px 10px;color:var(--over);font-size:.88rem;font-weight:600}
+.shots .penrow .i{min-width:1.4em;font-weight:800}
+.gb.pk{background:var(--over);color:#fff}
 .entry .lbl{font-size:.8rem;color:var(--muted);margin:6px 0 4px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--line);background:var(--surface2);border-radius:20px;padding:7px 12px;font-weight:500;font-size:.95rem}
@@ -245,7 +248,6 @@ svg.trend{width:100%;height:auto;display:block}
 .rc-big{display:flex;align-items:baseline;gap:10px;margin:4px 0 8px}.rc-big span{font-size:3.4rem;font-weight:700;line-height:1}.rc-big em{font-style:normal;font-size:1.2rem;font-weight:600}
 .rc-chips{display:flex;flex-wrap:wrap;gap:6px}.rc-chips span{background:var(--surface2);border-radius:8px;padding:4px 9px;font-size:.8rem;color:var(--muted)}.rc-chips b{color:var(--ink)}
 .rc-chips .cneg{background:color-mix(in srgb,var(--over) 12%,transparent)}.rc-chips .cneg b{color:var(--over)}
-.rc-bil{margin-top:10px;font-size:.88rem;color:var(--muted)}.rc-bil b{font-size:1.1rem}
 .rc-rings{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .cring{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.72rem;color:var(--muted);text-align:center}.cring b{color:var(--ink);font-size:.78rem;font-weight:600}
 .cring.cnum>div{height:66px;display:flex;align-items:center;font-size:1.9rem;font-weight:700;color:var(--ink)}
@@ -265,6 +267,23 @@ svg.trend{width:100%;height:auto;display:block}
 .cbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,1.2fr) 48px;gap:8px;align-items:center;font-size:.86rem;margin:5px 0}.cbar small{color:var(--muted)}.cbar>b{text-align:right}
 .ctrack{height:10px;border-radius:5px;background:var(--surface2);overflow:hidden}.ctrack span{display:block;height:100%;border-radius:5px}.ctrack .cn{background:var(--over)}.ctrack .cp{background:var(--under)}
 @media (max-width:760px){.rc-top,.rc-cols{grid-template-columns:1fr}.rc-rings{grid-template-columns:repeat(3,1fr)}.rc-strip{grid-template-columns:repeat(9,minmax(0,1fr))!important}.rc-key{margin-left:0}}
+.rc-head{margin-bottom:8px}.rc-course{font-size:1.6rem;font-weight:700;line-height:1.15}.rc-date{font-size:1rem;color:var(--muted);margin-top:2px}
+.cinfo{cursor:help}.cinfo i{font-style:normal;display:inline-flex;width:15px;height:15px;border-radius:50%;border:1px solid var(--muted);align-items:center;justify-content:center;font-size:.62rem;margin-left:2px;vertical-align:1px}
+.cring{cursor:pointer;border-radius:10px;padding:4px 2px;transition:background .15s}.cring:hover,.cring.on{background:var(--surface2)}
+.rc-ri{margin-top:8px;min-height:46px;background:var(--surface2);border-radius:8px;padding:8px 12px;font-size:.86rem;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.rc-ri>b{margin-right:4px}.rc-ri .pos b{color:var(--under)}.rc-ri .neg b{color:var(--over)}.rc-ri .pos,.rc-ri .neg{font-weight:400;color:var(--muted)}
+.rc-scbtn{margin-top:16px}.rc-big-btn{min-width:min(100%,440px);padding:13px 22px;font-size:.95rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-width:1.5px}
+.rc-sc{margin-top:10px}.rc-sc .scroll{margin-top:0}
+.rc-bil{font-size:.95rem;color:var(--muted);margin-bottom:10px}.rc-bil b{font-size:1.6rem}
+.sc-h{display:none}
+@media (min-width:900px){.rc-sc .sc-v{display:none}.rc-sc .sc-h{display:block}}
+table.sch th{text-align:left;padding:8px 10px;background:var(--surface2);font-weight:600;color:var(--muted);white-space:nowrap;position:sticky;left:0}
+table.sch td{text-align:center;padding:7px 4px;min-width:30px}table.sch td.scs{background:var(--surface2);font-weight:700;min-width:64px;white-space:nowrap}
+table.sch tr.schd td{font-weight:600;border-bottom:1.5px solid var(--line)}table.sch tr.schd td.scs{font-size:.8rem}
+.rc-h3{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rc-pickbtns{display:flex;gap:8px;text-transform:none;letter-spacing:0;font-weight:500}.rc-pick{font-weight:700;min-width:340px;padding:11px 20px;font-size:.95rem;border-width:1.5px}.rc-pick.rc-all{min-width:200px}
+.rc-picklist{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface2)}
+.rc-worst b.neg{font-weight:700}
 .rc-com{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;background:var(--surface2);border-radius:10px;padding:12px 14px}
 .rc-com ul{margin:0;padding-left:1.1rem;font-size:.9rem;line-height:1.5}.rc-com li{margin:3px 0}
 .rc-types{display:flex;flex-wrap:wrap;gap:6px}.rc-types small{color:var(--muted)}
@@ -288,7 +307,7 @@ html.hub #app>h2{display:none}
 html.hub header.top{display:none}
 /* sekcje jako białe karty (h3 + treść do następnego h3 opakowuje hubKarty()) */
 html.hub section.hcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(15,23,42,.04)}
-html.hub section.hcard>h3:first-child{margin:0 0 10px;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--txt2)}
+html.hub section.hcard>h3:first-child{margin:0 0 12px;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--txt2)}
 html.hub h3{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--txt2)}
 html.hub .hcard .panel{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:none}
 html.hub .panel{border-radius:12px;border-color:var(--line)}
@@ -329,6 +348,8 @@ html.hub .gb{border-radius:6px;font-weight:700;font-size:.85rem}
 html.hub .tag{background:#fef3c7;color:#b45309}
 html.hub .hcard>.rcard{border:0;padding:0;background:transparent}
 html.hub .rc-big span{letter-spacing:-.01em}
+html.hub .rc-pick{border-color:var(--acc);color:var(--acc);background:#fff}html.hub .rc-pick:hover{background:var(--acc-bg)}
+html.hub .rc-big-btn{border-color:var(--acc);color:var(--acc);background:#fff}html.hub .rc-big-btn:hover{background:var(--acc-bg)}
 /* tabele jak w Majątku */
 html.hub table{font-size:.88rem}
 html.hub th{background:#f8fafc;color:var(--txt2);font-weight:600;font-size:.78rem}
@@ -441,7 +462,9 @@ const SEED_COURSES=[
   {"id":"belek-carya","name":"Carya Golf Club","city":"Belek (Turcja)","n":18,"pars":[4,3,4,4,4,3,5,3,4,5,4,5,4,3,5,4,4,4],"si":[16,12,8,4,6,10,2,14,18,5,1,13,9,17,11,15,3,7],"verified":false,"tees":[{"id":"e-carya-bk","name":"Czarne","g":"M","cr":74.9,"slope":145,"len":6605,"holes":18,"lens":[391,209,416,368,364,177,553,172,383,496,343,498,373,157,494,395,406,410]},{"id":"e-carya-wh","name":"Białe","g":"M","cr":72.3,"slope":136,"len":6149,"holes":18,"lens":[370,181,387,349,337,150,465,156,362,475,334,475,353,142,460,385,378,390]},{"id":"e-carya-ye","name":"Żółte","g":"M","cr":70.4,"slope":130,"len":5750,"holes":18,"lens":[348,161,349,332,325,134,442,135,342,462,315,463,328,127,445,333,366,343]},{"id":"e-carya-yek","name":"Żółte","g":"K","cr":73.9,"slope":133,"len":5750,"holes":18,"lens":[348,161,349,332,325,134,442,135,342,462,315,463,328,127,445,333,366,343]},{"id":"e-carya-rdk","name":"Czerwone","g":"K","cr":71.0,"slope":127,"len":4862,"holes":18,"lens":[305,112,303,280,279,85,412,119,289,394,273,386,280,109,374,260,297,305]}]},
   {"id":"belek-national","name":"National Golf Club","city":"Belek (Turcja)","n":18,"pars":[5,3,4,5,3,4,4,4,4,4,3,5,4,5,5,3,4,4],"si":[7,17,9,3,15,13,1,11,5,14,18,4,10,2,8,16,6,12],"verified":false,"tees":[{"id":"e-nat-bk","name":"Czarne","g":"M","cr":75.9,"slope":150,"len":6558,"holes":18,"lens":[535,144,378,519,166,330,396,382,412,344,156,464,390,478,482,191,367,339]},{"id":"e-nat-wh","name":"Białe","g":"M","cr":72.8,"slope":143,"len":6086,"holes":18},{"id":"e-nat-ye","name":"Żółte","g":"M","cr":70.7,"slope":132,"len":5611,"holes":18},{"id":"e-nat-rdk","name":"Czerwone","g":"K","cr":73.3,"slope":130,"len":5120,"holes":18}]},
   {"id":"belek-montgomerie","name":"Montgomerie Maxx Royal","city":"Belek (Turcja)","n":18,"pars":[5,3,4,5,3,4,4,3,4,4,5,4,5,3,4,3,4,5],"si":[7,17,13,9,11,1,5,15,3,16,10,2,8,14,6,18,12,4],"verified":false,"tees":[{"id":"e-mont-bk","name":"Czarne","g":"M","cr":74.3,"slope":143,"len":6522,"holes":18,"lens":[522,148,367,527,205,441,420,166,408,331,521,448,516,161,308,165,358,510]},{"id":"e-mont-sv","name":"Srebrne (≈ białe)","g":"M","cr":70.9,"slope":136,"len":5862,"holes":18,"lens":[470,131,307,459,185,378,401,146,369,291,477,398,463,137,278,157,330,485]},{"id":"e-mont-gd","name":"Złote (≈ żółte)","g":"M","cr":69.4,"slope":125,"len":5527,"holes":18,"lens":[443,131,285,428,154,355,383,146,349,268,458,377,444,137,278,135,307,449]},{"id":"e-mont-gdk","name":"Złote (≈ żółte)","g":"K","cr":74.5,"slope":142,"len":5527,"holes":18,"lens":[443,131,285,428,154,355,383,146,349,268,458,377,444,137,278,135,307,449]},{"id":"e-mont-rdk","name":"Czerwone","g":"K","cr":70.9,"slope":139,"len":4922,"holes":18,"lens":[410,107,253,378,88,336,321,121,321,246,428,340,421,119,235,109,286,403]}]},
-  {"id":"belek-sultan","name":"Antalya GC – PGA Sultan","city":"Belek (Turcja)","n":18,"pars":[4,3,5,4,4,3,5,3,4,4,4,4,4,4,4,5,3,4],"si":[5,17,15,1,7,11,3,13,9,16,12,2,10,4,14,6,18,8],"verified":false,"tees":[{"id":"e-sul-bk","name":"Czarne","g":"M","cr":73.9,"slope":142,"len":6477,"holes":18,"lens":[407,154,485,420,340,219,492,186,328,360,366,433,401,372,392,539,174,403]},{"id":"e-sul-gd","name":"Złote (≈ żółte)","g":"M","cr":71.4,"slope":135,"len":5958,"holes":18,"lens":[369,139,472,400,326,205,456,174,304,329,343,422,356,326,367,444,136,386]},{"id":"e-sul-whk","name":"Białe","g":"K","cr":75.2,"slope":142,"len":5575,"holes":18,"lens":[347,122,449,379,305,187,439,161,279,307,308,390,332,295,339,433,132,362]},{"id":"e-sul-rdk","name":"Czerwone","g":"K","cr":71.9,"slope":130,"len":5003,"holes":18,"lens":[303,100,430,335,285,166,411,134,237,283,276,362,300,270,293,366,110,335]}]}
+  {"id":"belek-sultan","name":"Antalya GC – PGA Sultan","city":"Belek (Turcja)","n":18,"pars":[4,3,5,4,4,3,5,3,4,4,4,4,4,4,4,5,3,4],"si":[5,17,15,1,7,11,3,13,9,16,12,2,10,4,14,6,18,8],"verified":false,"tees":[{"id":"e-sul-bk","name":"Czarne","g":"M","cr":73.9,"slope":142,"len":6477,"holes":18,"lens":[407,154,485,420,340,219,492,186,328,360,366,433,401,372,392,539,174,403]},{"id":"e-sul-gd","name":"Złote (≈ żółte)","g":"M","cr":71.4,"slope":135,"len":5958,"holes":18,"lens":[369,139,472,400,326,205,456,174,304,329,343,422,356,326,367,444,136,386]},{"id":"e-sul-whk","name":"Białe","g":"K","cr":75.2,"slope":142,"len":5575,"holes":18,"lens":[347,122,449,379,305,187,439,161,279,307,308,390,332,295,339,433,132,362]},{"id":"e-sul-rdk","name":"Czerwone","g":"K","cr":71.9,"slope":130,"len":5003,"holes":18,"lens":[303,100,430,335,285,166,411,134,237,283,276,362,300,270,293,366,110,335]}]},
+  {"id":"belek-cullinan-aspendos","name":"Cullinan Links – Aspendos","city":"Belek (Turcja)","n":18,"pars":[4,4,3,4,5,4,3,4,5,4,5,4,3,4,4,4,3,5],"si":[4,16,18,12,8,2,14,6,10,11,9,5,13,7,1,3,15,17],"verified":false,"note":"Karta klubu 2026 (tee A/B/C/D = białe M, żółte M, żółte K, czerwone K); do potwierdzenia z kartą na miejscu","tees":[{"id":"e-cula-wh","name":"Białe","g":"M","cr":70.5,"slope":130,"len":5807,"holes":18,"lens":[396,290,124,298,429,341,110,365,447,358,478,360,152,312,346,415,139,447]},{"id":"e-cula-ye","name":"Żółte","g":"M","cr":68.1,"slope":118,"len":5332,"holes":18,"lens":[366,251,104,280,410,323,95,337,420,294,447,336,144,285,320,377,117,426]},{"id":"e-cula-yek","name":"Żółte","g":"K","cr":73.5,"slope":129,"len":5332,"holes":18,"lens":[366,251,104,280,410,323,95,337,420,294,447,336,144,285,320,377,117,426]},{"id":"e-cula-rdk","name":"Czerwone","g":"K","cr":70.2,"slope":124,"len":4808,"holes":18,"lens":[334,223,86,255,382,310,74,309,382,266,392,311,118,250,295,350,99,372]}]},
+  {"id":"belek-cullinan-olympos","name":"Cullinan Links – Olympos","city":"Belek (Turcja)","n":18,"pars":[4,3,5,3,5,4,5,3,4,4,3,4,4,4,3,5,3,5],"si":[3,13,9,11,7,1,17,15,5,4,10,14,6,16,18,2,12,8],"verified":false,"note":"Karta klubu 2026 (tee A/B/C/D = białe M, żółte M, żółte K, czerwone K); żółte: suma dołków 1-9 = 2753, na karcie 2745 – sprawdzić na miejscu","tees":[{"id":"e-culo-wh","name":"Białe","g":"M","cr":69.6,"slope":122,"len":5391,"holes":18,"lens":[393,156,515,130,424,376,453,141,327,312,140,258,295,290,123,436,136,486]},{"id":"e-culo-ye","name":"Żółte","g":"M","cr":67.3,"slope":120,"len":5029,"holes":18,"lens":[369,135,497,123,417,345,429,123,315,302,126,248,265,254,111,411,110,449]},{"id":"e-culo-yek","name":"Żółte","g":"K","cr":73.0,"slope":126,"len":5029,"holes":18,"lens":[369,135,497,123,417,345,429,123,315,302,126,248,265,254,111,411,110,449]},{"id":"e-culo-rdk","name":"Czerwone","g":"K","cr":69.9,"slope":117,"len":4431,"holes":18,"lens":[345,106,467,99,350,320,379,92,280,288,117,212,188,229,99,367,90,403]}]}
 ];
 function normalize(s){
   if(!s.players){
@@ -758,6 +781,12 @@ let toastT;function toast(m){let t=$('.toast');if(!t){t=document.createElement('
 
 /* ---------- round entry ---------- */
 function curRound(){return ui.rid?S.rounds[ui.rid]:null}
+/* kara przypisana do uderzenia (golf-v13): s.pen = kary po tym uderzeniu (1–2); h.pen = suma (zgodność wstecz).
+   Stare rundy: tylko h.pen – nadwyżkę ponad sumę z uderzeń pokazujemy jako karę bez przypisania. */
+const shotPenSum=h=>h.shots.reduce((a,s)=>a+(s.pen||0),0);
+const penLoose=h=>Math.max(0,(h.pen||0)-shotPenSum(h));
+function setShotPen(h,i,v){const s=h.shots[i];if(!s)return 0;v=Math.max(0,Math.min(2,v));const dd=v-(s.pen||0);if(!dd)return 0;if(v)s.pen=v;else delete s.pen;h.pen=Math.max(0,(h.pen||0)+dd);return dd}
+function dropShotPen(h,s){if(s&&s.pen)h.pen=Math.max(0,(h.pen||0)-s.pen)}
 function defaultNext(r,h){
   const sh=h.shots;const last=sh[sh.length-1];
   if(last&&last.g===4&&roleOf(last.t)!=='putt'&&typeById(last.t)){const nx={t:last.t,c:last.c,cMan:true};if(last.m){nx.m=last.m;nx.mSrc='est'}return nx}
@@ -808,7 +837,7 @@ function renderRound(){
     return `<button data-act="goHole" data-i="${i}" aria-current="${i===ui.hole}" class="${d==null?'':d<0?'u':d>0?'o':''}" aria-label="Dołek ${hh.no}">${hh.no}<b>${s?s.strokes:'·'}</b></button>`}).join('');
   const shots=h.shots.map((s,i)=>`<li><button class="shot ${ui.sel===i?'sel':''}" data-act="selShot" data-i="${i}">
       <span class="i">${i+1}</span><span class="t">${esc(typeName(s.t))} <span class="muted">· ${esc(clubLabel(s.c))}${roleOf(s.t)==='putt'&&puttSteps(s)!=null?' · '+fmtSt(puttSteps(s)):''}${s.m!=null?' · '+s.m+' m':''}${(()=>{const c=critFor({t:s.t,st:puttSteps(s),c:s.c,dyn:s.dyn})[s.g];return c?', '+esc(c.charAt(0).toLowerCase()+c.slice(1)):''})()}</span>${s.n?` <span class="muted small">– ${esc(s.n)}</span>`:''}</span>
-      <span class="gb g${s.g}">${SYM[s.g]}</span></button></li>`).join('');
+      <span class="gb g${s.g}">${SYM[s.g]}</span></button></li>${s.pen?`<li class="penrow"><span class="i">K</span><span>kara +${s.pen} <span class="muted small">po uderzeniu ${i+1}</span></span></li>`:''}`).join('')+(penLoose(h)?`<li class="penrow"><span class="i">K</span><span>kara +${penLoose(h)} <span class="muted small">bez przypisania do uderzenia</span></span></li>`:'');
   const d=st?st.strokes-h.par:null;
   return `
   <div class="row" style="justify-content:space-between;margin-top:10px">
@@ -828,7 +857,7 @@ function renderRound(){
     ${h.shots.length&&ui.sel==null?'<p class="muted small" style="margin:0 0 8px">Dotknij uderzenia na liście, żeby je poprawić lub usunąć.</p>':''}
     <div class="row">
       ${h.shots.length?`<button class="btn" data-act="undoShot">↶ Usuń ostatnie uderzenie</button>`:''}
-      <button class="btn" data-act="pen" data-d="1">+1 kara</button>
+      <button class="btn" data-act="pen" data-d="1">${h.shots.length?`Kara +1 po uderzeniu ${ui.sel!=null?ui.sel+1:h.shots.length}`:'+1 kara'}</button>
       ${h.pen?`<button class="btn ghost" data-act="pen" data-d="-1">Kary: ${h.pen} (cofnij)</button>`:''}
     </div>
     <details class="more"${!h.shots.length&&h.ms?' open':''}><summary>Tylko wynik, bez uderzeń</summary>
@@ -853,6 +882,8 @@ function renderRound(){
     <div class="clubs">${clubsFor(cur.t).concat(cur.c&&clubById(cur.c)&&!clubsFor(cur.t).some(c=>c.id===cur.c)?[clubById(cur.c)]:[]).map(c=>`<button class="chip" data-act="setClub" data-c="${esc(c.id)}" aria-pressed="${cur.c===c.id}" title="${esc(c.name||c.short)}">${esc(c.short)}${c.name?`<small>${esc(c.name)}</small>`:''}</button>`).join('')}</div>
     ${roleOf(cur.t)==='putt'?`<div class="lbl">Odległość: <b>${cur.st!=null?fmtSt(cur.st)+' <span class="muted">('+esc(bucketLabelOf(bucketFor(cur.st)))+')</span>':'wybierz liczbę kroków'}</b></div>
     <div class="steps">${[0.5,...Array.from({length:25},(_,i)=>i+1)].map(v=>`<button class="chip" data-act="setSteps" data-v="${v}" aria-pressed="${cur.st===v}">${v===0.5?'½':v}</button>`).join('')}<button class="chip" data-act="steps25" aria-pressed="${!!(ui.over25||cur.st>25)}">25+</button></div>${(ui.over25||cur.st>25)?`<input class="inp" style="margin-top:6px;width:100%" type="number" min="26" step="1" inputmode="numeric" data-act="stepsIn" placeholder="liczba kroków, powyżej 25" aria-label="Liczba kroków powyżej 25" value="${cur.st>25?cur.st:''}">`:''}`:''}
+    ${roleOf(cur.t)!=='putt'||(editing&&editing.pen)?`<div class="lbl">Kara po tym uderzeniu <span class="muted">(woda, aut, piłka nie do gry)</span></div>
+    <div class="chips penchips">${[0,1,2].map(v=>`<button class="chip" data-act="shotPen" data-v="${v}" aria-pressed="${((editing?editing.pen:ui.draft.pen)||0)===v}">${v?'Kara +'+v:'Bez kary'}</button>`).join('')}</div>`:''}
     <div class="lbl">Ocena ${editing?'':'– dotknięcie zapisuje uderzenie'}</div>
     <div class="grades">${SYM.map((s,i)=>`<button class="grade g${i}" data-act="grade" data-g="${i}" aria-pressed="${cur.g===i}" ${gradeAllowed(cur,i)?'':'disabled style="opacity:.22"'}><span class="s">${s}</span><span class="c">${esc(critFor(cur)[i]||'')}</span></button>`).join('')}</div>
     ${editing?`<label class="f" style="margin-top:8px">Notatka<input class="inp" data-act="note" value="${esc(editing.n||'')}" placeholder="np. pull, wiatr, zła stopa"></label>`:''}
@@ -901,6 +932,32 @@ function holeSummary(r,h,hsr){
     ${h.par>=4&&!h.fir?`<div class="lbl" style="margin-top:10px">Zaznacz FIR, żeby karta była kompletna:</div><div class="chips firrow">${[['hit','Trafiony'],['L','Lewo'],['R','Prawo'],['S','Krótko']].map(([k,l])=>`<button class="chip" data-act="fir" data-k="${k}">${l}</button>`).join('')}</div>`:h.par>=4?`<p class="muted small" style="margin:8px 0 0">FIR: ${firT[h.fir]}</p>`:''}
   </div>`;
 }
+function scTable(r){
+  const t=roundTotals(r),sr=strokesRecv(r),hasP=!!(sr&&sr.recv);
+  const Y='<span class="pos">✓</span>',N='<span class="neg">✗</span>';
+  const mark=(s,par)=>{const d=s-par;return `<span class="scm ${d<=-2?'eagle':d===-1?'birdie':d===1?'bogey':d>=2?'dbl':''}">${s}</span>`};
+  const ptsOf=(h,st)=>hasP?Math.max(0,2+h.par+sr.recv[r.holes.indexOf(h)]-st.strokes):null;
+  const rowsFor=hs=>hs.map(h=>{const st=holeStats(h);
+    return `<tr><td>${h.no}</td><td>${h.par}</td><td class="muted">${h.si||''}</td><td>${st?mark(st.strokes,h.par):''}</td><td>${st&&st.putts!=null?st.putts:''}</td>
+      <td>${h.par<4?'':h.fir==='hit'?Y:h.fir?`<span class="neg">${{L:'←',R:'→',S:'↓'}[h.fir]}</span>`:(st?'·':'')}</td><td>${st&&st.gir!=null?(st.gir?Y:N):''}</td><td>${st&&st.ud!=null?(st.ud?Y:N):''}</td><td>${st&&st.ss!=null?(st.ss?Y:N):''}</td>${hasP?`<td>${st?ptsOf(h,st):''}</td>`:''}</tr>`}).join('');
+  const sub=(label,hs)=>{let par=0,s=0,pu=0,fi=0,fh=0,gi=0,gh=0,pt=0,n=0;
+    hs.forEach(h=>{par+=h.par;const st=holeStats(h);if(!st)return;n++;s+=st.strokes;pu+=st.putts||0;if(h.par>=4&&h.fir){fh++;if(h.fir==='hit')fi++}if(st.gir!=null){gh++;if(st.gir)gi++}if(hasP)pt+=ptsOf(h,st)});
+    return `<tr class="grp"><td>${label}</td><td>${par}</td><td></td><td>${n?s:''}</td><td>${n?pu:''}</td><td>${fh?fi+'/'+fh:''}</td><td>${gh?gi+'/'+gh:''}</td><td>${(()=>{let a=0,b=0;hs.forEach(h=>{const q=holeStats(h);if(q&&q.ud!=null){b++;if(q.ud)a++}});return b?a+'/'+b:''})()}</td><td>${(()=>{let a=0,b=0;hs.forEach(h=>{const q=holeStats(h);if(q&&q.ss!=null){b++;if(q.ss)a++}});return b?a+'/'+b:''})()}</td>${hasP?`<td>${n?pt:''}</td>`:''}</tr>`};
+  const fr=r.holes.filter(h=>h.no<=9),bk=r.holes.filter(h=>h.no>9);
+  let body='';if(fr.length)body+=rowsFor(fr)+sub('Pierwsza 9',fr);if(bk.length)body+=rowsFor(bk)+sub('Druga 9',bk);if(fr.length&&bk.length)body+=sub('Razem',r.holes);
+  return `<div class="scroll sc-v" ><table class="card"><thead><tr><th>Dołek</th><th>Par</th><th>SI</th><th>Wynik</th><th>Putty</th><th>FIR</th><th>GIR</th><th>U&amp;D</th><th>Sand</th>${hasP?'<th>Pkt</th>':''}</tr></thead><tbody>${body}</tbody></table></div>${(()=>{const cols=[];const add=(hs,lab)=>{hs.forEach(h=>cols.push({h}));cols.push({sum:lab,hs})};
+  if(fr.length)add(fr,'Pierwsza 9');if(bk.length)add(bk,'Druga 9');if(fr.length&&bk.length)cols.push({sum:'Razem',hs:r.holes,tot:1});
+  const agg=(hs,f)=>{let a=0,b=0;hs.forEach(h=>{const q=holeStats(h);const v=f(h,q);if(v==null)return;b++;if(v)a++});return b?a+'/'+b:''};
+  const rowsH=[['Dołek',c=>c.h?`<b>${c.h.no}</b>`:c.sum],['Par',c=>c.h?c.h.par:c.hs.reduce((a,h)=>a+h.par,0)],['SI',c=>c.h?`<span class="muted">${c.h.si||''}</span>`:''],
+    ['Wynik',c=>{if(c.h){const q=holeStats(c.h);return q?mark(q.strokes,c.h.par):''}const q=c.hs.map(holeStats).filter(Boolean);return q.length?`<b>${q.reduce((a,x)=>a+x.strokes,0)}</b>`:''}],
+    ['Putty',c=>{if(c.h){const q=holeStats(c.h);return q&&q.putts!=null?q.putts:''}return c.hs.map(holeStats).filter(Boolean).reduce((a,x)=>a+(x.putts||0),0)}],
+    ['FIR',c=>c.h?(c.h.par<4?'':c.h.fir==='hit'?Y:c.h.fir?`<span class="neg">${{L:'←',R:'→',S:'↓'}[c.h.fir]}</span>`:(holeStats(c.h)?'·':'')):agg(c.hs,h=>h.par>=4&&h.fir?h.fir==='hit':null)],
+    ['GIR',c=>{if(c.h){const q=holeStats(c.h);return q&&q.gir!=null?(q.gir?Y:N):''}return agg(c.hs,(h,q)=>q&&q.gir!=null?q.gir:null)}],
+    ['U&amp;D',c=>{if(c.h){const q=holeStats(c.h);return q&&q.ud!=null?(q.ud?Y:N):''}return agg(c.hs,(h,q)=>q&&q.ud!=null?q.ud:null)}],
+    ['Sand',c=>{if(c.h){const q=holeStats(c.h);return q&&q.ss!=null?(q.ss?Y:N):''}return agg(c.hs,(h,q)=>q&&q.ss!=null?q.ss:null)}]];
+  if(hasP)rowsH.push(['Pkt',c=>{if(c.h){const q=holeStats(c.h);return q?ptsOf(c.h,q):''}return c.hs.reduce((a,h)=>{const q=holeStats(h);return a+(q?ptsOf(h,q):0)},0)}]);
+  return `<div class="scroll sc-h"><table class="card sch"><tbody>${rowsH.map(([l,f],i)=>`<tr${i===0?' class="schd"':''}><th>${l}</th>${cols.map(c=>`<td class="${c.h?'':'scs'}">${f(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`})()}
+  <p class="muted small">Koło – birdie, podwójne koło – eagle, kwadrat – bogey, podwójny kwadrat – double bogey i gorzej. FIR: ← → ↓ – pudło w lewo, w prawo, krótko; · – nie zaznaczono. U&amp;D (up &amp; down) – chip lub pitch, a potem piłka w dołku w sumie w 2 uderzeniach, niezależnie od wyniku. Sand (sand save) – to samo od pierwszego uderzenia z bunkra przy greenie; bunkier liczy się tylko tutaj, nie w U&amp;D. Scrambling – par lub lepiej na dołku bez GIR.</p>`}
 function renderScorecard(r){
   const t=roundTotals(r),sr=strokesRecv(r),hasP=!!(sr&&sr.recv);const pl=S.settings.players.find(p=>p.id===roundPlayer(r));
   const Y='<span class="pos">✓</span>',N='<span class="neg">✗</span>';
@@ -912,8 +969,6 @@ function renderScorecard(r){
   const sub=(label,hs)=>{let par=0,s=0,pu=0,fi=0,fh=0,gi=0,gh=0,pt=0,n=0;
     hs.forEach(h=>{par+=h.par;const st=holeStats(h);if(!st)return;n++;s+=st.strokes;pu+=st.putts||0;if(h.par>=4&&h.fir){fh++;if(h.fir==='hit')fi++}if(st.gir!=null){gh++;if(st.gir)gi++}if(hasP)pt+=ptsOf(h,st)});
     return `<tr class="grp"><td>${label}</td><td>${par}</td><td></td><td>${n?s:''}</td><td>${n?pu:''}</td><td>${fh?fi+'/'+fh:''}</td><td>${gh?gi+'/'+gh:''}</td><td>${(()=>{let a=0,b=0;hs.forEach(h=>{const q=holeStats(h);if(q&&q.ud!=null){b++;if(q.ud)a++}});return b?a+'/'+b:''})()}</td><td>${(()=>{let a=0,b=0;hs.forEach(h=>{const q=holeStats(h);if(q&&q.ss!=null){b++;if(q.ss)a++}});return b?a+'/'+b:''})()}</td>${hasP?`<td>${n?pt:''}</td>`:''}</tr>`};
-  const fr=r.holes.filter(h=>h.no<=9),bk=r.holes.filter(h=>h.no>9);
-  let body='';if(fr.length)body+=rowsFor(fr)+sub('Out',fr);if(bk.length)body+=rowsFor(bk)+sub('In',bk);if(fr.length&&bk.length)body+=sub('Razem',r.holes);
   const k=(l,v)=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`;
   return `<div class="row" style="justify-content:space-between;margin-top:10px"><button class="btn ghost" data-act="hideCard">← Wróć do rundy</button><button class="btn ghost" data-act="closeRound">Lista rund</button></div>
   <h2 style="margin-bottom:2px">Karta wyników <span class="tag">${esc(statusLabel(r))}</span></h2>
@@ -923,8 +978,7 @@ function renderScorecard(r){
     ${k('FIR',t.firH?`${t.fir}/${t.firH}`:'–')}${k('GIR',t.girH?`${t.gir}/${t.girH}`:'–')}${k('putty',t.puttH?t.putts:'–')}
     ${k('sand save',t.sandH?`${t.sandS}/${t.sandH}`:'–')}${k('up &amp; down',t.udH?`${t.ud}/${t.udH}`:'–')}${k('scrambling',t.scrH?`${t.scr}/${t.scrH}`:'–')}${t.pen?k('kary',t.pen):''}${t.diff!=null?k('różnica wyniku',fmt0(t.diff)):''}
   </div>
-  <div class="scroll" style="margin-top:12px"><table class="card"><thead><tr><th>Dołek</th><th>Par</th><th>SI</th><th>Wynik</th><th>Putty</th><th>FIR</th><th>GIR</th><th>U&amp;D</th><th>Sand</th>${hasP?'<th>Pkt</th>':''}</tr></thead><tbody>${body}</tbody></table></div>
-  <p class="muted small">Koło – birdie, podwójne koło – eagle, kwadrat – bogey, podwójny kwadrat – double bogey i gorzej. FIR: ← → ↓ – pudło w lewo, w prawo, krótko; · – nie zaznaczono. U&amp;D (up &amp; down) – chip lub pitch, a potem piłka w dołku w sumie w 2 uderzeniach, niezależnie od wyniku. Sand (sand save) – to samo od pierwszego uderzenia z bunkra przy greenie; bunkier liczy się tylko tutaj, nie w U&amp;D. Scrambling – par lub lepiej na dołku bez GIR.</p>
+  ${scTable(r)}
   ${(()=>{const stt=rStatus(r);if(stt==='done')return `<p class="small" style="margin-top:10px"><span class="tag">zakończona</span> Runda jest w statystykach.${r.doneAt?' Potwierdzona '+esc(r.doneAt)+'.':''} <button class="btn ghost small" data-act="reopenRound">Cofnij zakończenie</button></p>`;
     const miss=missingNos(r.holes);
     return `<div class="panel flowp"><b>${stt==='shots'?'Runda przerwana':'Runda w toku'}</b>
@@ -1241,48 +1295,63 @@ function trendSvg(pts){
 function cRing(a,b,lab){const p=b?a/b:null,c=2*Math.PI*26;
   return `<div class="cring"><svg viewBox="0 0 64 64" width="66" height="66" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--surface2)" stroke-width="7"/>${p?`<circle cx="32" cy="32" r="26" fill="none" stroke="var(--green)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(p*c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 32 32)"/>`:''}<text x="32" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${p==null?'–':Math.round(p*100)+'%'}</text></svg><b>${lab}</b><span>${b?a+'/'+b:'brak'}</span></div>`}
 function holeCls(d){return d<=-1?'hb':d===0?'hp':d===1?'h1':d===2?'h2':'h3'}
+function rcInfo(r){const hs=r.holes.map(h=>({h,s:holeStats(h)})).filter(x=>x.s);const L=a=>a.length?a.map(x=>x.h.no).join(', '):'–';
+  const part=(lab,a,cls)=>`<span class="${cls||''}">${lab} (${a.length}): <b>${L(a)}</b></span>`;
+  const f4=hs.filter(x=>x.h.par>=4&&x.h.fir);const g=hs.filter(x=>x.s.gir!=null),u=hs.filter(x=>x.s.ud!=null),ss=hs.filter(x=>x.s.ss!=null),sc=hs.filter(x=>x.s.gir===false);
+  const pu=n=>hs.filter(x=>x.s.putts!=null&&(n===3?x.s.putts>=3:x.s.putts===n));
+  return {fir:`<b>FIR</b>${part('fairway',f4.filter(x=>x.h.fir==='hit'),'pos')}${part('lewo',f4.filter(x=>x.h.fir==='L'),'neg')}${part('prawo',f4.filter(x=>x.h.fir==='R'),'neg')}${part('krótko',f4.filter(x=>x.h.fir==='S'),'neg')}`,
+    gir:`<b>GIR</b>${part('trafione',g.filter(x=>x.s.gir),'pos')}${part('nietrafione',g.filter(x=>!x.s.gir),'neg')}`,
+    ud:`<b>Up &amp; down</b>${part('udane',u.filter(x=>x.s.ud),'pos')}${part('nieudane',u.filter(x=>!x.s.ud),'neg')}`,
+    ss:`<b>Sand save</b>${part('udane',ss.filter(x=>x.s.ss),'pos')}${part('nieudane',ss.filter(x=>!x.s.ss),'neg')}`,
+    scr:`<b>Scrambling</b> <small class="muted">(dołki bez GIR)</small>${part('par lub lepiej',sc.filter(x=>x.s.strokes<=x.h.par),'pos')}${part('powyżej par',sc.filter(x=>x.s.strokes>x.h.par),'neg')}`,
+    putt:`<b>Putty</b>${part('1 putt',pu(1),'pos')}${part('2 putty',pu(2))}${part('3 i więcej',pu(3),'neg')}${part('bez putta',pu(0))}`}}
 function roundCard(r){
   const t=roundTotals(r),V=P().values,dist=[0,0,0,0,0],bt={};let n=0,bs=0;
   r.holes.forEach(h=>h.shots.forEach(x=>{n++;dist[x.g]++;bs+=V[x.g];const e=bt[x.t]||(bt[x.t]={n:0,sum:0});e.n++;e.sum+=V[x.g]}));
-  const d=t.strokes-t.par;
-  const chips=[t.pts!=null?['Stableford netto',t.pts]:null,['Stableford brutto',t.ptsG],t.ch!=null?['CH',t.ch+(t.approx?'≈':'')]:null,t.net!=null?['netto',t.net]:null,t.diff!=null?['różnica wyniku',fmt0(t.diff)]:null].filter(Boolean);
+  const d=t.strokes-t.par;const info=rcInfo(r);
+  const chips=[t.pts!=null?['Stableford netto',t.pts,'']:null,['Stableford brutto',t.ptsG,''],t.ch!=null?['Handicap gry',t.ch+(t.approx?'≈':''),'Course handicap wg WHS: HI × slope / 113 + (CR − par) – liczba uderzeń, które dostajesz na tym polu i tee']:null,t.net!=null?['Wynik netto',t.net,'Wynik brutto minus handicap gry']:null,t.diff!=null?['Wynik do HCP (WHS)',fmt0(t.diff),'Score differential wg WHS: (113 / slope) × (wynik skorygowany − CR). Handicap Index to średnia 8 najlepszych z 20 ostatnich. Wartość wyższa od Twojego HI = runda słabsza od Twojego poziomu']:null].filter(Boolean);
   const hs=r.holes.map(h=>({h,s:holeStats(h)}));
   const half=f=>hs.filter(x=>x.s&&f(x.h)).reduce((a,x)=>[a[0]+x.s.strokes,a[1]+x.h.par],[0,0]);
   const out=half(h=>h.no<=9),inn=half(h=>h.no>9);
-  const strip=hs.map(({h,s})=>{if(!s)return `<div class="ch"><span>${h.no}</span><b class="hx">–</b><small>p${h.par}</small></div>`;const dd=s.strokes-h.par;
-    return `<div class="ch" title="Dołek ${h.no}, par ${h.par}: ${s.strokes} (${fmtPar(dd)})${h.pen?', kary '+h.pen:''}${s.putts!=null?', putty '+s.putts:''}"><span>${h.no}</span><b class="${holeCls(dd)}">${s.strokes}</b><small>p${h.par}${h.pen?' <i class="cpen">K</i>':''}</small></div>`}).join('');
+  const strip=hs.map(({h,s})=>{if(!s)return `<div class="ch"><span>${h.no}</span><b class="hx">–</b><small>PAR ${h.par}</small></div>`;const dd=s.strokes-h.par;
+    return `<div class="ch" title="Dołek ${h.no}, par ${h.par}: ${s.strokes} (${fmtPar(dd)})${h.pen?', kary '+h.pen:''}${s.putts!=null?', putty '+s.putts:''}"><span>${h.no}</span><b class="${holeCls(dd)}">${s.strokes}</b><small>PAR ${h.par}${h.pen?' <i class="cpen">K</i>':''}</small></div>`}).join('');
   const L=Object.entries(bt).map(([k,e])=>({k,...e}));
   const neg=L.filter(x=>x.sum<0).sort((a,b)=>a.sum-b.sum).slice(0,5),pos=L.filter(x=>x.sum>0).sort((a,b)=>b.sum-a.sum).slice(0,3);
   const mx=Math.max(0.5,...L.map(x=>Math.abs(x.sum)));
   const bar=(x,cls)=>`<div class="cbar"><span>${esc(typeName(x.k))} <small>(${x.n})</small></span><span class="ctrack"><span class="${cls}" style="width:${Math.abs(x.sum)/mx*100}%"></span></span><b class="${x.sum>0?'pos':'neg'}">${fmt(x.sum,1)}</b></div>`;
-  const worstH=hs.filter(x=>x.s).map(x=>({no:x.h.no,d:x.s.strokes-x.h.par})).sort((a,b)=>b.d-a.d).filter(x=>x.d>=2).slice(0,3);
+  const worstH=hs.filter(x=>x.s).map(x=>({no:x.h.no,par:x.h.par,d:x.s.strokes-x.h.par})).sort((a,b)=>b.d-a.d||a.no-b.no).filter(x=>x.d>=2).slice(0,3);
+  const ring=(k,a,b,lab)=>`<div class="cring" data-ri="${k}" tabindex="0">${cRing(a,b,lab).replace(/^<div class="cring">|<\/div>$/g,'')}</div>`;
   return `<div class="rcard">
+  <div class="rc-head"><div class="rc-course">${esc(r.course||'Bez nazwy')}</div><div class="rc-date">${esc(r.date)}${r.tee&&r.tee.name?' · tee '+esc(r.tee.name):''}${t.played<r.holes.length?` · ${t.played}/${r.holes.length} doł.`:''}</div></div>
   <div class="rc-top">
     <div class="rc-score">
-      <div class="rc-meta">${esc(r.date)} · ${esc(r.course||'Bez nazwy')}${r.tee&&r.tee.name?' · '+esc(r.tee.name):''}${t.played<r.holes.length?` · ${t.played}/${r.holes.length} doł.`:''}</div>
       <div class="rc-big"><span>${t.played?t.strokes:'–'}</span><em class="${d<0?'pos':d>0?'neg':''}">${t.played?fmtPar(d):''}</em></div>
-      <div class="rc-chips">${chips.map(([l,v])=>`<span>${l} <b>${v}</b></span>`).join('')}<span class="${t.pen?'cneg':''}">kary <b>${t.pen}</b></span></div>
-      ${n?`<div class="rc-bil">Bilans ocen <b class="${bs>0?'pos':bs<0?'neg':''}">${fmt(bs,1)}</b> · ocenionych uderzeń ${n}</div>`:''}
+      <div class="rc-chips">${chips.map(([l,v,ti])=>`<span${ti?` title="${esc(ti)}" class="cinfo"`:''}>${l} <b>${v}</b>${ti?' <i>?</i>':''}</span>`).join('')}<span class="${t.pen?'cneg':''}">kary <b>${t.pen}</b></span></div>
     </div>
-    <div class="rc-rings">${cRing(t.fir,t.firH,'FIR')}${cRing(t.gir,t.girH,'GIR')}${cRing(t.ud,t.udH,'Up &amp; down')}${cRing(t.sandS,t.sandH,'Sand save')}${cRing(t.scr,t.scrH,'Scrambling')}
-      <div class="cring cnum"><div>${t.puttH?t.putts:'–'}</div><b>Putty</b><span>${t.puttH&&t.puttH!==t.played?'na '+t.puttH+' doł.':t.puttH?(t.putts/t.puttH).toFixed(2).replace('.',',')+' / doł.':''}</span></div></div>
+    <div><div class="rc-rings">${ring('fir',t.fir,t.firH,'FIR')}${ring('gir',t.gir,t.girH,'GIR')}${ring('ud',t.ud,t.udH,'Up &amp; down')}${ring('ss',t.sandS,t.sandH,'Sand save')}${ring('scr',t.scr,t.scrH,'Scrambling')}
+      <div class="cring cnum" data-ri="putt" tabindex="0"><div>${t.puttH?t.putts:'–'}</div><b>Putty</b><span>${t.puttH&&t.puttH!==t.played?'na '+t.puttH+' doł.':t.puttH?(t.putts/t.puttH).toFixed(2).replace('.',',')+' / doł.':''}</span></div></div>
+      <div class="rc-ri" aria-live="polite"><span class="muted">Najedź na wskaźnik (na telefonie dotknij), aby zobaczyć dołki.</span></div>
+      ${Object.entries(info).map(([k,v])=>`<template data-ri-t="${k}">${v}</template>`).join('')}</div>
   </div>
   <div class="rc-sec"><div class="rc-h">Dołek po dołku</div>
     <div class="rc-strip" style="grid-template-columns:repeat(${r.holes.length},minmax(0,1fr))">${strip}</div>
-    <div class="rc-leg">${out[1]?`<span>OUT <b>${out[0]}</b> (${fmtPar(out[0]-out[1])})</span>`:''}${inn[1]?`<span>IN <b>${inn[0]}</b> (${fmtPar(inn[0]-inn[1])})</span>`:''}${worstH.length?`<span>najdroższe: ${worstH.map(x=>'#'+x.no+' ('+fmtPar(x.d)+')').join(', ')}</span>`:''}
+    <div class="rc-leg">${out[1]?`<span>Pierwsza 9: <b>${out[0]}</b> (${fmtPar(out[0]-out[1])})</span>`:''}${inn[1]?`<span>Druga 9: <b>${inn[0]}</b> (${fmtPar(inn[0]-inn[1])})</span>`:''}${worstH.length?`<span class="rc-worst">Najgorsze dołki: ${worstH.map(x=>`<b>#${x.no}</b> PAR ${x.par} <b class="neg">(${fmtPar(x.d)})</b>`).join(', ')}</span>`:''}
       <span class="rc-key"><i class="hb"></i>birdie+ <i class="hp"></i>par <i class="h1"></i>bogey <i class="h2"></i>double <i class="h3"></i>triple+</span></div>
   </div>
-  ${n?`<div class="rc-cols">
-    <div class="rc-sec"><div class="rc-h">Rozkład ocen</div>${distBar(dist)}
-      <div class="rc-dist">${dist.map((x,i)=>`<span><span class="gb g${i}">${SYM[i]}</span><b>${x}</b><small>${pct(x,n)}</small></span>`).join('')}</div></div>
-    <div class="rc-sec"><div class="rc-h">Gdzie uciekło najwięcej</div>${neg.length?neg.map(x=>bar(x,'cn')).join(''):'<p class="muted small">Żaden rodzaj uderzenia nie ma ujemnego bilansu.</p>'}
-      ${pos.length?`<div class="rc-h" style="margin-top:12px">Na plus</div>${pos.map(x=>bar(x,'cp')).join('')}`:''}</div>
-  </div>`:'<p class="muted small">Runda bez zapisanych uderzeń – tylko wyniki dołków.</p>'}
+  <div class="rc-scbtn"><button class="btn rc-big-btn" data-act="toggleSC" aria-expanded="${!!ui.sc}">Szczegółowa karta wyników ${ui.sc?'▲':'▼'}</button></div>
+  ${ui.sc?`<div class="rc-sc" id="rcSC">${scTable(r)}</div>`:''}
+  ${n?`<div class="rc-sec"><div class="rc-h">Bilans ocen</div>
+    <div class="rc-bil"><b class="${bs>0?'pos':bs<0?'neg':''}">${fmt(bs,1)}</b> <span>· ocenionych uderzeń ${n}</span></div>
+    <div class="rc-cols">
+      <div><div class="rc-h">Rozkład ocen</div>${distBar(dist)}
+        <div class="rc-dist">${dist.map((x,i)=>`<span><span class="gb g${i}">${SYM[i]}</span><b>${x}</b><small>${pct(x,n)}</small></span>`).join('')}</div></div>
+      <div><div class="rc-h">Gdzie uciekło najwięcej</div>${neg.length?neg.map(x=>bar(x,'cn')).join(''):'<p class="muted small">Żaden rodzaj uderzenia nie ma ujemnego bilansu.</p>'}
+        ${pos.length?`<div class="rc-h" style="margin-top:12px">Na plus</div>${pos.map(x=>bar(x,'cp')).join('')}`:''}</div>
+    </div></div>`:'<p class="muted small">Runda bez zapisanych uderzeń – tylko wyniki dołków.</p>'}
   ${n?roundComment(r):''}
   ${n?`<div class="rc-sec"><div class="rc-h">Rodzaje uderzeń – kliknij, aby zobaczyć dołki i oceny</div>
     <div class="rc-types">${Object.keys(bt).sort((a,b)=>bt[a].sum-bt[b].sum).map(k=>`<button class="chip" data-act="cardType" data-t="${esc(k)}" aria-pressed="${ui.cardType===k}">${esc(typeName(k))} <b class="${bt[k].sum>0?'pos':bt[k].sum<0?'neg':''}">${fmt(bt[k].sum,1)}</b> <small>(${bt[k].n})</small></button>`).join('')}</div>
     ${ui.cardType&&bt[ui.cardType]?typeShots(r,ui.cardType):''}</div>`:''}
-  ${ui.view==='analysis'?`<div class="row" style="margin-top:12px"><button class="btn" data-act="openCard" data-id="${r._src||r.id}">Karta wyników</button></div>`:''}
 </div>`}
 function typeShots(r,k){const rows=[];r.holes.forEach(h=>h.shots.forEach((x,i)=>{if(x.t!==k)return;const cr=critFor(x)[x.g]||'';
   rows.push(`<tr><td>#${h.no} <small class="muted">par ${h.par}</small></td><td>${i+1}.</td><td>${esc(clubShort(x.c))}</td><td>${roleOf(x.t)==='putt'?(puttSteps(x)!=null?fmtSt(puttSteps(x)):'–'):(x.m!=null?x.m+' m':'–')}</td><td><span class="gb g${x.g}">${SYM[x.g]}</span></td><td class="crit">${esc(cr)}${x.n?` <span class="muted">· ${esc(x.n)}</span>`:''}</td></tr>`)}));
@@ -1308,28 +1377,30 @@ function roundComment(r){const t=roundTotals(r),V=P().values,bt={};
   const three=r.holes.filter(h=>h.shots.filter(x=>roleOf(x.t)==='putt').length>=3).map(h=>'#'+h.no);if(three.length)bad.push(`${three.length} × trzy putty lub więcej (${three.join(', ')}).`);
   const penH=r.holes.filter(h=>h.pen).map(h=>'#'+h.no+(h.pen>1?' ('+h.pen+')':''));if(penH.length)bad.push(`Kary: ${t.pen} (${penH.join(', ')}).`);
   if(!good.length&&!bad.length)return '';
-  return `<div class="rc-sec rc-com"><div><div class="rc-h">Co zagrało</div><ul>${good.slice(0,3).map(x=>`<li>${x}</li>`).join('')||'<li class="muted">Brak wyraźnych plusów.</li>'}</ul></div>
+  return `<div class="rc-sec rc-com"><div><div class="rc-h">Najlepsze elementy</div><ul>${good.slice(0,3).map(x=>`<li>${x}</li>`).join('')||'<li class="muted">Brak wyraźnych plusów.</li>'}</ul></div>
     <div><div class="rc-h">Do poprawy</div><ul>${bad.slice(0,4).map(x=>`<li>${x}</li>`).join('')||'<li class="muted">Brak wyraźnych strat.</li>'}</ul></div>
     <p class="muted small" style="grid-column:1/-1;margin:0">Komentarz automatyczny, z liczb tej rundy.</p></div>`}
 /* prezentacja dołków: kolejne uderzenia z odległością do flagi i długością */
 function holeFlow(r){return `<div class="hflow">${r.holes.map(h=>{const s=holeStats(h);if(!s)return '';const dd=s.strokes-h.par;
-  const sh=h.shots.map((x,i)=>{const nx=h.shots[i+1];const pt=roleOf(x.t)==='putt';let before=pt?(puttSteps(x)!=null?fmtSt(puttSteps(x)):'–'):(x.m!=null?x.m+' m':'–');
-    let res='';if(!pt&&x.m!=null){if(nx&&roleOf(nx.t)!=='putt'&&nx.m!=null)res=x.m-nx.m<5?`<span class="neg">bez postępu</span>, zostaje ${nx.m} m`:`≈ ${x.m-nx.m} m, zostaje ${nx.m} m`;else if(nx&&roleOf(nx.t)==='putt')res=`na green${puttSteps(nx)!=null?', '+fmtSt(puttSteps(nx))+' do flagi':''}`;else if(!nx&&h.done)res='do dołka'}
+  const sh=h.shots.map((x,i)=>{const nx=h.shots[i+1];const pt=roleOf(x.t)==='putt';const mm=x.m!=null?x.m:(i===0&&h.len?h.len:null);let before=pt?(puttSteps(x)!=null?fmtSt(puttSteps(x)):''):(mm!=null?mm+' m':'');
+    let res='';if(!pt&&mm!=null){if(nx&&roleOf(nx.t)!=='putt'&&nx.m!=null)res=mm-nx.m<5?`<span class="neg">bez postępu</span>, zostaje ${nx.m} m`:`≈ ${mm-nx.m} m, zostaje ${nx.m} m`;else if(nx&&roleOf(nx.t)==='putt')res=`na green${puttSteps(nx)!=null?', '+fmtSt(puttSteps(nx))+' do flagi':''}`;else if(!nx&&h.done)res='do dołka'}
     if(pt)res=i===h.shots.length-1&&h.done?'trafiony':(nx&&puttSteps(nx)!=null?`zostaje ${fmtSt(puttSteps(nx))}`:'');
-    return `<li><span class="gb g${x.g}">${SYM[x.g]}</span><div><b>${esc(typeName(x.t))}</b> <span class="muted">· ${esc(clubShort(x.c))}</span><br><small>z ${before}${res?' · '+res:''}</small></div></li>`}).join('');
+    return `<li><span class="gb g${x.g}">${SYM[x.g]}</span><div><b>${esc(typeName(x.t))}</b> <span class="muted">· ${esc(clubShort(x.c))}</span>${before||res?`<br><small>${before?'z '+before:''}${before&&res?' · ':''}${res}</small>`:''}</div></li>${x.pen?`<li><span class="gb pk">K</span><div><b class="neg">kara +${x.pen}</b></div></li>`:''}`}).join('');
   return `<div class="hcardx"><div class="hhead"><span>#${h.no}</span><span class="muted">par ${h.par}${h.len?' · '+h.len+' m':''}${h.si?' · SI '+h.si:''}</span><b class="${holeCls(dd)}">${s.strokes}</b></div>
     ${h.fir&&h.par>=4?`<div class="small muted">FIR: ${{hit:'fairway',L:'lewo',R:'prawo',S:'krótko'}[h.fir]||esc(h.fir)}</div>`:''}
-    ${h.shots.length?`<ol>${sh}</ol>`:'<div class="small muted">Tylko wynik dołka</div>'}${h.pen?`<div class="small neg">kara: ${h.pen}</div>`:''}</div>`}).join('')}</div>`}
+    ${h.shots.length?`<ol>${sh}</ol>`:'<div class="small muted">Tylko wynik dołka</div>'}${penLoose(h)?`<div class="small neg">kara: ${penLoose(h)}</div>`:''}</div>`}).join('')}</div>`}
 /* widok KARTA RUNDY (osadzenie w HUB AI): karta B, komentarz, rodzaje, dołki */
 function renderRoundCardView(){const all=myRounds();if(!all.length)return '<div class="empty">Brak rund.</div>';
   const id=ui.cardRid&&S.rounds[ui.cardRid]?ui.cardRid:all[0].id;const r=S.rounds[id];
-  return `<h3>Karta rundy</h3>${roundCard(r)}<h3>Dołek po dołku – uderzenia</h3>${holeFlow(r)}`}
+  const latest=id===all[0].id;
+  const pick=ui.cardPick?`<div class="rc-picklist">${all.map(x=>{const t=roundTotals(x);return `<button class="chip" data-act="cardSel" data-id="${x.id}" aria-pressed="${x.id===id}">${esc(x.date)} · ${esc(x.course||'')} · <b>${t.played?t.strokes:'–'}</b>${t.played<x.holes.length?` <small>(${t.played}/${x.holes.length})</small>`:''}</button>`}).join('')}</div>`:'';
+  return `<h3 class="rc-h3"><span>${latest?'Ostatnia runda':'Wybrana runda'}</span><span class="rc-pickbtns">${latest?'':'<button class="btn" data-act="cardSel" data-id="'+all[0].id+'">Wróć do ostatniej</button>'}<button class="btn rc-pick" data-act="cardPick" aria-expanded="${!!ui.cardPick}">Wybierz inną rundę ${ui.cardPick?'▲':'▼'}</button>${HUB?'<button class="btn rc-pick rc-all" data-act="cardAll" title="Rozwija tabelę wszystkich rund pod kartą i przewija do niej">Wszystkie rundy ↓</button>':''}</span></h3>${pick}${roundCard(r)}<h3>Dołek po dołku – uderzenia</h3>${holeFlow(r)}`}
 function renderReview(r){
   const t=roundTotals(r);
   return `<div class="panel">
     <div class="row" style="justify-content:space-between"><b>${esc(r.course||'Bez nazwy')} · ${esc(r.date)}</b><span>${t.strokes} (${fmtPar(t.strokes-t.par)})${t.ch!=null?` · CH ${t.ch}${t.approx?'≈':''}`:''}${t.net!=null?` · netto ${t.net}`:''}${t.pts!=null?` · ${t.pts} pkt`:''}${t.diff!=null?` · różnica ${fmt0(t.diff)}`:''} · FIR ${t.fir}/${t.firH} · GIR ${t.gir}/${t.girH} · putty ${t.putts}</span></div>
     ${r.holes.map(h=>{const s=holeStats(h);if(!s)return '';return `<div class="hrev"><b>#${h.no}</b><span class="muted">par ${h.par}</span><b class="${s.strokes<h.par?'pos':s.strokes>h.par?'neg':''}">${s.strokes}</b>
-      <span class="seq">${h.shots.map(x=>`<span class="mini" title="${esc(typeName(x.t))}${puttSteps(x)!=null?' – '+fmtSt(puttSteps(x)):''}${x.n?' – '+esc(x.n):''}"><span class="gb g${x.g}">${SYM[x.g]}</span>${roleOf(x.t)==='putt'&&puttSteps(x)!=null?esc(nstr(puttSteps(x)))+' kr.':esc(clubShort(x.c))}</span>`).join('')}${h.pen?`<span class="mini" style="padding:1px 5px">kara ${h.pen}</span>`:''}${h.fir&&h.par>=4?`<span class="muted small">FIR: ${{hit:'tak',L:'lewo',R:'prawo',S:'krótko'}[h.fir]}</span>`:''}</span></div>`}).join('')}
+      <span class="seq">${h.shots.map(x=>`<span class="mini" title="${esc(typeName(x.t))}${puttSteps(x)!=null?' – '+fmtSt(puttSteps(x)):''}${x.n?' – '+esc(x.n):''}"><span class="gb g${x.g}">${SYM[x.g]}</span>${roleOf(x.t)==='putt'&&puttSteps(x)!=null?esc(nstr(puttSteps(x)))+' kr.':esc(clubShort(x.c))}</span>${x.pen?`<span class="mini neg" style="padding:1px 5px">K+${x.pen}</span>`:''}`).join('')}${penLoose(h)?`<span class="mini" style="padding:1px 5px">kara ${penLoose(h)}</span>`:''}${h.fir&&h.par>=4?`<span class="muted small">FIR: ${{hit:'tak',L:'lewo',R:'prawo',S:'krótko'}[h.fir]}</span>`:''}</span></div>`}).join('')}
     <div class="row" style="margin-top:10px"><button class="btn" data-act="openCard" data-id="${r._src||r.id}">Karta wyników</button><button class="btn" data-act="openRound" data-id="${r._src||r.id}">Edytuj rundę</button></div>
   </div>`;
 }
@@ -1695,9 +1766,17 @@ function act(e){
     case 'cardToAnalysis':ui.card=false;ui.rid=null;ui.view='analysis';ui.review=el.dataset.id;lsSave();render();window.scrollTo(0,0);break;
     case 'openCard':ui.rid=el.dataset.id;ui.card=true;ui.view='round';lsSave();render();window.scrollTo(0,0);break;
     case 'par':h.par=Math.max(3,Math.min(6,h.par+ +el.dataset.d));if(!h.shots.length)ui.draft={t:null,c:null};else if(h.shots[0].t==='tee'&&h.par===3)h.shots[0].t='tee3';else if(h.shots[0].t==='tee3'&&h.par>3)h.shots[0].t='tee';touchRound(r);render();break;
-    case 'pen':h.pen=Math.max(0,(h.pen||0)+ +el.dataset.d);touchRound(r);render();break;
+    case 'pen':{const d=+el.dataset.d;
+      if(d>0){if(!h.shots.length){h.pen=(h.pen||0)+1;touchRound(r);render();break}
+        const i=ui.sel!=null?ui.sel:h.shots.length-1;if(!setShotPen(h,i,(h.shots[i].pen||0)+1)){toast('Najwyżej 2 kary po jednym uderzeniu');break}
+        touchRound(r);render();toast('Kara +1 po uderzeniu '+(i+1));break}
+      let i=ui.sel!=null&&h.shots[ui.sel]&&h.shots[ui.sel].pen?ui.sel:-1;
+      if(i<0)for(let k=h.shots.length-1;k>=0;k--)if(h.shots[k].pen){i=k;break}
+      if(i>=0)setShotPen(h,i,h.shots[i].pen-1);else h.pen=Math.max(0,(h.pen||0)-1);
+      touchRound(r);render();break;}
+    case 'shotPen':{const v=+el.dataset.v;if(ui.sel!=null){setShotPen(h,ui.sel,v);touchRound(r)}else{if(v)ui.draft.pen=v;else delete ui.draft.pen}render();break;}
     case 'fir':h.fir=h.fir===el.dataset.k?null:el.dataset.k;touchRound(r);render();break;
-    case 'setType':{const t=el.dataset.id;if(ui.sel!=null){const sh=h.shots[ui.sel];sh.t=t;if(!clubsFor(t).some(c=>c.id===sh.c))sh.c=defaultClub(r,h,t);if(roleOf(t)!=='putt'){delete sh.d;delete sh.st}else delete sh.m;touchRound(r)}else{const pd=ui.draft;ui.draft={t,c:defaultClub(r,h,t),tMan:true};if(roleOf(t)==='putt'){const lv=leaveAfter(h);if(lv!=null)ui.draft.st=lv}
+    case 'setType':{const t=el.dataset.id;if(ui.sel!=null){const sh=h.shots[ui.sel];sh.t=t;if(!clubsFor(t).some(c=>c.id===sh.c))sh.c=defaultClub(r,h,t);if(roleOf(t)!=='putt'){delete sh.d;delete sh.st}else delete sh.m;touchRound(r)}else{const pd=ui.draft;ui.draft={t,c:defaultClub(r,h,t),tMan:true};if(pd.pen)ui.draft.pen=pd.pen;if(roleOf(t)==='putt'){const lv=leaveAfter(h);if(lv!=null)ui.draft.st=lv}
       else{let m=pd.m,src=pd.mSrc;const sg=['short','sand'].includes(roleOf(t));if(sg&&(src==='est'||!['short','sand'].includes(roleOf(pd.t)))){m=null;src=null}if(m==null&&!sg){const e=distDefault(h);if(e){m=e.m;src=e.src}}if(m!=null){ui.draft.m=m;ui.draft.mSrc=src}
         if(pd.cMan&&clubsFor(t).some(c=>c.id===pd.c)){ui.draft.c=pd.c;ui.draft.cMan=true}else if(m!=null&&isAtk(t)){const nc=nearestClub(t,m);if(nc)ui.draft.c=nc}}}render();break;}
     case 'steps25':{ui.over25=!(ui.over25||(ui.sel!=null?puttSteps(h.shots[ui.sel])>25:ui.draft.st>25));
@@ -1710,23 +1789,28 @@ function act(e){
     case 'grade':{const g=+el.dataset.g;if(el.disabled)return;
       if(ui.sel!=null){h.shots[ui.sel].g=g;touchRound(r)}
       else{const ns={t:ui.draft.t,c:ui.draft.c,g};if(roleOf(ui.draft.t)==='putt'&&ui.draft.st!=null)ns.st=ui.draft.st;
-        if(roleOf(ns.t)!=='putt'&&ui.draft.m!=null)ns.m=ui.draft.m;if(isAtk(ns.t)&&atkInfo(typeById(ns.t),ns.c))ns.dyn=1;clearTimeout(ui.distT);h.shots.push(ns);if(isHoledPutt(ns)||isHoledShot(ns))h.done=true;
+        if(roleOf(ns.t)!=='putt'&&ui.draft.m!=null)ns.m=ui.draft.m;if(isAtk(ns.t)&&atkInfo(typeById(ns.t),ns.c))ns.dyn=1;if(ui.draft.pen){ns.pen=ui.draft.pen;h.pen=(h.pen||0)+ns.pen}clearTimeout(ui.distT);h.shots.push(ns);if(isHoledPutt(ns)||isHoledShot(ns))h.done=true;
         if(ui.draft.t==='tee'&&h.par>=4&&!h.fir&&g<=1)h.fir='hit';
         touchRound(r);ui.draft=defaultNext(r,h);ui.over25=false;if(navigator.vibrate)navigator.vibrate(15)}
       render();break;}
     case 'selShot':{const i=+el.dataset.i;ui.sel=ui.sel===i?null:i;if(ui.sel==null)ui.draft=defaultNext(r,h);render();break;}
     case 'cancelSel':ui.sel=null;ui.draft=defaultNext(r,h);render();break;
-    case 'delShot':h.shots.splice(ui.sel,1);h.done=false;toast('Usunięto uderzenie '+(ui.sel+1));ui.sel=null;ui.draft=defaultNext(r,h);touchRound(r);render();break;
+    case 'delShot':dropShotPen(h,h.shots[ui.sel]);h.shots.splice(ui.sel,1);h.done=false;toast('Usunięto uderzenie '+(ui.sel+1));ui.sel=null;ui.draft=defaultNext(r,h);touchRound(r);render();break;
     case 'shotNav':{const d=+el.dataset.d,n=h.shots.length;if(!n)return;
       if(d<0)ui.sel=ui.sel==null?n-1:Math.max(0,ui.sel-1);
       else{if(ui.sel==null)return;if(ui.sel<n-1)ui.sel++;else{ui.sel=null;ui.draft=defaultNext(r,h)}}
       render();break;}
-    case 'undoShot':{if(!h.shots.length)return;const n=h.shots.length;h.shots.pop();h.done=false;ui.sel=null;ui.over25=false;ui.draft=defaultNext(r,h);touchRound(r);render();toast('Usunięto uderzenie '+n);break;}
+    case 'undoShot':{if(!h.shots.length)return;const n=h.shots.length;dropShotPen(h,h.shots[n-1]);h.shots.pop();h.done=false;ui.sel=null;ui.over25=false;ui.draft=defaultNext(r,h);touchRound(r);render();toast('Usunięto uderzenie '+n);break;}
     case 'tileAnalyze':ui.filter='pick';ui.picked=[el.dataset.id];ui.review=el.dataset.id;render();window.scrollTo(0,0);toast('Analiza jednej rundy');break;
     case 'pickRound':{const id=el.dataset.id;ui.picked=ui.picked||[];ui.picked=ui.picked.includes(id)?ui.picked.filter(x=>x!==id):ui.picked.concat([id]);render();break;}
     case 'pickAll':ui.picked=pickPool().map(r=>r.id);render();break;
     case 'pickNone':ui.picked=[];render();break;
     case 'review':ui.review=ui.review===el.dataset.id?null:el.dataset.id;render();break;
+    case 'toggleSC':ui.sc=!ui.sc;render();if(ui.sc){const e=document.getElementById('rcSC');if(e)e.scrollIntoView({block:'nearest',behavior:'smooth'})}break;
+    case 'cardPick':ui.cardPick=!ui.cardPick;render();break;
+    case 'cardSel':{const id=el.dataset.id;ui.cardRid=id;ui.cardPick=false;ui.cardType=null;ui.sc=false;render();window.scrollTo(0,0);
+      if(HUB)try{window.parent.postMessage({isStreamlitMessage:true,type:'streamlit:setComponentValue',value:id,dataType:'json'},'*')}catch(e){}break;}
+    case 'cardAll':if(HUB)try{window.parent.postMessage({isStreamlitMessage:true,type:'streamlit:setComponentValue',value:'lista:'+Date.now(),dataType:'json'},'*')}catch(e){}break;
     case 'cardType':ui.cardType=ui.cardType===el.dataset.t?null:el.dataset.t;render();break;
     case 'addType':dP().types.push({id:'t'+newId(),name:'Nowy rodzaj',role:'app',club:dP().clubs[0].id,crit:['','','','','']});render();break;
     case 'delType':if(dP().types.length<=1)return;if(!ask(el,'deltype','Usunąć ten rodzaj? Zapisane uderzenia zostaną, ale pokażą się jako „usunięty typ”.',{ok:'Usuń',danger:true}))return;dP().types.splice(+el.dataset.i,1);render();break;
@@ -1787,6 +1871,9 @@ function saveCourse(r){
   if(JSON.stringify([c.pars,c.si])!==before)touchSettings();
 }
 document.addEventListener('click',act);
+/* karta rundy: dołki pod wskaźnikiem (najechanie / dotknięcie) */
+function riShow(e){const c=e.target.closest&&e.target.closest('[data-ri]');if(!c)return;const card=c.closest('.rcard');if(!card)return;const t=card.querySelector(`template[data-ri-t="${c.dataset.ri}"]`),box=card.querySelector('.rc-ri');if(t&&box){box.innerHTML=t.innerHTML;card.querySelectorAll('[data-ri]').forEach(x=>x.classList.toggle('on',x===c))}}
+document.addEventListener('mouseover',riShow);document.addEventListener('focusin',riShow);document.addEventListener('click',riShow);
 /* pokrętło odległości: przeciąganie, kółko myszy, klawiatura */
 (function(){let drag=null;
   document.addEventListener('pointerdown',e=>{const d=e.target.closest('#dial');if(!d)return;e.preventDefault();
