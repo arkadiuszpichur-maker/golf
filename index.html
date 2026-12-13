@@ -62,10 +62,15 @@ nav.tabs{display:flex;gap:4px}
 nav.tabs button{border:0;background:transparent;padding:8px 12px;border-radius:8px;color:var(--muted);font-weight:600}
 nav.tabs button[aria-current="page"]{background:var(--ink);color:var(--bg)}
 @media (max-width:760px){
+  /* telefon: nic nie unosi się nad formularzem rundy – nagłówek i zakładki przewijają się razem ze stroną */
+  header.top{position:static}
+  header.top .in{flex-wrap:wrap;row-gap:8px}
   .sync span:last-child{display:none}
   header.top h1{font-size:1.15rem}
-  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around}
+  nav.tabs{position:static;order:5;flex-basis:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px;justify-content:space-around}
   nav.tabs button{flex:1;padding:10px 4px}
+  .wrap{padding-bottom:40px}
+  .toast{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 }
 .btn{border:1px solid var(--line);background:var(--surface);padding:9px 14px;border-radius:9px;font-weight:600}
 .btn.primary{background:var(--green);color:var(--green-ink);border-color:var(--green)}
@@ -233,6 +238,106 @@ svg.trend{width:100%;height:auto;display:block}
   .holegrid{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;align-items:start}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* karta rundy */
+.rcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.rc-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px;align-items:center}
+.rc-meta{font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.rc-big{display:flex;align-items:baseline;gap:10px;margin:4px 0 8px}.rc-big span{font-size:3.4rem;font-weight:700;line-height:1}.rc-big em{font-style:normal;font-size:1.2rem;font-weight:600}
+.rc-chips{display:flex;flex-wrap:wrap;gap:6px}.rc-chips span{background:var(--surface2);border-radius:8px;padding:4px 9px;font-size:.8rem;color:var(--muted)}.rc-chips b{color:var(--ink)}
+.rc-chips .cneg{background:color-mix(in srgb,var(--over) 12%,transparent)}.rc-chips .cneg b{color:var(--over)}
+.rc-bil{margin-top:10px;font-size:.88rem;color:var(--muted)}.rc-bil b{font-size:1.1rem}
+.rc-rings{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.cring{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.72rem;color:var(--muted);text-align:center}.cring b{color:var(--ink);font-size:.78rem;font-weight:600}
+.cring.cnum>div{height:66px;display:flex;align-items:center;font-size:1.9rem;font-weight:700;color:var(--ink)}
+.rc-sec{margin-top:16px}.rc-h{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.rc-strip{display:grid;gap:3px}
+.ch{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;color:var(--muted);min-width:0}
+.ch b{width:100%;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;color:var(--ink);background:var(--surface2)}
+.ch b.hb{background:var(--under);color:#fff}.ch b.hp{background:color-mix(in srgb,var(--under) 20%,transparent);color:var(--under)}
+.ch b.h1{background:var(--surface2)}.ch b.h2{background:color-mix(in srgb,var(--over) 20%,transparent);color:var(--over)}.ch b.h3{background:var(--over);color:#fff}
+.cpen{font-style:normal;color:var(--over);font-weight:700}
+.rc-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:.78rem;color:var(--muted)}.rc-leg b{color:var(--ink)}
+.rc-key{margin-left:auto;display:flex;align-items:center;gap:5px}.rc-key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-left:6px}
+.rc-key i.hb{background:var(--under)}.rc-key i.hp{background:color-mix(in srgb,var(--under) 20%,transparent)}.rc-key i.h1{background:var(--surface2);border:1px solid var(--line)}.rc-key i.h2{background:color-mix(in srgb,var(--over) 20%,transparent)}.rc-key i.h3{background:var(--over)}
+.rc-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}
+.rc-cols .distbar{height:20px;border-radius:6px}
+.rc-dist{display:grid;grid-template-columns:repeat(5,1fr);margin-top:8px;text-align:center}.rc-dist>span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.78rem;color:var(--muted)}.rc-dist b{font-size:1.15rem;color:var(--ink)}
+.cbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,1.2fr) 48px;gap:8px;align-items:center;font-size:.86rem;margin:5px 0}.cbar small{color:var(--muted)}.cbar>b{text-align:right}
+.ctrack{height:10px;border-radius:5px;background:var(--surface2);overflow:hidden}.ctrack span{display:block;height:100%;border-radius:5px}.ctrack .cn{background:var(--over)}.ctrack .cp{background:var(--under)}
+@media (max-width:760px){.rc-top,.rc-cols{grid-template-columns:1fr}.rc-rings{grid-template-columns:repeat(3,1fr)}.rc-strip{grid-template-columns:repeat(9,minmax(0,1fr))!important}.rc-key{margin-left:0}}
+.rc-com{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;background:var(--surface2);border-radius:10px;padding:12px 14px}
+.rc-com ul{margin:0;padding-left:1.1rem;font-size:.9rem;line-height:1.5}.rc-com li{margin:3px 0}
+.rc-types{display:flex;flex-wrap:wrap;gap:6px}.rc-types small{color:var(--muted)}
+.rc-tshots{margin-top:10px}.rc-tshots td.crit{white-space:normal;text-align:left;min-width:220px}.rc-tshots td:nth-child(5),.rc-tshots th:nth-child(5){text-align:center}.rc-tshots th:nth-child(6){text-align:left}.rc-tshots td:nth-child(2),.rc-tshots th:nth-child(2),.rc-tshots td:nth-child(3),.rc-tshots th:nth-child(3){text-align:center}
+.hflow{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.hcardx{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.hhead{display:flex;align-items:center;gap:8px;margin-bottom:6px}.hhead>span:first-child{font-weight:700;font-size:1.05rem}.hhead>span.muted{flex:1;font-size:.8rem}
+.hhead b{min-width:34px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;background:var(--surface2)}
+.hhead b.hb{background:var(--under);color:#fff}.hhead b.hp{background:color-mix(in srgb,var(--under) 20%,transparent);color:var(--under)}.hhead b.h2{background:color-mix(in srgb,var(--over) 20%,transparent);color:var(--over)}.hhead b.h3{background:var(--over);color:#fff}
+.hcardx ol{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.hcardx li{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:start;font-size:.86rem;line-height:1.3}.hcardx li small{color:var(--muted)}.hcardx li small .neg{font-weight:600}.hcardx li .gb{min-width:30px;height:1.6em;font-size:.85rem}
+@media (max-width:760px){.rc-com{grid-template-columns:1fr}}
+/* ===== Skórka HUB AI (motyw Z6 jak MÓJ MAJĄTEK) – tylko w osadzeniu w HUB AI (html.hub); telefon bez zmian ===== */
+html.hub{--bg:#f1f5f9;--surface:#fff;--surface2:#f1f5f9;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;
+  --green:#2563eb;--green-ink:#fff;--flag:#2563eb;--acc:#2563eb;--acc-bg:#eff6ff;--txt2:#334155;
+  --g0:#15803d;--g1:#4f9a6b;--g2:#94a3b8;--g3:#dd6b5f;--g4:#b91c1c;--under:#15803d;--over:#b91c1c;color-scheme:light}
+html.hub body{font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;background:var(--bg)}
+html.hub h1,html.hub h2,html.hub h3,html.hub .cond,html.hub .kpi .v,html.hub .rstats b,html.hub .gb,html.hub .gsp b,html.hub .grade .s,html.hub .ritem .sc{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0}
+html.hub .wrap{max-width:none;padding:0 2px 24px}
+html.hub #app>h2{display:none}
+html.hub header.top{display:none}
+/* sekcje jako białe karty (h3 + treść do następnego h3 opakowuje hubKarty()) */
+html.hub section.hcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+html.hub section.hcard>h3:first-child{margin:0 0 10px;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--txt2)}
+html.hub h3{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--txt2)}
+html.hub .hcard .panel{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:none}
+html.hub .panel{border-radius:12px;border-color:var(--line)}
+html.hub .muted.small,html.hub p.muted{color:var(--muted)}
+/* filtry */
+html.hub .hfilters{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:6px 0 0}
+html.hub .hfilters .row{margin-top:0!important}
+html.hub label.f{font-size:.78rem;color:var(--muted)}
+html.hub .inp,html.hub label.f select,html.hub label.f input{border:1px solid #cbd5e1;border-radius:8px;padding:7px 10px;font-size:.92rem;background:#fff}
+/* pigułki / chipy */
+html.hub .chip{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:6px 12px;font-size:.88rem;font-weight:500;color:var(--ink)}
+html.hub .chip[aria-pressed="true"]{background:var(--acc-bg);border-color:var(--acc);color:var(--acc)}
+html.hub .btn{border-color:#cbd5e1;border-radius:8px;font-weight:500}
+html.hub .btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+html.hub :focus-visible{outline:2px solid var(--acc)}
+/* KPI jak karty Majątku: etykieta nad wartością */
+html.hub .kpis{gap:10px;background:transparent;border:0;border-radius:0;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:1fr}
+html.hub .kpi{display:flex;flex-direction:column-reverse;justify-content:space-between;gap:6px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+html.hub .kpi .v{font-size:1.45rem;font-weight:700;color:var(--ink)}
+html.hub .kpi .l{margin:0;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+/* kafelki rund */
+html.hub .rtiles{grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:12px;align-items:start}
+html.hub .rtile{border:1px solid var(--line);border-radius:12px;padding:14px;gap:10px;box-shadow:0 1px 2px rgba(15,23,42,.04);transition:border-color .15s,box-shadow .15s}
+html.hub .rtile:hover{border-color:var(--acc);box-shadow:0 2px 8px rgba(37,99,235,.12)}
+html.hub .rtile .rsc{font-size:1.75rem}
+html.hub .rhead .rmeta{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2)}
+html.hub .rhead{flex-direction:column;align-items:flex-start!important;gap:4px}
+html.hub .rhead .rmeta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html.hub .rstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+html.hub .rstats span{flex-direction:column;align-items:flex-start;gap:0;background:var(--surface2);border-radius:8px;padding:5px 9px;font-size:.66rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+html.hub .rstats b{font-size:1rem;font-weight:700;text-transform:none;letter-spacing:0}
+html.hub .tgr,html.hub .tlist{border-top-color:var(--line)}
+html.hub .tlist{grid-template-columns:minmax(0,1fr) auto auto 40px;gap:4px 7px;font-size:.8rem}
+html.hub .tlist .th{font-size:.66rem}
+html.hub .tgrh{flex-wrap:wrap;row-gap:2px;font-size:.8rem}
+html.hub .tgrh .small{font-size:.78rem;white-space:nowrap}
+html.hub .gb{border-radius:6px;font-weight:700;font-size:.85rem}
+html.hub .tag{background:#fef3c7;color:#b45309}
+html.hub .hcard>.rcard{border:0;padding:0;background:transparent}
+html.hub .rc-big span{letter-spacing:-.01em}
+/* tabele jak w Majątku */
+html.hub table{font-size:.88rem}
+html.hub th{background:#f8fafc;color:var(--txt2);font-weight:600;font-size:.78rem}
+html.hub th,html.hub td{border-bottom-color:#e8ecf1;padding:8px 10px}
+html.hub tbody tr:hover td{background:#f8fafc}
+html.hub tr.grp td{background:#f1f5f9;font-weight:700}
+html.hub .scroll{border:1px solid var(--line);border-radius:10px}
+html.hub .div .track,html.hub .distbar{background:#eef2f6}
+html.hub .div .track::after{background:#cbd5e1}
 </style>
 </head>
 <body>
@@ -256,6 +361,9 @@ const SYM=['!','+','0','−','−−'];
 const GCOL=['var(--g0)','var(--g1)','var(--g2)','var(--g3)','var(--g4)'];
 const LS='golf-shotlog-v1';
 const $=s=>document.querySelector(s);
+const HUB=(()=>{try{return window.self!==window.top}catch(e){return true}})();if(HUB)document.documentElement.classList.add('hub');
+// HUB: h3 + treść do następnego h3 → biała karta (wygląd jak MÓJ MAJĄTEK); filtry analizy → pasek
+function hubKarty(app){if(!HUB)return;const k=[...app.children];let sec=null;k.forEach(el=>{if(el.tagName==='H3'){sec=document.createElement('section');sec.className='hcard';app.insertBefore(sec,el)}if(sec&&el!==sec)sec.appendChild(el);else if(!sec&&el.classList&&el.classList.contains('row')&&el.querySelector('select')){const w=document.createElement('div');w.className='hfilters';app.insertBefore(w,el);w.appendChild(el)}})}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -466,7 +574,7 @@ async function ghSend(manual){
   try{
     let sha;const g=await fetch(url,{headers:h,cache:'no-store'});
     if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw new Error(g.status===401?'nieprawidłowy token':g.status===403?'brak uprawnień tokenu':'HTTP '+g.status);
-    const body={message:'Rundy z telefonu '+new Date().toLocaleString('pl-PL'),content:ghB64(JSON.stringify({settings:S.settings,rounds:S.rounds},null,1))};if(sha)body.sha=sha;
+    const body={message:'Rundy z telefonu '+new Date().toLocaleString('pl-PL'),content:ghB64(JSON.stringify({settings:S.settings,rounds:S.rounds,tomb:S.tomb||{}},null,1))};if(sha)body.sha=sha;
     const p=await fetch(url,{method:'PUT',headers:h,body:JSON.stringify(body)});
     if(!p.ok)throw new Error(p.status===404?'nie znaleziono repozytorium (sprawdź nazwę i uprawnienia tokenu)':'HTTP '+p.status);
     const c2=ghCfg();c2.last=Date.now();c2.lastErr='';c2.sentStamp=stamp;ghSet(c2);if(manual)toast('Wysłano na GitHub');
@@ -936,6 +1044,7 @@ function renderAnalysis(){
   return `<h2>Analiza</h2>${filters}${picker}
   <h3>${ui.filter==='pick'?'Wybrane rundy':ui.filter==='1'?'Ostatnia runda':'Ostatnie rundy'}</h3>
   <div class="rtiles">${(ui.filter==='pick'?rs:rs.slice(0,5)).map(roundTile).join('')}</div>
+  ${rv0?`<h3>Karta rundy</h3>${roundCard(rv0)}`:''}
   <h3>Podsumowanie zakresu</h3>
   ${nShotOnly?`<p class="muted small">Uderzenia z przerwanych rund (${nShotOnly}) liczą się w statystykach uderzeń, ale nie w wyniku, FIR, GIR i puttach na 18 dołków.</p>`:''}
   <div class="kpis" style="margin-top:12px">
@@ -987,6 +1096,7 @@ function renderAnalysis(){
   <div class="row"><label class="f">Rodzaj uderzenia<select class="inp" data-act="flt" data-k="trendType">${tKeys.map(k=>`<option value="${k}" ${ui.trendType===k?'selected':''}>${esc(typeName(k))}</option>`).join('')}</select></label></div>
   <div class="panel">${trend}</div>`:`<p class="muted">W wybranych rundach wpisano tylko wyniki, bez pojedynczych uderzeń.</p>`}
   <h3>Przegląd rundy</h3>
+  <p class="muted small">Wybierz rundę: karta rundy pojawi się pod kafelkami, a tu przegląd dołek po dołku z ocenami uderzeń.</p>
   <div class="row">${rs.map(r=>{const t=roundTotals(r);return `<button class="chip" data-act="review" data-id="${r.id}" aria-pressed="${ui.review===r.id}">${esc(r.date)} · ${esc(r.course||'')} · ${t.strokes}</button>`}).join('')}</div>
   ${rev}`;
 }
@@ -1002,7 +1112,7 @@ function roundTile(r){
   const best=L.filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,2),worst=L.filter(x=>x.v<0).sort((a,b)=>a.v-b.v).slice(0,2);
   const d=t.strokes-t.par;const fr=(a,b)=>b?`${a}/${b}`:'–';
   return `<button class="rtile" data-act="tileAnalyze" data-id="${r.id}" title="Pokaż analizę uderzeń z tej rundy">
-    <div class="row" style="justify-content:space-between;align-items:baseline"><span class="small muted">${esc(r.date)} · ${esc(r.course||'')}${t.played<r.holes.length?` · ${t.played}/${r.holes.length}`:''}${r._part?` · <span class="tag">${esc(partNote(r))}</span>`:''}</span><span class="cond rsc">${t.played?t.strokes:'–'} <span class="small ${d<0?'pos':d>0?'neg':'muted'}">${t.played?fmtPar(d):''}</span></span></div>
+    <div class="row rhead" style="justify-content:space-between;align-items:baseline"><span class="small muted rmeta">${esc(r.date)} · ${esc(r.course||'')}${t.played<r.holes.length?` · ${t.played}/${r.holes.length}`:''}${r._part?` · <span class="tag">${esc(partNote(r))}</span>`:''}</span><span class="cond rsc">${t.played?t.strokes:'–'} <span class="small ${d<0?'pos':d>0?'neg':'muted'}">${t.played?fmtPar(d):''}</span></span></div>
     <div class="rstats"><span><b>${fr(t.fir,t.firH)}</b>FIR</span><span><b>${fr(t.gir,t.girH)}</b>GIR</span><span><b>${fr(t.ud,t.udH)}</b>U&amp;D</span><span><b>${fr(t.sandS,t.sandH)}</b>SS</span><span><b>${t.puttH?t.putts:'–'}</b>putty</span><span><b class="${t.pen?'neg':''}">${t.pen}</b>kary</span>${t.pts!=null?`<span><b>${t.pts}</b>Stb netto</span>`:''}${t.played?`<span><b>${t.ptsG}</b>Stb brutto</span>`:''}</div>
     ${n?`<div class="tgr"><div class="tgrh"><span class="small">Oceny uderzeń: <b>${n}</b></span><span class="small">Bilans ocen uderzeń: <b class="${bs>0?'pos':bs<0?'neg':''}">${fmt(bs,1)}</b></span></div>
       <div class="tgrc">${dist.map((x,i)=>`<span class="gsp"><span class="gb g${i}">${SYM[i]}</span><b>${x}</b><span class="muted">${pct(x,n)}</span></span>`).join('')}</div>${distBar(dist)}</div>
@@ -1126,6 +1236,94 @@ function trendSvg(pts){
     <text x="4" y="${y(mx)+4}" font-size="10" fill="var(--muted)">${fmt(mx,1)}</text><text x="4" y="${y(0)+4}" font-size="10" fill="var(--muted)">0</text><text x="4" y="${y(-mx)+4}" font-size="10" fill="var(--muted)">${fmt(-mx,1)}</text>
     <path d="${path}" fill="none" stroke="var(--ink)" stroke-width="2"/>${dots}${labels}</svg></div>`;
 }
+
+/* ---------- karta rundy (13.12.2026) ---------- */
+function cRing(a,b,lab){const p=b?a/b:null,c=2*Math.PI*26;
+  return `<div class="cring"><svg viewBox="0 0 64 64" width="66" height="66" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--surface2)" stroke-width="7"/>${p?`<circle cx="32" cy="32" r="26" fill="none" stroke="var(--green)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(p*c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 32 32)"/>`:''}<text x="32" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${p==null?'–':Math.round(p*100)+'%'}</text></svg><b>${lab}</b><span>${b?a+'/'+b:'brak'}</span></div>`}
+function holeCls(d){return d<=-1?'hb':d===0?'hp':d===1?'h1':d===2?'h2':'h3'}
+function roundCard(r){
+  const t=roundTotals(r),V=P().values,dist=[0,0,0,0,0],bt={};let n=0,bs=0;
+  r.holes.forEach(h=>h.shots.forEach(x=>{n++;dist[x.g]++;bs+=V[x.g];const e=bt[x.t]||(bt[x.t]={n:0,sum:0});e.n++;e.sum+=V[x.g]}));
+  const d=t.strokes-t.par;
+  const chips=[t.pts!=null?['Stableford netto',t.pts]:null,['Stableford brutto',t.ptsG],t.ch!=null?['CH',t.ch+(t.approx?'≈':'')]:null,t.net!=null?['netto',t.net]:null,t.diff!=null?['różnica wyniku',fmt0(t.diff)]:null].filter(Boolean);
+  const hs=r.holes.map(h=>({h,s:holeStats(h)}));
+  const half=f=>hs.filter(x=>x.s&&f(x.h)).reduce((a,x)=>[a[0]+x.s.strokes,a[1]+x.h.par],[0,0]);
+  const out=half(h=>h.no<=9),inn=half(h=>h.no>9);
+  const strip=hs.map(({h,s})=>{if(!s)return `<div class="ch"><span>${h.no}</span><b class="hx">–</b><small>p${h.par}</small></div>`;const dd=s.strokes-h.par;
+    return `<div class="ch" title="Dołek ${h.no}, par ${h.par}: ${s.strokes} (${fmtPar(dd)})${h.pen?', kary '+h.pen:''}${s.putts!=null?', putty '+s.putts:''}"><span>${h.no}</span><b class="${holeCls(dd)}">${s.strokes}</b><small>p${h.par}${h.pen?' <i class="cpen">K</i>':''}</small></div>`}).join('');
+  const L=Object.entries(bt).map(([k,e])=>({k,...e}));
+  const neg=L.filter(x=>x.sum<0).sort((a,b)=>a.sum-b.sum).slice(0,5),pos=L.filter(x=>x.sum>0).sort((a,b)=>b.sum-a.sum).slice(0,3);
+  const mx=Math.max(0.5,...L.map(x=>Math.abs(x.sum)));
+  const bar=(x,cls)=>`<div class="cbar"><span>${esc(typeName(x.k))} <small>(${x.n})</small></span><span class="ctrack"><span class="${cls}" style="width:${Math.abs(x.sum)/mx*100}%"></span></span><b class="${x.sum>0?'pos':'neg'}">${fmt(x.sum,1)}</b></div>`;
+  const worstH=hs.filter(x=>x.s).map(x=>({no:x.h.no,d:x.s.strokes-x.h.par})).sort((a,b)=>b.d-a.d).filter(x=>x.d>=2).slice(0,3);
+  return `<div class="rcard">
+  <div class="rc-top">
+    <div class="rc-score">
+      <div class="rc-meta">${esc(r.date)} · ${esc(r.course||'Bez nazwy')}${r.tee&&r.tee.name?' · '+esc(r.tee.name):''}${t.played<r.holes.length?` · ${t.played}/${r.holes.length} doł.`:''}</div>
+      <div class="rc-big"><span>${t.played?t.strokes:'–'}</span><em class="${d<0?'pos':d>0?'neg':''}">${t.played?fmtPar(d):''}</em></div>
+      <div class="rc-chips">${chips.map(([l,v])=>`<span>${l} <b>${v}</b></span>`).join('')}<span class="${t.pen?'cneg':''}">kary <b>${t.pen}</b></span></div>
+      ${n?`<div class="rc-bil">Bilans ocen <b class="${bs>0?'pos':bs<0?'neg':''}">${fmt(bs,1)}</b> · ocenionych uderzeń ${n}</div>`:''}
+    </div>
+    <div class="rc-rings">${cRing(t.fir,t.firH,'FIR')}${cRing(t.gir,t.girH,'GIR')}${cRing(t.ud,t.udH,'Up &amp; down')}${cRing(t.sandS,t.sandH,'Sand save')}${cRing(t.scr,t.scrH,'Scrambling')}
+      <div class="cring cnum"><div>${t.puttH?t.putts:'–'}</div><b>Putty</b><span>${t.puttH&&t.puttH!==t.played?'na '+t.puttH+' doł.':t.puttH?(t.putts/t.puttH).toFixed(2).replace('.',',')+' / doł.':''}</span></div></div>
+  </div>
+  <div class="rc-sec"><div class="rc-h">Dołek po dołku</div>
+    <div class="rc-strip" style="grid-template-columns:repeat(${r.holes.length},minmax(0,1fr))">${strip}</div>
+    <div class="rc-leg">${out[1]?`<span>OUT <b>${out[0]}</b> (${fmtPar(out[0]-out[1])})</span>`:''}${inn[1]?`<span>IN <b>${inn[0]}</b> (${fmtPar(inn[0]-inn[1])})</span>`:''}${worstH.length?`<span>najdroższe: ${worstH.map(x=>'#'+x.no+' ('+fmtPar(x.d)+')').join(', ')}</span>`:''}
+      <span class="rc-key"><i class="hb"></i>birdie+ <i class="hp"></i>par <i class="h1"></i>bogey <i class="h2"></i>double <i class="h3"></i>triple+</span></div>
+  </div>
+  ${n?`<div class="rc-cols">
+    <div class="rc-sec"><div class="rc-h">Rozkład ocen</div>${distBar(dist)}
+      <div class="rc-dist">${dist.map((x,i)=>`<span><span class="gb g${i}">${SYM[i]}</span><b>${x}</b><small>${pct(x,n)}</small></span>`).join('')}</div></div>
+    <div class="rc-sec"><div class="rc-h">Gdzie uciekło najwięcej</div>${neg.length?neg.map(x=>bar(x,'cn')).join(''):'<p class="muted small">Żaden rodzaj uderzenia nie ma ujemnego bilansu.</p>'}
+      ${pos.length?`<div class="rc-h" style="margin-top:12px">Na plus</div>${pos.map(x=>bar(x,'cp')).join('')}`:''}</div>
+  </div>`:'<p class="muted small">Runda bez zapisanych uderzeń – tylko wyniki dołków.</p>'}
+  ${n?roundComment(r):''}
+  ${n?`<div class="rc-sec"><div class="rc-h">Rodzaje uderzeń – kliknij, aby zobaczyć dołki i oceny</div>
+    <div class="rc-types">${Object.keys(bt).sort((a,b)=>bt[a].sum-bt[b].sum).map(k=>`<button class="chip" data-act="cardType" data-t="${esc(k)}" aria-pressed="${ui.cardType===k}">${esc(typeName(k))} <b class="${bt[k].sum>0?'pos':bt[k].sum<0?'neg':''}">${fmt(bt[k].sum,1)}</b> <small>(${bt[k].n})</small></button>`).join('')}</div>
+    ${ui.cardType&&bt[ui.cardType]?typeShots(r,ui.cardType):''}</div>`:''}
+  ${ui.view==='analysis'?`<div class="row" style="margin-top:12px"><button class="btn" data-act="openCard" data-id="${r._src||r.id}">Karta wyników</button></div>`:''}
+</div>`}
+function typeShots(r,k){const rows=[];r.holes.forEach(h=>h.shots.forEach((x,i)=>{if(x.t!==k)return;const cr=critFor(x)[x.g]||'';
+  rows.push(`<tr><td>#${h.no} <small class="muted">par ${h.par}</small></td><td>${i+1}.</td><td>${esc(clubShort(x.c))}</td><td>${roleOf(x.t)==='putt'?(puttSteps(x)!=null?fmtSt(puttSteps(x)):'–'):(x.m!=null?x.m+' m':'–')}</td><td><span class="gb g${x.g}">${SYM[x.g]}</span></td><td class="crit">${esc(cr)}${x.n?` <span class="muted">· ${esc(x.n)}</span>`:''}</td></tr>`)}));
+  return `<div class="rc-tshots"><div class="scroll"><table><thead><tr><th>Dołek</th><th>Uderzenie</th><th>Kij</th><th>Do flagi przed</th><th>Ocena</th><th>Kryterium oceny</th></tr></thead><tbody>${rows.join('')}</tbody></table></div></div>`}
+const plN=(n,a,b,c)=>n===1?a:(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?b:c;
+/* krótki komentarz do rundy – reguły na liczbach rundy (bez AI) */
+function roundComment(r){const t=roundTotals(r),V=P().values,bt={};
+  r.holes.forEach(h=>h.shots.forEach(x=>{const e=bt[x.t]||(bt[x.t]={n:0,sum:0});e.n++;e.sum+=V[x.g]}));
+  const hs=r.holes.map(h=>({h,s:holeStats(h)})).filter(x=>x.s);const d=x=>x.s.strokes-x.h.par;
+  const good=[],bad=[];
+  const T=Object.entries(bt).map(([k,e])=>({k,...e})).filter(x=>x.n>=2);
+  const best=T.slice().sort((a,b)=>b.sum-a.sum)[0],worst=T.slice().sort((a,b)=>a.sum-b.sum)[0];
+  if(best&&best.sum>0)good.push(`${esc(typeName(best.k))}: bilans <b class="pos">${fmt(best.sum,1)}</b> z ${best.n} uderzeń – najmocniejszy element rundy.`);
+  const parOrBetter=hs.filter(x=>d(x)<=0);if(parOrBetter.length)good.push(`${parOrBetter.length} ${plN(parOrBetter.length,'dołek','dołki','dołków')} na par lub lepiej: ${parOrBetter.map(x=>'#'+x.h.no).join(', ')}.`);
+  let run=0,bestRun=0,from=0,bf=0;hs.forEach((x,i)=>{if(d(x)<=1){if(!run)from=i;run++;if(run>bestRun){bestRun=run;bf=from}}else run=0});
+  if(bestRun>=4)good.push(`Najlepsza seria: dołki #${hs[bf].h.no}–#${hs[bf+bestRun-1].h.no} bez double bogey (${bestRun} z rzędu).`);
+  if(t.firH&&t.fir/t.firH>=0.5)good.push(`Gra z tee: FIR ${t.fir}/${t.firH} (${pct(t.fir,t.firH)}).`);
+  const one=r.holes.filter(h=>h.shots.filter(x=>roleOf(x.t)==='putt').length===1).length;if(one>=3)good.push(`${one} ${plN(one,'dołek','dołki','dołków')} z jednym puttem.`);
+  if(worst&&worst.sum<0)bad.push(`${esc(typeName(worst.k))}: bilans <b class="neg">${fmt(worst.sum,1)}</b> z ${worst.n} uderzeń – największa strata w rundzie.`);
+  const dbl=hs.filter(x=>d(x)>=2);if(dbl.length)bad.push(`${dbl.length} × double bogey lub gorzej (${dbl.map(x=>'#'+x.h.no+' '+fmtPar(d(x))).join(', ')}) – razem ${fmtPar(dbl.reduce((a,x)=>a+d(x),0))} do par.`);
+  let w3=null;for(let i=0;i+2<hs.length;i++){const sum=d(hs[i])+d(hs[i+1])+d(hs[i+2]);if(hs[i+2].h.no-hs[i].h.no===2&&(!w3||sum>w3.sum))w3={sum,a:hs[i].h.no,b:hs[i+2].h.no}}
+  if(w3&&w3.sum>=6)bad.push(`Najdroższa seria: dołki #${w3.a}–#${w3.b}, razem ${fmtPar(w3.sum)} do par.`);
+  const three=r.holes.filter(h=>h.shots.filter(x=>roleOf(x.t)==='putt').length>=3).map(h=>'#'+h.no);if(three.length)bad.push(`${three.length} × trzy putty lub więcej (${three.join(', ')}).`);
+  const penH=r.holes.filter(h=>h.pen).map(h=>'#'+h.no+(h.pen>1?' ('+h.pen+')':''));if(penH.length)bad.push(`Kary: ${t.pen} (${penH.join(', ')}).`);
+  if(!good.length&&!bad.length)return '';
+  return `<div class="rc-sec rc-com"><div><div class="rc-h">Co zagrało</div><ul>${good.slice(0,3).map(x=>`<li>${x}</li>`).join('')||'<li class="muted">Brak wyraźnych plusów.</li>'}</ul></div>
+    <div><div class="rc-h">Do poprawy</div><ul>${bad.slice(0,4).map(x=>`<li>${x}</li>`).join('')||'<li class="muted">Brak wyraźnych strat.</li>'}</ul></div>
+    <p class="muted small" style="grid-column:1/-1;margin:0">Komentarz automatyczny, z liczb tej rundy.</p></div>`}
+/* prezentacja dołków: kolejne uderzenia z odległością do flagi i długością */
+function holeFlow(r){return `<div class="hflow">${r.holes.map(h=>{const s=holeStats(h);if(!s)return '';const dd=s.strokes-h.par;
+  const sh=h.shots.map((x,i)=>{const nx=h.shots[i+1];const pt=roleOf(x.t)==='putt';let before=pt?(puttSteps(x)!=null?fmtSt(puttSteps(x)):'–'):(x.m!=null?x.m+' m':'–');
+    let res='';if(!pt&&x.m!=null){if(nx&&roleOf(nx.t)!=='putt'&&nx.m!=null)res=x.m-nx.m<5?`<span class="neg">bez postępu</span>, zostaje ${nx.m} m`:`≈ ${x.m-nx.m} m, zostaje ${nx.m} m`;else if(nx&&roleOf(nx.t)==='putt')res=`na green${puttSteps(nx)!=null?', '+fmtSt(puttSteps(nx))+' do flagi':''}`;else if(!nx&&h.done)res='do dołka'}
+    if(pt)res=i===h.shots.length-1&&h.done?'trafiony':(nx&&puttSteps(nx)!=null?`zostaje ${fmtSt(puttSteps(nx))}`:'');
+    return `<li><span class="gb g${x.g}">${SYM[x.g]}</span><div><b>${esc(typeName(x.t))}</b> <span class="muted">· ${esc(clubShort(x.c))}</span><br><small>z ${before}${res?' · '+res:''}</small></div></li>`}).join('');
+  return `<div class="hcardx"><div class="hhead"><span>#${h.no}</span><span class="muted">par ${h.par}${h.len?' · '+h.len+' m':''}${h.si?' · SI '+h.si:''}</span><b class="${holeCls(dd)}">${s.strokes}</b></div>
+    ${h.fir&&h.par>=4?`<div class="small muted">FIR: ${{hit:'fairway',L:'lewo',R:'prawo',S:'krótko'}[h.fir]||esc(h.fir)}</div>`:''}
+    ${h.shots.length?`<ol>${sh}</ol>`:'<div class="small muted">Tylko wynik dołka</div>'}${h.pen?`<div class="small neg">kara: ${h.pen}</div>`:''}</div>`}).join('')}</div>`}
+/* widok KARTA RUNDY (osadzenie w HUB AI): karta B, komentarz, rodzaje, dołki */
+function renderRoundCardView(){const all=myRounds();if(!all.length)return '<div class="empty">Brak rund.</div>';
+  const id=ui.cardRid&&S.rounds[ui.cardRid]?ui.cardRid:all[0].id;const r=S.rounds[id];
+  return `<h3>Karta rundy</h3>${roundCard(r)}<h3>Dołek po dołku – uderzenia</h3>${holeFlow(r)}`}
 function renderReview(r){
   const t=roundTotals(r);
   return `<div class="panel">
@@ -1529,6 +1727,7 @@ function act(e){
     case 'pickAll':ui.picked=pickPool().map(r=>r.id);render();break;
     case 'pickNone':ui.picked=[];render();break;
     case 'review':ui.review=ui.review===el.dataset.id?null:el.dataset.id;render();break;
+    case 'cardType':ui.cardType=ui.cardType===el.dataset.t?null:el.dataset.t;render();break;
     case 'addType':dP().types.push({id:'t'+newId(),name:'Nowy rodzaj',role:'app',club:dP().clubs[0].id,crit:['','','','','']});render();break;
     case 'delType':if(dP().types.length<=1)return;if(!ask(el,'deltype','Usunąć ten rodzaj? Zapisane uderzenia zostaną, ale pokażą się jako „usunięty typ”.',{ok:'Usuń',danger:true}))return;dP().types.splice(+el.dataset.i,1);render();break;
     case 'delCourse':{const c=draftS.courses[+el.dataset.i];if(!ask(el,'delcourse',`Usunąć pole ${c.name}? Rozegrane rundy zostaną.`,{ok:'Usuń',danger:true}))return;draftS.courses.splice(+el.dataset.i,1);ui.editCourse=null;render();break;}
@@ -1617,9 +1816,12 @@ function render(){
   const ps=$('#playerSel');if(ps){ps.innerHTML=S.settings.players.map(p=>`<option value="${esc(p.id)}" ${p.id===S.settings.activePlayer?'selected':''}>${esc(playerLabel(p))}</option>`).join('');ps.hidden=S.settings.players.length<2&&ui.view!=='settings'}
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===ui.view?'page':'false'));
   const app=$('#app');
-  app.innerHTML=ui.view==='round'?renderRound():ui.view==='analysis'?renderAnalysis():ui.view==='compare'?renderCompare():renderSettings();
+  app.innerHTML=ui.view==='round'?renderRound():ui.view==='analysis'?renderAnalysis():ui.view==='compare'?renderCompare():ui.view==='roundcard'?renderRoundCardView():renderSettings();
+  if(ui.view==='analysis'||ui.view==='compare'||ui.view==='roundcard')hubKarty(app);
 }
 if(ui.rid&&(!S.rounds[ui.rid]||roundPlayer(S.rounds[ui.rid])!==P().id))ui.rid=null;
+window.__GOLF_RUNDA__=id=>{if(id&&id!==ui.cardRid){ui.cardRid=id;ui.cardType=null;render()}};
+if(window.__RUNDA__)ui.cardRid=window.__RUNDA__;
 render();
 initSync();
 })();
