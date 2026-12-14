@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate">
+<title>Karteczki – SPRAWY</title>
+<meta name="theme-color" content="#fff176">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sprawy">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="karteczki.css">
+</head>
+<body>
+<header>
+  <h1>Karteczki</h1>
+  <div class="nav" role="group" aria-label="Widok">
+    <button data-v="T" aria-pressed="true">Tablica</button>
+    <button data-v="K" aria-pressed="false">Kalendarz</button>
+    <button data-v="C" aria-pressed="false">Cykliczne</button>
+    <button data-v="G" aria-pressed="false">Kategorie</button>
+    <button data-v="A" aria-pressed="false">Archiwum</button>
+  </div>
+  <button class="main tT" id="bNew" title="Skrót: klawisz N">+ DODAJ WPIS</button>
+  <button class="tT" id="bAdd">+ Moja karteczka</button>
+  <button class="tT" id="bUndo" title="Ctrl+Z">Cofnij</button>
+  <button class="tT" id="bFit">Dopasuj (8)</button>
+  <label class="tT">Skala <input type="range" id="sk" min="50" max="180" value="100" step="5"> <span id="skv"></span></label>
+  <label class="tT">Pokaż dalsze <select id="far"><option value="0">nie</option><option value="1">do końca przyszłego roku</option><option value="2">2 lata</option><option value="3">3 lata</option><option value="99">wszystko</option></select></label>
+  <button class="tT" id="bPrint">Drukuj A4</button>
+  <span class="sep"></span>
+  <button class="cnt" id="cPrz" title="Sprawy ukryte do dnia przypomnienia">Przypomnienia: 0</button>
+  <button class="cnt" id="cDal" title="Sprawy z terminem dalej niż 90 dni">Dalsze: 0</button>
+  <button class="cnt sync" id="sync" title="Synchronizacja">…</button>
+  <p class="hint tT"><b>Karteczki terminowe</b> układają się same według terminu. Wrzucenie sprawy na karteczkę ustawia termin (PILNE = 3 dni, tydzień = 7, miesiąc = 30, kwartał = 90; z soboty, niedzieli i święta cofa na dzień roboczy). <b>Nowa sprawa:</b> klik w puste miejsce karteczki lub pod nazwą kategorii. <b>W treści:</b> „Kowalski – zarząd” (kategoria ze słownika), „do 20.12”, „od 1.04.2027 pilne”, „#prywatne”. <b>Przenoszenie:</b> chwyć sprawę myszką i upuść w innym kwadracie, pod inną kategorią lub na innej karteczce (zaznaczone Ctrl+klik przenoszą się razem). <b>Zmiana kategorii:</b> przeciągnięcie pod jej nazwę albo prawy przycisk → Kategoria. <b>Pogrubienie:</b> Ctrl+B w treści sprawy albo w menu sprawy. <b>Menu sprawy:</b> prawy przycisk lub przytrzymanie. <b>Przesuwanie karteczek:</b> chwyć pasek. <b>Powiększenie:</b> dwuklik na pasku.</p>
+</header>
+<main id="vT"><div id="board" aria-label="Tablica karteczek"></div></main>
+<main id="vK" hidden></main>
+<main id="vC" hidden></main>
+<main id="vG" hidden></main>
+<main id="vA" hidden></main>
+<main id="vS" hidden></main>
+<div class="pop" id="menu" role="dialog" aria-label="Opcje karteczki"></div>
+<div class="pop" id="imenu" role="dialog" aria-label="Opcje sprawy"></div>
+<div class="pop" id="dodaj" role="dialog" aria-label="Dodaj wpis"></div>
+<div id="toast" role="status"></div>
+<div id="druk"></div>
+<script src="logika.js"></script>
+<script src="synchronizacja.js"></script>
+<script src="karteczki.js"></script>
+</body>
+</html>
