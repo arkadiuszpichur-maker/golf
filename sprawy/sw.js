@@ -1,7 +1,7 @@
 // Service worker aplikacji SPRAWY (karteczki) – tryb offline.
 // Pliki aplikacji: najpierw sieć (świeża wersja), bez sieci – kopia z pamięci. Dane (IndexedDB) i API GitHub – bez pamięci.
 // Po zmianie plików aplikacji podbij WERSJA.
-const WERSJA = 'sprawy-v1';
+const WERSJA = 'sprawy-v2';
 const PLIKI = ['./', './index.html', './karteczki.css', './logika.js', './synchronizacja.js', './karteczki.js',
   './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './caveat-latin.woff2', './caveat-latin-ext.woff2'];
 
