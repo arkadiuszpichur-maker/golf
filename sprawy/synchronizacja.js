@@ -127,10 +127,15 @@ async function hubWyslij(stan) {
 function przyjmij(zdal, zrodlo, zKonfliktami) {
   const lok = cb.stan();
   const o = zKonfliktami ? { zmiany: new Set(meta.pending), bazowe: meta.bazowe } : {};
-  const { stan, konflikty } = KL.scal(lok, zdal, o);
+  const { stan, konflikty, przejete } = KL.przyjmijStan(lok, zdal, o);
+  if (przejete) meta.pending = [];   // urządzenie bez własnych zmian: stan zdalny zamiast scalania
   for (const k of konflikty) wpis(`Konflikt: „${k.opis}” zmieniona na dwóch urządzeniach – została nowsza zmiana (${k.wygral}, ${k.zm})${k.usunieta ? ', sprawa usunięta' : ''}.`, 'konflikt');
   KL.czysc(stan);
   const zmienilo = KL.kanon(stan) !== KL.kanon(lok);
+  if (przejete && zmienilo) {
+    meta.przejeto = meta.przejeto || {};
+    if (!meta.przejeto[zrodlo]) { meta.przejeto[zrodlo] = new Date().toISOString(); wpis(`Pierwsza synchronizacja (${zrodlo === 'hub' ? 'HUB AI' : 'repo'}): urządzenie bez własnych zmian – przejęto stan zdalny bez scalania.`, 'info'); }
+  }
   if (zmienilo) cb.zastosuj(stan, zrodlo);
   return konflikty.length;
 }
