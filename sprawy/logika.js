@@ -219,7 +219,44 @@ function doWyslania(lok, zdal) {
   return Object.keys(lok.gen || {}).some(k => !(zdal.gen || {})[k]);
 }
 function znaczniki(s) { const m = {}; if (s) for (const kol of KOLEKCJE) for (const [id, r] of Object.entries(s[kol] || {})) m[kol + '/' + id] = znacznik(r); return m; }
-Object.assign(KL, { FORMAT, KOLEKCJE, kanon, znacznik, nowszy, pusty, scal, czysc, doWyslania, znaczniki, kopia });
+
+// ---------- przyjęcie stanu zdalnego (repo GitHub albo lustro HUB AI) ----------
+// Rekordy, których urządzenie nie zmieniało: stan startowy (dev start / start-hub) i wystąpienia cykliczne (dev gen).
+const DEV_NIETKNIETE = new Set(['start', 'start-hub', 'gen']);
+function bezWlasnychZmian(s) {
+  if (!s) return true;
+  for (const kol of KOLEKCJE) for (const r of Object.values(s[kol] || {})) if (!DEV_NIETKNIETE.has(r.dev)) return false;
+  return !s.settings || DEV_NIETKNIETE.has(s.settings.dev);
+}
+// Urządzenie bez własnych zmian przejmuje stan zdalny (nie scala): rekord startowy usunięty w repo dawniej niż 180 dni
+// (nagrobek już wyczyszczony) nie wraca, a znaczniki gen z repo nie pozwalają odtworzyć zarchiwizowanych wystąpień.
+// Zostają tylko lokalne nadpisania HUB AI (start-hub – słowa rozpoznające klientów) dla rekordów obecnych w repo, gdy nowsze.
+function przejmij(lok, zdal) {
+  const w = kopia(zdal);
+  for (const kol of KOLEKCJE) for (const [id, r] of Object.entries((lok && lok[kol]) || {}))
+    if (r.dev === 'start-hub' && w[kol] && w[kol][id] && nowszy(r, w[kol][id])) w[kol][id] = kopia(r);
+  if (lok && lok.settings && lok.settings.dev === 'start-hub' && w.settings && nowszy(lok.settings, w.settings)) w.settings = kopia(lok.settings);
+  return w;
+}
+// Urządzenie z własnymi zmianami scala, ale bez wskrzeszania: pomija nietknięte rekordy startowe, których nie ma w stanie
+// zdalnym, i wystąpienia cykliczne (dev gen), których znacznik gen jest w stanie zdalnym, a rekordu już nie ma.
+function bezWskrzeszen(lok, zdal) {
+  const w = kopia(lok), g = zdal.gen || {};
+  for (const kol of KOLEKCJE) for (const [id, r] of Object.entries(w[kol] || {})) {
+    if ((zdal[kol] || {})[id]) continue;
+    if (r.dev === 'start' || r.dev === 'start-hub' || (r.dev === 'gen' && r.cyk && g[r.cyk + '|' + r.due])) delete w[kol][id];
+  }
+  return w;
+}
+// Jedno wejście: { stan, konflikty, przejete }. o – jak w scal (zmiany, bazowe – do wpisów o konfliktach).
+function przyjmijStan(lok, zdal, o = {}) {
+  // brak stanu zdalnego albo stan zupełnie pusty (np. puste lustro) – nic do przejęcia, lokalny bez zmian
+  if (!zdal || (!zdal.settings && KOLEKCJE.every(k => !Object.keys(zdal[k] || {}).length))) return { stan: lok, konflikty: [], przejete: false };
+  if (bezWlasnychZmian(lok)) return { stan: przejmij(lok, zdal), konflikty: [], przejete: true };
+  return Object.assign(scal(bezWskrzeszen(lok, zdal), zdal, o), { przejete: false });
+}
+Object.assign(KL, { FORMAT, KOLEKCJE, kanon, znacznik, nowszy, pusty, scal, czysc, doWyslania, znaczniki, kopia,
+  bezWlasnychZmian, przejmij, bezWskrzeszen, przyjmijStan });
 
 // Kolejność (ord): zachowuje najdłuższy rosnący podciąg, reszcie nadaje wartości pośrednie – zmienia się minimum rekordów.
 function nadajOrd(arr) {
