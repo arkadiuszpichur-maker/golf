@@ -444,7 +444,7 @@ const SYM=['!','+','0','−','−−'];
 const GCOL=['var(--g0)','var(--g1)','var(--g2)','var(--g3)','var(--g4)'];
 const LS='golf-shotlog-v1';
 const $=s=>document.querySelector(s);
-const APP_VER='golf-v16'; // = WERSJA w sw.js – podbijać razem
+const APP_VER='golf-v17'; // = WERSJA w sw.js – podbijać razem
 const HUB=(()=>{try{return window.self!==window.top}catch(e){return true}})();if(HUB)document.documentElement.classList.add('hub');
 // HUB: h3 + treść do następnego h3 → biała karta (wygląd jak MÓJ MAJĄTEK); filtry analizy → pasek
 function hubKarty(app){if(!HUB)return;const k=[...app.children];let sec=null;k.forEach(el=>{if(el.tagName==='H3'){sec=document.createElement('section');sec.className='hcard';app.insertBefore(sec,el)}if(sec&&el!==sec)sec.appendChild(el);else if(!sec&&el.classList&&el.classList.contains('row')&&el.querySelector('select')){const w=document.createElement('div');w.className='hfilters';app.insertBefore(w,el);w.appendChild(el)}})}
@@ -628,6 +628,8 @@ function normalize(s){
   if(!s.culV16){s.culV16=1;const sc=SEED_COURSES.find(x=>x.id==='belek-cullinan-olympos'),c=s.courses.find(x=>x.id==='belek-cullinan-olympos');let ch=false;   // golf-v16: CR/slope Olympos wg karty ze strony klubu
     if(sc&&c&&!c.verified){(c.tees||[]).forEach(t=>{const n=sc.tees.find(x=>x.id===t.id);if(n&&(t.cr!==n.cr||t.slope!==n.slope)){t.cr=n.cr;t.slope=n.slope;ch=true}});if(ch)c.note=sc.note}
     if(ch)seedAdd=true}
+  if(!s.wroV17){s.wroV17=1;const c=s.courses.find(x=>x.id==='wroclaw-gc'),t=c&&(c.tees||[]).find(x=>x.id==='e-white-m');   // golf-v17: dołek 14 białe 146→131 m wg strony klubu
+    if(t&&Array.isArray(t.lens)&&t.lens[13]===146){t.lens[13]=131;t.len=t.lens.reduce((p,q)=>p+(+q||0),0);seedAdd=true}}
   if(seedAdd&&s.players&&s.updated)s.updated=Date.now();
   if(!s.puttGroups)s.puttGroups=[{id:'pg1',name:'Krótkie'},{id:'pg2',name:'Średnie'},{id:'pg3',name:'Długie'}];
   if(!s.puttBuckets||s.puttBuckets.some(b=>!('max' in b))){const old=s.puttBuckets||[];const mx=[1,3,5,8,12,15,20,null],dg=['pg1','pg1','pg2','pg2','pg3','pg3','pg3','pg3'];
