@@ -99,11 +99,15 @@ function tick() {
 // ---------- budowa karteczek ----------
 const linie = x => !x ? 1 : MIAR.get(x.id) ?? Math.max(1, Math.ceil((x.t.length + 2) / CH));
 // Pomiar w DOM: wysokość kolumny (CAP), nagłówka kategorii (HDR) i każdej sprawy w liniach – nic nie może być ucięte.
-function pomiar() {
+// o: { w, h, mm } – rozmiar karteczki w px i skala (S3: karteczka z siatki albo wzorzec wydruku 75 × 125); bez o – jak na telefonie.
+function pomiar(o = {}) {
+  const mmP = o.mm || mm;
   const m = document.createElement('div'); m.style.cssText = 'position:absolute;visibility:hidden;left:-99999px;top:0';
-  m.innerHTML = `<div class="card sys"><div class="grip"><div class="title">X</div><span class="rng">X</span></div><div class="body"><div class="kol"></div><div class="kol" style="grid-template-rows:1fr 0fr"><div class="kw"><div class="gb"><div class="gh">X</div><ul>${S.items.map(liHTML).join('')}</ul></div></div><div class="kw"></div></div></div></div>`;
+  m.style.setProperty('--mm', mmP + 'px');
+  const rozm = o.w ? ` style="width:${o.w}px;height:${o.h}px"` : '';
+  m.innerHTML = `<div class="card sys"${rozm}><div class="grip"><div class="title">X</div><span class="rng">X</span></div><div class="body"><div class="kol"></div><div class="kol" style="grid-template-rows:1fr 0fr"><div class="kw"><div class="gb"><div class="gh">X</div><ul>${S.items.map(liHTML).join('')}</ul></div></div><div class="kw"></div></div></div></div>`;
   board.appendChild(m);
-  const unit = 2.9 * 1.32 * mm, kol = m.querySelectorAll('.kol')[1];
+  const unit = 2.9 * 1.32 * mmP, kol = m.querySelectorAll('.kol')[1];
   CAP = Math.floor(kol.clientHeight / unit) - 1.2;
   HDR = m.querySelector('.gh').getBoundingClientRect().height / unit + .15;
   MIAR = new Map([...m.querySelectorAll('li')].map(li => [li.dataset.i, Math.max(1, li.getBoundingClientRect().height / unit)]));
@@ -138,11 +142,11 @@ function badge(x) {
 }
 const liHTML = x => `<li data-i="${x.id}" title="${x.due ? 'Termin: ' + fmt(x.due) : x.rem ? 'Przypomnienie: ' + fmt(x.rem.d) : ''}" class="${x.done ? 'done' : ''} ${x.wr ? 'wr' : ''} ${!x.done && x.due && x.due < dzis() ? 'po' : ''} ${sel.has(x.id) ? 'sel' : ''}"><span class="h" draggable="true" title="Przeciągnij">⋮⋮</span><input type="checkbox" ${x.done ? 'checked' : ''} aria-label="Zrobione"><span class="t ${x.b || x.t.includes('!') ? 'pilne' : ''}" contenteditable="true" spellcheck="false">${esc(x.t)}</span>${x.cyk ? '<span class="cy" title="Z zadania cyklicznego">↻</span>' : ''}${badge(x)}</li>`;
 function kartaHTML(v) {
-  if (v.kind === 'sys') return `<div class="card sys ${v.key === 'D' ? 'dzis' : ''} ${v.far ? 'far' : ''}" data-c="${v.key}" data-p="${v.part}" style="--c:${v.far ? '#dfe9f5' : KOL[0]}">
+  if (v.kind === 'sys') return `<div class="card sys k-${v.key} ${v.key === 'D' ? 'dzis' : ''} ${v.far ? 'far' : ''}" data-c="${v.key}" data-p="${v.part}" data-kid="${v.key}:${v.part}" style="--c:${v.far ? '#dfe9f5' : KOL[0]}">
     <div class="grip" title="Przeciągnij, żeby zmienić kolejność. Dwuklik: powiększ."><div class="title">${esc(v.name)}${v.parts > 1 ? ` <small>${v.part}/${v.parts}</small>` : ''}</div><span class="rng">${v.rng}</span></div>
     <div class="body">${['L', 'P'].map(k => { const st = v.kol[k]; const blok = b => `<div class="gb" data-g="${b.g.id}"><div class="gh">${esc(b.g.name)}</div><ul data-g="${b.g.id}">${b.items.map(liHTML).join('')}</ul></div>`; return `<div class="kol" style="grid-template-rows:${st.sp}fr ${CAP - st.sp}fr"><div class="kw" data-kw="${k}G">${st.G.map(blok).join('')}</div><div class="kw" data-kw="${k}D">${st.D.map(blok).join('')}</div></div>`; }).join('')}</div></div>`;
   const c = v.c, wid = S.items.filter(x => x.card === c.id && !x.due && !ukryta(x));
-  return `<div class="card free" data-c="${c.id}" style="--c:${c.color}">
+  return `<div class="card free" data-c="${c.id}" data-kid="${c.id}" style="--c:${c.color}">
     <div class="grip" title="Przeciągnij, żeby zmienić kolejność. Dwuklik: powiększ."><div class="title" contenteditable="true" spellcheck="false">${esc(c.title)}</div><button class="mb" aria-label="Opcje karteczki">⋯</button></div>
     <div class="grid" style="--cols:${c.cols};--rows:${c.rows}">${c.labels.map((l, k) => `<div class="cell ${k % c.cols ? 'cl' : ''} ${k >= c.cols ? 'cr' : ''}" data-k="${k}"><div class="lab" contenteditable="true" spellcheck="false">${esc(l)}</div><ul>${wid.filter(x => (x.cell || 0) === k || (k === c.labels.length - 1 && (x.cell || 0) >= c.labels.length)).map(liHTML).join('')}</ul></div>`).join('')}</div></div>`;
 }
@@ -150,20 +154,80 @@ function liczniki() {
   $('cPrz').textContent = 'Przypomnienia: ' + S.items.filter(ukryta).length;
   $('cDal').textContent = 'Dalsze: ' + S.items.filter(x => !ukryta(x) && okno(x) === 'F').length;
 }
-function renderT() { board.innerHTML = ''; pomiar(); board.innerHTML = karteczki().map(kartaHTML).join(''); }
+// ---------- układ tablicy (S3) ----------
+// Szeroki ekran: stała siatka 5 × 2, dziesiąte miejsce = stos, gdy karteczek > 10. Kolejność karteczek zapamiętana na urządzeniu
+// (localStorage, nie synchronizowana). Telefon: karteczki jedna pod drugą jak dotąd.
+const UKL = 'sprawy-uklad-v1', OD = 10, MIEJSC = 10;
+let ukl = { kol: [] }, pelna = [], stosKarty = [], bylWaski = waski();
+try { const x = JSON.parse(localStorage.getItem(UKL)); if (x && Array.isArray(x.kol)) ukl = x; } catch (er) {}
+function zapiszUkl(kol) { ukl = { kol }; try { localStorage.setItem(UKL, JSON.stringify(ukl)); } catch (er) {} }
+const jestD = v => v.kind === 'sys' && v.key === 'D';
+const idK = v => v.kind === 'sys' ? v.key + ':' + v.part : v.c.id;
+// Kolejność wg zapamiętanego układu; nowe karteczki (np. część 2/2) wchodzą za swoim poprzednikiem z naturalnej kolejności.
+function uloz(lista) {
+  const poId = new Map(lista.map(v => [idK(v), v]));
+  const out = (ukl.kol || []).filter(id => poId.has(id)), ma = new Set(out);
+  lista.forEach((v, i) => {
+    const id = idK(v); if (ma.has(id)) return;
+    let p = -1; for (let j = i - 1; j >= 0 && p < 0; j--) p = out.indexOf(idK(lista[j]));
+    out.splice(p + 1, 0, id); ma.add(id);
+  });
+  return out.map(id => poId.get(id));
+}
+// Plansza = pierwsze 10 miejsc; gdy karteczek jest więcej – 9 na tablicy i stos. NA DZIŚ nigdy nie trafia na stos.
+function rozdziel(u) {
+  if (u.length <= MIEJSC) return { plansza: u, stos: [] };
+  const pl = u.slice(0, MIEJSC - 1), st = u.slice(MIEJSC - 1);
+  for (const v of st.filter(jestD)) {
+    let j = -1; pl.forEach((x, i) => { if (!jestD(x)) j = i; });
+    if (j < 0) break;
+    const x = pl[j]; pl[j] = v; st[st.indexOf(v)] = x;
+  }
+  return { plansza: pl, stos: st };
+}
+function zamienKarty(a, b) {
+  const ids = pelna.map(idK), i = ids.indexOf(a), j = ids.indexOf(b); if (i < 0 || j < 0 || i === j) return false;
+  const naStosie = k => pelna.length > MIEJSC && k >= MIEJSC - 1;
+  if ((jestD(pelna[i]) && naStosie(j)) || (jestD(pelna[j]) && naStosie(i))) { toast('NA DZIŚ zostaje na tablicy.'); return false; }
+  [ids[i], ids[j]] = [ids[j], ids[i]]; zapiszUkl(ids); return true;
+}
+// Wyciągnięcie karteczki ze stosu na tablicę: zamiana z ostatnią karteczką tablicy inną niż NA DZIŚ.
+function wyciagnij(id) {
+  const k = pelna.map(idK).indexOf(id); if (k < MIEJSC - 1 || pelna.length <= MIEJSC) return true;
+  let j = -1; pelna.slice(0, MIEJSC - 1).forEach((v, i) => { if (!jestD(v)) j = i; });
+  return j >= 0 && zamienKarty(id, idK(pelna[j]));
+}
+function geom() {
+  const m = $('vT'); if (!m.clientWidth || !m.clientHeight) return null;
+  return { w: (m.clientWidth - 6 * OD) / 5, h: (m.clientHeight - 3 * OD) / 2 };
+}
+const ileSpraw = v => v.kind === 'sys' ? ['L', 'P'].reduce((n, k) => n + ['G', 'D'].reduce((m, q) => m + v.kol[k][q].reduce((a, b) => a + b.items.length, 0), 0), 0) : S.items.filter(x => x.card === v.c.id && !x.due && !ukryta(x)).length;
+const nazwaK = v => v.kind === 'sys' ? v.name + (v.parts > 1 ? ` ${v.part}/${v.parts}` : '') : v.c.title;
+const stosHTML = n => `<div class="stos" id="stosEl" tabindex="0" role="button" aria-label="Stos: ${n} karteczek" title="Kliknij, żeby rozwinąć listę"><div class="et">STOS</div><div class="lic">${n}</div></div>`;
+const slotHTML = () => '<div class="slot" tabindex="0" role="button" title="Wolne miejsce – kliknij, żeby dodać własną karteczkę">+</div>';
+function renderT() {
+  const szeroki = !waski();
+  board.classList.toggle('siatka', szeroki);
+  board.innerHTML = '';
+  dopasuj();
+  const g = szeroki ? geom() : null;
+  pomiar(g ? { w: g.w, h: g.h } : {});
+  const lista = karteczki();
+  if (!g) { pelna = lista; stosKarty = []; board.innerHTML = lista.map(kartaHTML).join(''); return; }
+  const { plansza, stos } = rozdziel(uloz(lista));
+  pelna = plansza.concat(stos); stosKarty = stos;
+  board.innerHTML = plansza.map(kartaHTML).join('') + (stos.length ? stosHTML(stos.length) : Array.from({ length: MIEJSC - plansza.length }, slotHTML).join(''));
+  if ($('stos').style.display === 'block') { if (stos.length) rysujStos(); else $('stos').style.display = 'none'; }
+}
 function render() { pend = false; zdalneCzekaja = false; liczniki(); if (widok === 'T') renderT(); else if (widok === 'K') renderK(); else if (widok === 'C') renderC(); else if (widok === 'G') renderG(); else if (widok === 'S') renderS(); else renderA(); }
 function pozniej() { setTimeout(() => { const a = document.activeElement; if (a && a.isContentEditable && board.contains(a)) pend = true; else render(); }, 0); }
-function setMm(px, zapamietaj) {
-  mm = Math.max(1.6, Math.min(7, px)); board.style.setProperty('--mm', mm + 'px'); $('sk').value = Math.round(mm / K * 100); $('skv').textContent = Math.round(mm / K * 100) + '%';
-  if (zapamietaj !== undefined && !waski()) { S.skala = zapamietaj; save(); }
-}
-// Dopasuj: 2 rzędy karteczek na ekranie (na telefonie – karteczka na całą szerokość).
-function dopasuj(zapamietaj) {
-  const m = $('vT');
+function setMm(px) { mm = Math.max(1.6, Math.min(7, px)); board.style.setProperty('--mm', mm + 'px'); }
+// Skala: telefon – karteczka na całą szerokość; komputer – z rozmiaru karteczki w siatce 5 × 2 (czcionka rośnie z karteczką).
+function dopasuj() {
+  const m = $('vT'); if (!m.clientWidth) return;
   if (waski()) { setMm((m.clientWidth - 2) / 83); return; }
-  setMm(Math.min((m.clientHeight - 6) / 262, (m.clientWidth - 18) / 320), zapamietaj ? null : undefined);
+  const g = geom(); if (g) setMm(Math.max(3, Math.min(6.5, Math.sqrt(g.w * g.h / (75 * 125)))));
 }
-function skalaStartowa() { if (!waski() && S.skala) setMm(K * S.skala / 100); else dopasuj(); }
 function focusEnd(el) { if (!el) return; el.focus(); const r = document.createRange(); r.selectNodeContents(el); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 
 // ---------- edycja ----------
@@ -199,6 +263,7 @@ board.addEventListener('input', e => {
   save();
 });
 board.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.stos,.slot')) { e.preventDefault(); e.target.click(); return; }
   const t = e.target; if (!t.isContentEditable) return;
   if (e.key === 'Escape') { t.blur(); return; }
   if ((t.classList.contains('title') || t.classList.contains('lab')) && e.key === 'Enter') { e.preventDefault(); t.blur(); return; }
@@ -236,6 +301,8 @@ board.addEventListener('mousedown', e => {
   if (sel.size && e.button === 0) wyczyscSel();
 });
 board.addEventListener('click', e => {
+  if (e.target.closest('.stos')) { const p = $('stos'); if (p.style.display === 'block') p.style.display = 'none'; else otworzStos(); return; }
+  if (e.target.closest('.slot')) { dodajKarteczke(); return; }
   const mb = e.target.closest('.mb'); if (mb) { otworzMenu(mb.closest('.card').dataset.c, mb); return; }
   const b = e.target.closest('.bd,.cy'); if (b) { const li = b.closest('li'); wyczyscSel(); sel.add(li.dataset.i); li.classList.add('sel'); otworzIm(e.clientX, e.clientY); return; }
   if (e.ctrlKey || e.metaKey || e.target.closest('li')) return;
@@ -260,7 +327,7 @@ board.addEventListener('pointerdown', e => {
   if (li && e.pointerType === 'mouse' && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.target.closest('input,.bd,.cy') && !li.contains(document.activeElement)) { chwyc(e, li); return; }
   if (e.pointerType !== 'mouse') return;               // telefon: bez przeciągania palcem (przewijanie); przenoszenie przez menu
   const g = e.target.closest('.grip'); if (!g || e.target.closest('.mb')) return;
-  const el = g.closest('.card'); if (el.classList.contains('far')) return;
+  const el = g.closest('.card'); if (waski() && el.classList.contains('far')) return;
   const tt = e.target.closest('.free .title'); if (tt && document.activeElement === tt) return;
   e.preventDefault();
   const sx = e.clientX, sy = e.clientY; let ruch = false, cel = null, przed = true;
@@ -270,13 +337,14 @@ board.addEventListener('pointerdown', e => {
     el.style.transform = `translate(${ev.clientX - sx}px,${ev.clientY - sy}px)`;
     document.querySelectorAll('.card.tgt').forEach(c => c.classList.remove('tgt'));
     el.style.pointerEvents = 'none'; const pod = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.card'); el.style.pointerEvents = '';
-    cel = pod && !pod.classList.contains('far') && pod.dataset.c !== el.dataset.c ? pod : null;
+    cel = pod && (!waski() || !pod.classList.contains('far')) && pod.dataset.kid !== el.dataset.kid ? pod : null;
     if (cel) { cel.classList.add('tgt'); const r = cel.getBoundingClientRect(); przed = ev.clientX < r.left + r.width / 2; }
   };
   const up = () => {
     g.removeEventListener('pointermove', mv); g.removeEventListener('pointerup', up); g.removeEventListener('pointercancel', up);
     if (!ruch) { if (tt) focusEnd(tt); return; }
-    if (cel) { snap(); const a = el.dataset.c, b = cel.dataset.c; S.order = S.order.filter(k => k !== a); const i = S.order.indexOf(b); S.order.splice(przed ? i : i + 1, 0, a); save(); }
+    if (cel && !waski()) zamienKarty(el.dataset.kid, cel.dataset.kid);                 // komputer: zamiana miejscami (układ na tym urządzeniu)
+    else if (cel) { snap(); const a = el.dataset.c, b = cel.dataset.c; S.order = S.order.filter(k => k !== a); const i = S.order.indexOf(b); S.order.splice(przed ? i : i + 1, 0, a); save(); }
     renderT();
   };
   g.addEventListener('pointermove', mv); g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
@@ -354,10 +422,42 @@ board.addEventListener('drop', e => {
 });
 board.addEventListener('dragend', () => { dragId = null; document.querySelectorAll('.over,.drag').forEach(x => x.classList.remove('over', 'drag')); });
 
+// ---------- stos karteczek (S3) ----------
+function rysujStos() {
+  $('stos').innerHTML = `<div class="tt">Stos: ${stosKarty.length} ${stosKarty.length === 1 ? 'karteczka' : 'karteczek'}</div><div class="mt">Przeciągnij karteczkę na tablicę, żeby zamienić je miejscami (albo kliknij pozycję).</div>`
+    + stosKarty.map(v => `<div class="sitem" data-id="${esc(idK(v))}" title="Przeciągnij na karteczkę na tablicy"><b>${esc(nazwaK(v))}</b><span>spraw: ${ileSpraw(v)}</span></div>`).join('');
+}
+function otworzStos() {
+  if (!stosKarty.length) return;
+  zamknij(); rysujStos();
+  const p = $('stos'), r = $('stosEl').getBoundingClientRect();
+  p.style.display = 'block'; pozycja(p, r.right - p.offsetWidth, r.top - p.offsetHeight - 8);
+}
+$('stos').addEventListener('pointerdown', e => {
+  const it = e.target.closest('.sitem'); if (!it || e.button !== 0) return;
+  e.preventDefault();
+  const id = it.dataset.id, sx = e.clientX, sy = e.clientY, nazwa = it.querySelector('b').textContent;
+  let drag = false, ghost = null, cel = null;
+  const sprzataj = () => { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); if (ghost) ghost.remove(); document.body.classList.remove('ciagne'); document.querySelectorAll('.card.tgt').forEach(c => c.classList.remove('tgt')); };
+  const mv = ev => {
+    if (!drag) { if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 5) return; drag = true; ghost = document.createElement('div'); ghost.className = 'ghost'; ghost.textContent = nazwa; document.body.appendChild(ghost); document.body.classList.add('ciagne'); }
+    ghost.style.left = ev.clientX + 12 + 'px'; ghost.style.top = ev.clientY + 10 + 'px';
+    document.querySelectorAll('.card.tgt').forEach(c => c.classList.remove('tgt'));
+    const pod = document.elementFromPoint(ev.clientX, ev.clientY); cel = pod && pod.closest('#board .card');
+    if (cel) cel.classList.add('tgt');
+  };
+  const up = () => {
+    sprzataj();
+    const ok = drag ? (cel && zamienKarty(id, cel.dataset.kid)) : wyciagnij(id);
+    if (ok) { zamknij(); renderT(); if (drag) toast('Zamieniono karteczki miejscami.'); }
+  };
+  document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up);
+});
+
 // ---------- menu mojej karteczki ----------
 function pozycja(p, x, y) { p.style.display = 'block'; p.style.left = Math.max(8, Math.min(innerWidth - p.offsetWidth - 8, x)) + 'px'; p.style.top = Math.max(8, Math.min(innerHeight - p.offsetHeight - 8, y)) + 'px'; }
 function otworzMenu(id, btn) { mCard = id; delArm = false; rysujMenu(); const r = btn.getBoundingClientRect(); pozycja(menu, r.left - 260, r.bottom + 6); }
-function zamknij() { menu.style.display = 'none'; im.style.display = 'none'; mCard = null; if (zdalneCzekaja) setTimeout(() => { if (zdalneCzekaja) render(); }, 0); }
+function zamknij() { menu.style.display = 'none'; im.style.display = 'none'; $('stos').style.display = 'none'; $('pomoc').style.display = 'none'; mCard = null; if (zdalneCzekaja) setTimeout(() => { if (zdalneCzekaja) render(); }, 0); }
 function rysujMenu() {
   const c = wolna(mCard); if (!c) return zamknij();
   const b = (m, v, txt, on, cls = '', st = '') => `<button data-m="${m}" data-v="${v}" class="${cls} ${on ? 'on' : ''}" style="${st}">${txt}</button>`;
@@ -416,13 +516,15 @@ function wykonaj(a, v) {
 }
 im.addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (b) wykonaj(b.dataset.a, b.dataset.v); });
 im.addEventListener('change', e => { if (e.target.dataset.a === 'dueD' && e.target.value) wykonaj('due', e.target.value); });
-document.addEventListener('pointerdown', e => { if (!e.target.closest('.pop') && !e.target.closest('.mb') && !e.target.closest('#bNew')) { const otwarte = [menu, im, $('dodaj')].some(p => p.style.display === 'block'); menu.style.display = 'none'; im.style.display = 'none'; $('dodaj').style.display = 'none'; mCard = null; if (otwarte && zdalneCzekaja) setTimeout(render, 0); } });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.pop') && !e.target.closest('.mb') && !e.target.closest('#bNew') && !e.target.closest('#bHelp') && !e.target.closest('.stos')) { const otwarte = [menu, im, $('dodaj'), $('stos'), $('pomoc')].some(p => p.style.display === 'block'); menu.style.display = 'none'; im.style.display = 'none'; $('dodaj').style.display = 'none'; $('stos').style.display = 'none'; $('pomoc').style.display = 'none'; mCard = null; if (otwarte && zdalneCzekaja) setTimeout(render, 0); } });
 
 // ---------- DODAJ WPIS ----------
 let DS = { w: 'D', g: null, auto: true, t: '' };
 function otworzDodaj() {
   zamknij(); DS.t = ''; DS.auto = true; DS.g = null; rysujDodaj();
-  const b = $('bNew').getBoundingClientRect(); pozycja($('dodaj'), b.left, b.bottom + 6); $('dT').focus();
+  const b = $('bNew').getBoundingClientRect(), p = $('dodaj'); p.style.display = 'block';
+  if (waski()) pozycja(p, b.left, b.bottom + 6); else pozycja(p, b.left - p.offsetWidth - 8, b.top);
+  $('dT').focus();
 }
 function rysujDodaj() {
   const d = $('dodaj');
@@ -618,22 +720,25 @@ document.querySelector('.nav').addEventListener('click', e => { const b = e.targ
 $('cPrz').onclick = () => przelacz('K');
 $('cDal').onclick = () => { S.far = S.far || 3; $('far').value = S.far; save(); przelacz('T'); toast('Pokazuję sprawy dalsze niż 90 dni.'); };
 $('far').onchange = e => { S.far = +e.target.value; save(); renderT(); };
-$('bAdd').onclick = () => {
+function dodajKarteczke() {
   snap(); const c = { id: uid(), title: 'Nowa karteczka', color: KOL[0], cols: 2, rows: 1, labels: ['', ''] };
   S.free.push(c); S.order.push(c.id); renderT(); save();
-  const t = board.querySelector(`.card[data-c="${c.id}"] .title`); t.scrollIntoView({ block: 'nearest' }); t.focus();
-  const r = document.createRange(); r.selectNodeContents(t); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-};
+  if (!waski() && !board.querySelector(`.card[data-c="${c.id}"]`)) { wyciagnij(c.id); renderT(); }   // nowa karteczka od razu na tablicy, nie na stosie
+  const t = board.querySelector(`.card[data-c="${c.id}"] .title`); if (!t) { toast('Nowa karteczka jest na stosie.'); return; }
+  t.scrollIntoView({ block: 'nearest' }); t.focus();
+  const r = document.createRange(); r.selectNodeContents(t); const s2 = getSelection(); s2.removeAllRanges(); s2.addRange(r);
+}
+$('bAdd').onclick = dodajKarteczke;
+$('bHelp').onclick = () => { const p = $('pomoc'); if (p.style.display === 'block') { p.style.display = 'none'; return; } zamknij(); const r = $('bHelp').getBoundingClientRect(); p.style.display = 'block'; pozycja(p, r.left - p.offsetWidth - 8, r.bottom - p.offsetHeight); };
 $('bUndo').onclick = cofnij;
 $('bNew').onclick = otworzDodaj;
-$('bFit').onclick = () => dopasuj(true);
-$('sk').oninput = e => setMm(K * e.target.value / 100, +e.target.value);
 $('sync').onclick = () => przelacz('S');
 // Wydruk A4: po 4 karteczki 75 × 125 mm w skali 100%, linie cięcia, kolory zachowane.
 $('bPrint').onclick = () => {
-  const d = $('druk'), k = karteczki(); let h = '';
+  const d = $('druk'); pomiar({ w: 75 * K, h: 125 * K, mm: K }); const k = karteczki(); let h = '';
   for (let i = 0; i < k.length; i += 4) h += '<div class="strona">' + k.slice(i, i + 4).map(kartaHTML).join('') + '</div>';
   d.innerHTML = h; d.querySelectorAll('[contenteditable]').forEach(x => x.removeAttribute('contenteditable'));
+  renderT();                                                                          // z powrotem pomiar wg karteczki na ekranie
   try { window.print(); } catch (er) {}
   toast('Drukuj na A4 w skali 100% (bez dopasowania do strony), z grafiką tła.');
 };
@@ -644,9 +749,18 @@ const zapisany = await SY.start({ stan: () => { if (tSave) utrwal(); return stan
 stan = zapisany && zapisany.format === KL.FORMAT ? zapisany : KL.stanStartowy();
 S = KL.doPamieci(stan);
 tick(); utrwal(); SY.zapiszStan(stan);
-$('far').value = S.far || 0; render(); skalaStartowa();
+$('far').value = S.far || 0; bylWaski = waski(); render();
 SY.uruchomCykl();
-addEventListener('resize', () => { clearTimeout(window._rz); window._rz = setTimeout(() => { if (waski() || !S.skala) dopasuj(); }, 200); });
+addEventListener('resize', () => {
+  clearTimeout(window._rz);
+  window._rz = setTimeout(() => {
+    if (widok !== 'T') return;
+    if (waski() && bylWaski) { dopasuj(); return; }
+    const a = document.activeElement;
+    if (a && a.isContentEditable && board.contains(a)) { pend = true; return; }
+    bylWaski = waski(); renderT();
+  }, 200);
+});
 setInterval(() => { const a = document.activeElement; if (tick() && !(a && a.isContentEditable)) render(); }, 60000);
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
@@ -658,6 +772,7 @@ self.KARTECZKI = {
   zmien(id, pola) { const x = item(id); if (!x) return false; Object.assign(x, pola); utrwal(); render(); return true; },
   odhacz(id) { const x = item(id); if (!x) return false; x.done = true; x.doneAt = dzis(); x.wr = false; utrwal(); render(); return true; },
   usun(id) { S.items = S.items.filter(x => x.id !== id); utrwal(); render(); },
+  nowaKarteczka(t) { const c = { id: uid(), title: t || 'Karteczka', color: KOL[0], cols: 2, rows: 1, labels: ['', ''] }; S.free.push(c); S.order.push(c.id); utrwal(); render(); return c.id; },
   ustawSync: z => SY.ustawKonfig(z),
   synchronizuj: () => SY.synchronizuj('test'),
   status: () => SY.status(),
