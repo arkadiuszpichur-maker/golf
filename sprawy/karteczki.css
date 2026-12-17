@@ -173,9 +173,62 @@ header .sync.wyl{opacity:.8}
   .nav{flex:1 1 100%;overflow-x:auto}
   .nav button{flex:1;padding:0 6px;font-size:13px}
   header #bUndo,header #bFit,header label.tT:has(#sk),header #bPrint,header .hint{display:none!important}
+  header #bHelp{display:none!important}
   header #bNew,header #bNew[hidden]{display:block!important;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:90;min-height:56px;padding:0 22px;font-size:17px;font-weight:600;border-radius:28px;box-shadow:0 8px 22px rgba(36,87,214,.45)}
   #board{padding-bottom:90px}
   .pop{width:calc(100vw - 16px)!important;max-width:420px}
   .pop .inp,.pop input[type=date],.pop select{font-size:16px}
 }
 @supports (height:100dvh){body{height:100dvh}}
+
+/* --- S3 (17.12.2026): układ na komputerze – menu pionowe po prawej, tablica 5 × 2 bez przewijania, stos, kolory pasków.
+   Telefon (≤ 700 px) i wydruk A4 – bez zmian układu (wydruk dostaje tylko kolory pasków). --- */
+#bHelp{display:none}
+@media screen and (min-width:701px){
+  body{flex-direction:row}
+  header{order:2;flex:none;width:172px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;padding:10px 8px;border-bottom:0;border-left:1px solid var(--line);overflow-y:auto}
+  header h1{display:none}
+  header .main{order:1;min-height:42px;font-weight:600}
+  header .nav{order:2;flex-direction:column;gap:6px;border:0;border-radius:0;overflow:visible}
+  header .nav button{border:1px solid var(--line);border-radius:8px;min-height:36px}
+  header .nav button[aria-pressed=true]{border-color:var(--acc)}
+  header #bAdd{order:3}
+  header #bUndo{order:4}
+  header label.tT{order:5;flex-direction:column;align-items:stretch;gap:3px}
+  header label.tT select{width:100%}
+  header #bPrint{order:6}
+  header #cPrz{order:7}
+  header #cDal{order:8}
+  header #bHelp{order:9;display:block}
+  header .sep{order:10}
+  header .sync{order:11;white-space:normal;text-align:left;font-size:12px;line-height:1.3;padding:6px 8px;min-height:36px;height:auto;overflow-wrap:anywhere}
+  main{order:1}
+  #vT{overflow:hidden}
+  #board.siatka{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;padding:10px;min-height:0;align-content:stretch}
+  #board.siatka .card{width:auto;height:auto;min-width:0;min-height:0}
+  .slot{border:2px dashed var(--line);border-radius:3px;display:flex;align-items:center;justify-content:center;font:700 calc(9*var(--mm))/1 var(--hand);color:var(--line);cursor:pointer;min-height:0}
+  .slot:hover,.slot:focus-visible{color:var(--acc);border-color:var(--acc);outline:0}
+  .stos{position:relative;min-height:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--pen)}
+  .stos::before,.stos::after{content:"";position:absolute;inset:0;background:#fff176;border-radius:1px;box-shadow:0 1px 2px rgba(0,0,0,.2),0 10px 14px -10px rgba(0,0,0,.45)}
+  .stos::before{transform:rotate(-2.2deg);background:#ffd180}
+  .stos::after{transform:rotate(1.6deg);background:#fff176}
+  .stos>*{position:relative;z-index:1}
+  .stos .et{font:700 calc(4.4*var(--mm))/1 var(--hand)}
+  .stos .lic{font:700 calc(20*var(--mm))/1 var(--hand)}
+  .stos:focus-visible{outline:3px dashed var(--acc);outline-offset:4px}
+  #stos{width:300px}
+  #stos .sitem{display:flex;gap:8px;align-items:center;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:5px;cursor:grab;background:var(--soft);user-select:none}
+  #stos .sitem:hover{border-color:var(--acc)}
+  #stos .sitem b{flex:1;overflow-wrap:anywhere;font-weight:600;font-size:13.5px}
+  #stos .sitem span{font-size:12px;opacity:.7;white-space:nowrap}
+  #pomoc{width:430px;font-size:13px;line-height:1.45}
+  #pomoc p{margin:0 0 8px}
+}
+/* kolory pasków tytułowych (tło karteczek zostaje żółte); te same na ekranie i na wydruku, nie na telefonie */
+@media (min-width:701px),print{
+  .card.sys.k-D .grip{background:#d32f2f;color:#fff}
+  .card.sys.k-P .grip{background:#fb8c00}
+  .card.sys.k-T .grip{background:#e0a800}
+  .card.sys.k-M .grip{background:#26b5a8}
+  .card.sys.k-Q .grip{background:#9aa3ad}
+}
