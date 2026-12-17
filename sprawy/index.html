@@ -27,15 +27,13 @@
   <button class="main tT" id="bNew" title="Skrót: klawisz N">+ DODAJ WPIS</button>
   <button class="tT" id="bAdd">+ Moja karteczka</button>
   <button class="tT" id="bUndo" title="Ctrl+Z">Cofnij</button>
-  <button class="tT" id="bFit">Dopasuj (8)</button>
-  <label class="tT">Skala <input type="range" id="sk" min="50" max="180" value="100" step="5"> <span id="skv"></span></label>
   <label class="tT">Pokaż dalsze <select id="far"><option value="0">nie</option><option value="1">do końca przyszłego roku</option><option value="2">2 lata</option><option value="3">3 lata</option><option value="99">wszystko</option></select></label>
   <button class="tT" id="bPrint">Drukuj A4</button>
   <span class="sep"></span>
   <button class="cnt" id="cPrz" title="Sprawy ukryte do dnia przypomnienia">Przypomnienia: 0</button>
   <button class="cnt" id="cDal" title="Sprawy z terminem dalej niż 90 dni">Dalsze: 0</button>
+  <button class="cnt" id="bHelp" title="Instrukcja" aria-label="Instrukcja">?</button>
   <button class="cnt sync" id="sync" title="Synchronizacja">…</button>
-  <p class="hint tT"><b>Karteczki terminowe</b> układają się same według terminu. Wrzucenie sprawy na karteczkę ustawia termin (PILNE = 3 dni, tydzień = 7, miesiąc = 30, kwartał = 90; z soboty, niedzieli i święta cofa na dzień roboczy). <b>Nowa sprawa:</b> klik w puste miejsce karteczki lub pod nazwą kategorii. <b>W treści:</b> „Kowalski – zarząd” (kategoria ze słownika), „do 20.12”, „od 1.04.2027 pilne”, „#prywatne”. <b>Przenoszenie:</b> chwyć sprawę myszką i upuść w innym kwadracie, pod inną kategorią lub na innej karteczce (zaznaczone Ctrl+klik przenoszą się razem). <b>Zmiana kategorii:</b> przeciągnięcie pod jej nazwę albo prawy przycisk → Kategoria. <b>Pogrubienie:</b> Ctrl+B w treści sprawy albo w menu sprawy. <b>Menu sprawy:</b> prawy przycisk lub przytrzymanie. <b>Przesuwanie karteczek:</b> chwyć pasek. <b>Powiększenie:</b> dwuklik na pasku.</p>
 </header>
 <main id="vT"><div id="board" aria-label="Tablica karteczek"></div></main>
 <main id="vK" hidden></main>
@@ -45,6 +43,8 @@
 <main id="vS" hidden></main>
 <div class="pop" id="menu" role="dialog" aria-label="Opcje karteczki"></div>
 <div class="pop" id="imenu" role="dialog" aria-label="Opcje sprawy"></div>
+<div class="pop" id="pomoc" role="dialog" aria-label="Instrukcja"><div class="tt">Jak to działa</div><p><b>Karteczki terminowe</b> układają się same według terminu. Wrzucenie sprawy na karteczkę ustawia termin (PILNE = 3 dni, tydzień = 7, miesiąc = 30, kwartał = 90; z soboty, niedzieli i święta cofa na dzień roboczy).</p><p><b>Nowa sprawa:</b> klik w puste miejsce karteczki lub pod nazwą kategorii albo „+ DODAJ WPIS” (klawisz N). <b>W treści:</b> „Kowalski – zarząd” (kategoria ze słownika), „do 20.12”, „od 1.04.2027 pilne”, „#prywatne”.</p><p><b>Przenoszenie:</b> chwyć sprawę myszką i upuść w innym kwadracie, pod inną kategorią lub na innej karteczce (zaznaczone Ctrl+klik przenoszą się razem). <b>Zmiana kategorii:</b> przeciągnięcie pod jej nazwę albo prawy przycisk → Kategoria. <b>Pogrubienie:</b> Ctrl+B w treści sprawy albo w menu sprawy. <b>Menu sprawy:</b> prawy przycisk lub przytrzymanie.</p><p><b>Tablica:</b> 5 kolumn × 2 rzędy. Karteczki zamieniasz miejscami, przeciągając pasek tytułowy na inną karteczkę. Gdy karteczek jest więcej niż 10, dziesiąte miejsce to stos z licznikiem: kliknij, żeby rozwinąć listę; przeciągnij karteczkę ze stosu na tablicę, żeby zamienić je miejscami (klik w pozycję listy też wyciąga ją na tablicę). NA DZIŚ zawsze zostaje na tablicy. Układ jest zapamiętany na tym urządzeniu. <b>Powiększenie:</b> dwuklik na pasku.</p></div>
+<div class="pop" id="stos" role="dialog" aria-label="Stos karteczek"></div>
 <div class="pop" id="dodaj" role="dialog" aria-label="Dodaj wpis"></div>
 <div id="toast" role="status"></div>
 <div id="druk"></div>
