@@ -161,7 +161,7 @@ const DNI_SK = ['pn', 'wt', 'śr', 'cz', 'pt', 'sb', 'nd'];
 // ====== stan lokalny (localStorage; token tylko tutaj) ======
 function nowyStan() {
   return { konfig: { token: '', repo: REPO_DOMYSLNE, dev: 'tel-' + Math.random().toString(36).slice(2, 8), api: '' },
-           slowniki: null, snapshot: null, kolejka: [], lokalne: [], cofniete: [], ostatnia: '', blad: '' };
+           slowniki: null, snapshot: null, kolejka: [], lokalne: [], cofniete: [], cofnieteEv: {}, ostatnia: '', blad: '' };
 }
 let S = nowyStan();
 try { const j = localStorage.getItem(KLUCZ); if (j) S = Object.assign(nowyStan(), JSON.parse(j)); } catch (e) { /* pusty stan */ }
@@ -214,9 +214,17 @@ function opisZakresu(od, do_) { const z = zakresZDo(od, do_); return `${plPelna(
 // ====== dane: słowniki + snapshot + lokalne zdarzenia ======
 const slow = () => S.slowniki || { napoje: [], miejsca: [], kategorie: [], wydarzenia: [], ustawienia: {} };
 function kategoriaDom(id) { const k = slow().kategorie.find(x => x.id === id); return !!k && (k.nazwa || '').toLowerCase() === KAT_DOM.toLowerCase(); }
+// UUID zdarzeń z telefonu, które PC już rozpatrzył (snapshot.przetworzone): dla nich liczy się wyłącznie stan z PC.
+const przetw = () => new Set((S.snapshot && S.snapshot.przetworzone) || []);
+// Cofnięcia wysłane, ale jeszcze nieprzetworzone przez PC (+ stare, sprzed wersji alko-v2, do pierwszego snapshotu z PC).
+function cofnieteIds() {
+  const p = przetw(), c = new Set(S.cofniete || []);
+  for (const zd of Object.keys(S.cofnieteEv || {})) if (!p.has(zd)) for (const i of S.cofnieteEv[zd]) c.add(i);
+  return c;
+}
 function wydarzenia() {
-  const w = slow().wydarzenia.slice();
-  for (const e of S.lokalne) if (e.typ === 'wydarzenie_dodane' && !w.some(x => x.id === e.id)) {
+  const w = slow().wydarzenia.slice(), p = przetw();
+  for (const e of S.lokalne) if (e.typ === 'wydarzenie_dodane' && !p.has(e.id) && !w.some(x => x.id === e.id)) {
     w.push({ id: e.id, nazwa: e.nazwa, kategoria_id: e.kategoria_id, miejsce_id: e.miejsce_id, data_od: e.data_od, data_do: e.data_do, pora: e.pora || null });
   }
   return w;
@@ -234,8 +242,9 @@ function pasujace(d, pora) {                              // jak alko._pasujace:
 function wpisy() {                                        // snapshot ∪ lokalne (po UUID), bez cofniętych
   const m = new Map();
   for (const w of ((S.snapshot && S.snapshot.wpisy) || [])) m.set(w.id, { id: w.id, data: w.data, pora: w.pora, napoj_id: w.napoj_id, nazwa: w.nazwa, ilosc: w.ilosc, ml: w.ml, procent: w.procent, okazja_id: w.okazja_id, gramy: gramy(w.ilosc, w.ml, w.procent) });
-  for (const e of S.lokalne) if (e.typ === 'wpis_dodany') for (const l of e.linie) if (!m.has(l.id)) m.set(l.id, { id: l.id, data: e.data, pora: e.pora, napoj_id: l.napoj_id, nazwa: l.opis, ilosc: l.ilosc, ml: l.ml, procent: l.procent, okazja_id: e.kontekst === 'dom' ? null : e.kontekst, gramy: gramy(l.ilosc, l.ml, l.procent) });
-  const c = new Set(S.cofniete);
+  const p = przetw();
+  for (const e of S.lokalne) if (e.typ === 'wpis_dodany' && !p.has(e.id)) for (const l of e.linie) if (!m.has(l.id)) m.set(l.id, { id: l.id, data: e.data, pora: e.pora, napoj_id: l.napoj_id, nazwa: l.opis, ilosc: l.ilosc, ml: l.ml, procent: l.procent, okazja_id: e.kontekst === 'dom' ? null : e.kontekst, gramy: gramy(l.ilosc, l.ml, l.procent) });
+  const c = cofnieteIds();
   return [...m.values()].filter(w => !c.has(w.id));
 }
 const sumaDnia = d => wpisy().filter(w => w.data === d).reduce((a, w) => a + w.gramy, 0);
@@ -390,8 +399,9 @@ function rysujPodsumowanie() {
   $('bCofnij').disabled = !o;
 }
 function ostatniWpisTelefonu() {
-  const c = new Set(S.cofniete);
-  const L = S.lokalne.filter(e => e.typ === 'wpis_dodany' && !e.linie.every(l => c.has(l.id)));
+  // tylko wpis, którego któraś linia jest jeszcze widoczna (nie cofnięta i – dla przetworzonych – istniejąca na PC)
+  const widoczne = new Set(wpisy().map(w => w.id));
+  const L = S.lokalne.filter(e => e.typ === 'wpis_dodany' && e.linie.some(l => widoczne.has(l.id)));
   return L.length ? L[L.length - 1] : null;
 }
 function cofnij(bezPotwierdzenia) {
@@ -399,13 +409,15 @@ function cofnij(bezPotwierdzenia) {
   if (!o) { toast('Nie ma wpisu do cofnięcia.'); return false; }
   const g = o.linie.reduce((a, l) => a + gramy(l.ilosc, l.ml, l.procent), 0);
   if (!bezPotwierdzenia && !confirm(`Cofnąć wpis z ${plPelna(o.data)} (${pl(g)} g)?`)) return false;
-  const ids = o.linie.map(l => l.id);
+  const widoczne = new Set(wpisy().map(w => w.id));
+  const ids = o.linie.map(l => l.id).filter(i => widoczne.has(i));
   const wKolejce = S.kolejka.findIndex(e => e.id === o.id);
   if (wKolejce >= 0) {                                    // jeszcze niewysłany: znika lokalnie
     S.kolejka.splice(wKolejce, 1); S.lokalne = S.lokalne.filter(e => e.id !== o.id);
   } else {                                                // wysłany: zdarzenie wpis_cofniety (PC oznaczy wpis jako usunięty logicznie)
-    S.cofniete.push(...ids);
-    S.kolejka.push(zdarzenie('wpis_cofniety', { cofnij_id: o.id, wpisy: ids }));
+    const zc = zdarzenie('wpis_cofniety', { cofnij_id: o.id, wpisy: ids });
+    S.cofnieteEv[zc.id] = ids;
+    S.kolejka.push(zc);
   }
   zapisz(); odswiezStan(); rysujPodsumowanie(); planujWysylke();
   toast('Cofnięto wpis.');
@@ -456,7 +468,14 @@ async function cykl() {
     await wyslijKolejke(k);
     const sl = await pobierzPlik(k, 'slowniki.json'), sn = await pobierzPlik(k, 'snapshot.json');
     if (sl) S.slowniki = sl;
-    if (sn) S.snapshot = sn;
+    if (sn) {
+      S.snapshot = sn;
+      if (Array.isArray(sn.przetworzone)) {              // PC zna już stan: usuwamy lokalne cofnięcia, które przetworzył
+        S.cofniete = [];
+        const p = new Set(sn.przetworzone);
+        for (const zd of Object.keys(S.cofnieteEv)) if (p.has(zd)) delete S.cofnieteEv[zd];
+      }
+    }
     S.lokalne = S.lokalne.filter(e => e.czas > new Date(Date.now() - 90 * 864e5).toISOString());
     S.blad = (sl || sn) ? '' : 'komputer nie opublikował jeszcze danych (Publikuj na telefon)';
     if (sl || sn) S.ostatnia = new Date().toISOString();
@@ -481,7 +500,8 @@ function stanTekst(tryb) {
   else if (tryb === 'offline' || S.blad === 'offline') { t = n ? 'offline, ' + lic : 'offline'; kl = 'off'; }
   else if (S.blad) { t = 'błąd: ' + S.blad + (n ? ', ' + lic : ''); kl = 'err'; }
   else if (n) { t = lic; kl = 'wait'; }
-  else { t = S.ostatnia ? 'zsynchronizowano ' + hhmm(S.ostatnia) : 'jeszcze nie zsynchronizowano'; kl = 'ok'; }
+  else { t = S.ostatnia ? 'zsynchronizowano ' + hhmm(S.ostatnia) : 'jeszcze nie zsynchronizowano'; kl = 'ok';
+    if (S.snapshot && S.snapshot.utworzono) t += ' · stan z komputera: ' + hhmm(S.snapshot.utworzono); }
   el.textContent = t; el.className = kl; el.title = t;
   return { tekst: t, klasa: kl };
 }
