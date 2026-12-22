@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f7a6d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>ALKO</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#f1f5f9;color:#0f172a;font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+body{padding:0 0 84px}
+header{position:sticky;top:0;z-index:5;background:#0f7a6d;color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+header h1{margin:0;font-size:18px;letter-spacing:.04em}
+#pasek{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:13px}
+#stan{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stan.ok::before{content:"● ";color:#86efac}#stan.wait::before{content:"● ";color:#fde68a}#stan.err::before,#stan.upd::before{content:"● ";color:#fca5a5}#stan.off::before{content:"● ";color:#cbd5e1}
+#bSync{background:#fff;color:#0f7a6d;border:0;border-radius:8px;padding:8px 12px;font-weight:700;font-size:13px;min-height:40px}
+main{padding:12px}
+.ekran{display:none}.ekran.on{display:block}
+.karta{background:#fff;border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+h2{font-size:13px;margin:0 0 8px;color:#475569;letter-spacing:.06em;text-transform:uppercase}
+label{display:block;font-size:13px;color:#475569;margin:8px 0 4px}
+input,select{width:100%;min-height:46px;font-size:16px;border:1px solid #cbd5e1;border-radius:10px;padding:8px 10px;background:#fff;color:#0f172a}
+.rzad{display:flex;gap:8px;flex-wrap:wrap}
+.rzad>*{flex:1 1 0;min-width:0}
+.chip{flex:1 1 auto;min-height:46px;border:1px solid #cbd5e1;border-radius:23px;background:#fff;padding:8px 14px;font-size:15px;color:#0f172a}
+.chip.wyb{background:#0f7a6d;border-color:#0f7a6d;color:#fff;font-weight:700}
+.chip:disabled{opacity:.45}
+button{font:inherit}
+.btn{min-height:52px;border:0;border-radius:12px;background:#0f7a6d;color:#fff;font-weight:700;font-size:17px;width:100%}
+.btn.sec{background:#e2e8f0;color:#0f172a;font-weight:600;font-size:15px;min-height:46px}
+.btn.red{background:#b91c1c}
+.btn:disabled{opacity:.45}
+.nap{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #eef2f7}
+.nap:first-child{border-top:0}
+.nap .nz{flex:1;min-width:0}.nap .nz b{display:block;font-weight:600;overflow-wrap:anywhere}.nap .nz small{color:#64748b}
+.lic{display:flex;align-items:center;gap:6px}
+.lic button{width:48px;height:48px;border-radius:12px;border:1px solid #cbd5e1;background:#f8fafc;font-size:24px;line-height:1;color:#0f172a}
+.lic span{min-width:30px;text-align:center;font-size:20px;font-weight:700}
+details{margin-top:6px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:#0f7a6d}
+.mala{font-size:13px;color:#64748b}
+.sumy{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kafel{background:#f1f5f9;border-radius:12px;padding:10px}.kafel b{display:block;font-size:26px}.kafel span{font-size:13px;color:#475569}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:8px 4px;border-top:1px solid #eef2f7;vertical-align:top}td.g{text-align:right;white-space:nowrap;font-weight:700}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid #cbd5e1;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;min-height:62px;border:0;background:#fff;font-size:12px;font-weight:700;color:#64748b;letter-spacing:.04em}
+nav button.on{color:#0f7a6d;box-shadow:inset 0 3px 0 #0f7a6d}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));background:#0f172a;color:#fff;border-radius:12px;padding:12px 14px;z-index:9;display:none;text-align:center}
+.ost{background:#fef3c7;border-radius:10px;padding:10px;margin-bottom:10px;font-size:14px}
+.zaktual{background:#fee2e2;color:#7f1d1d;border-radius:10px;padding:12px;margin-bottom:12px;font-weight:600;display:none}
+.pods{margin:8px 0 0;font-size:14px;color:#0f172a;background:#f1f5f9;border-radius:10px;padding:8px 10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>ALKO</h1>
+  <div id="pasek"><span id="stan" class="off">uruchamianie</span><button id="bSync" type="button">SYNCHRONIZUJ</button></div>
+</header>
+<main>
+  <div id="zaktual" class="zaktual">Zaktualizuj aplikację: komputer publikuje nowszy format danych. Zamknij aplikację, otwórz ją ponownie przy włączonej sieci i zsynchronizuj. Zapisywanie jest wstrzymane.</div>
+
+  <section id="e-wpis" class="ekran on">
+    <div class="karta">
+      <h2>Kiedy</h2>
+      <input type="date" id="wData">
+      <div class="rzad" id="wPora" style="margin-top:8px"></div>
+    </div>
+    <div class="karta">
+      <h2>Kontekst</h2>
+      <div class="rzad" id="wKontekst"></div>
+      <label for="wInne">Inne wydarzenie</label>
+      <select id="wInne"></select>
+    </div>
+    <div class="karta">
+      <h2>Napoje</h2>
+      <button type="button" class="btn sec" id="bOstatnio">Jak ostatnio</button>
+      <div id="wLista" style="margin-top:6px"></div>
+      <details id="wKatalog"><summary>Z katalogu</summary><div id="wKatLista"></div></details>
+      <details id="wInny"><summary>Inny napój</summary>
+        <label for="iNazwa">Nazwa</label><input id="iNazwa" placeholder="np. drink">
+        <div class="rzad"><div><label for="iMl">Objętość (ml)</label><input id="iMl" type="number" inputmode="decimal" min="0"></div>
+        <div><label for="iPr">Moc (%)</label><input id="iPr" type="number" inputmode="decimal" min="0" max="100"></div>
+        <div><label for="iIl">Ilość</label><input id="iIl" type="number" inputmode="decimal" min="0" value="1"></div></div>
+        <button type="button" class="btn sec" id="bInny" style="margin-top:8px">Dodaj do wpisu</button>
+        <div id="wInneLinie"></div>
+      </details>
+    </div>
+    <div class="pods" id="wRazem">Razem: 0 g czystego alkoholu</div>
+    <button type="button" class="btn" id="bZapisz" style="margin-top:12px">ZAPISZ</button>
+  </section>
+
+  <section id="e-wyd" class="ekran">
+    <div class="karta">
+      <h2>Wydarzenie lub wyjazd</h2>
+      <label for="eNazwa">Nazwa</label><input id="eNazwa" placeholder="np. wyjazd narciarski">
+      <label for="eKat">Kategoria</label><select id="eKat"></select>
+      <label for="eMiejsce">Miejsce</label><select id="eMiejsce"></select>
+      <div class="rzad">
+        <div><label for="eOd">Od</label><input type="date" id="eOd"></div>
+        <div><label for="eDo">Do</label><input type="date" id="eDo"></div>
+      </div>
+      <label for="eN">Liczba dni</label>
+      <div class="lic" style="justify-content:flex-start"><button type="button" id="eNm" style="width:52px;height:52px;border-radius:12px;border:1px solid #cbd5e1;background:#f8fafc;font-size:24px">−</button>
+        <input id="eN" type="number" inputmode="numeric" min="1" value="1" style="max-width:96px;text-align:center">
+        <button type="button" id="eNp" style="width:52px;height:52px;border-radius:12px;border:1px solid #cbd5e1;background:#f8fafc;font-size:24px">+</button></div>
+      <div class="rzad" style="margin-top:8px" id="eSzybkie"></div>
+      <div class="rzad" style="margin-top:8px" id="ePrzesun"></div>
+      <div class="pods" id="eOpis"></div>
+      <div id="ePoraBlok"><label for="ePora">Pora (wydarzenie jednodniowe)</label><select id="ePora"></select></div>
+      <p class="mala">Wydarzenie można dodać bez żadnego wpisu alkoholu. Wyjazd bez alkoholu też się liczy.</p>
+      <button type="button" class="btn" id="bWyd">DODAJ WYDARZENIE</button>
+    </div>
+  </section>
+
+  <section id="e-pod" class="ekran">
+    <div class="karta"><h2>Podsumowanie</h2>
+      <div class="sumy"><div class="kafel"><b id="pDzis">0</b><span>dziś (g czystego alkoholu)</span></div>
+      <div class="kafel"><b id="pTydz">0</b><span>ten tydzień pon-niedz (g)</span></div></div></div>
+    <div class="karta"><h2>Ostatnie 7 dni</h2><table id="pLista"></table></div>
+    <div class="karta"><h2>Cofnij</h2>
+      <p class="mala" id="cInfo"></p>
+      <button type="button" class="btn red" id="bCofnij">COFNIJ OSTATNI WPIS</button>
+      <p class="mala">Dotyczy tylko ostatniego wpisu dodanego na tym telefonie. Starsze wpisy edytujesz na komputerze.</p></div>
+  </section>
+
+  <section id="e-ust" class="ekran">
+    <div class="karta"><h2>Synchronizacja</h2>
+      <label for="uToken">Token GitHub (zostaje tylko w tym telefonie)</label>
+      <input id="uToken" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_...">
+      <label for="uRepo">Repozytorium z danymi</label><input id="uRepo" autocapitalize="off" spellcheck="false">
+      <label for="uDev">Nazwa urządzenia</label><input id="uDev" autocapitalize="off" spellcheck="false">
+      <button type="button" class="btn" id="bUst" style="margin-top:12px">ZAPISZ I SYNCHRONIZUJ</button>
+      <p class="mala" id="uInfo"></p>
+    </div>
+    <div class="karta"><h2>O aplikacji</h2><p class="mala" id="uWersja"></p></div>
+  </section>
+</main>
+<div id="toast"></div>
+<nav>
+  <button type="button" data-e="wpis" class="on">WPIS</button>
+  <button type="button" data-e="wyd">WYDARZENIE</button>
+  <button type="button" data-e="pod">PODSUMOWANIE</button>
+  <button type="button" data-e="ust">USTAWIENIA</button>
+</nav>
+<script>
+(function () {
+'use strict';
+// ====== stałe ======
+const SCHEMAT = 1;                        // wersja_schematu zdarzeń i plików; nowsza w slowniki.json => „Zaktualizuj aplikację”
+const GESTOSC = 0.789;
+const PORY = ['dopołudnie', 'popołudnie', 'wieczór'];
+const PORY_ET = { 'dopołudnie': 'Rano', 'popołudnie': 'Popołudnie', 'wieczór': 'Wieczór' };
+const KAT_DOM = 'Dom na co dzień';
+const KLUCZ = 'alko-v1', API = 'https://api.github.com';
+const REPO_DOMYSLNE = 'arkadiuszpichur-maker/alko-dane';
+const DNI_SK = ['pn', 'wt', 'śr', 'cz', 'pt', 'sb', 'nd'];
+
+// ====== stan lokalny (localStorage; token tylko tutaj) ======
+function nowyStan() {
+  return { konfig: { token: '', repo: REPO_DOMYSLNE, dev: 'tel-' + Math.random().toString(36).slice(2, 8), api: '' },
+           slowniki: null, snapshot: null, kolejka: [], lokalne: [], cofniete: [], ostatnia: '', blad: '' };
+}
+let S = nowyStan();
+try { const j = localStorage.getItem(KLUCZ); if (j) S = Object.assign(nowyStan(), JSON.parse(j)); } catch (e) { /* pusty stan */ }
+S.konfig = Object.assign(nowyStan().konfig, S.konfig || {});
+function zapisz() { try { localStorage.setItem(KLUCZ, JSON.stringify(S)); } catch (e) { /* brak miejsca */ } }
+
+// ====== daty i obliczenia ======
+const dwa = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${dwa(d.getMonth() + 1)}-${dwa(d.getDate())}`;
+const zIso = s => { const [r, m, d] = s.split('-').map(Number); return new Date(r, m - 1, d); };
+const dzisIso = () => iso(new Date());
+const plus = (s, n) => { const d = zIso(s); d.setDate(d.getDate() + n); return iso(d); };
+const roznica = (a, b) => Math.round((zIso(b) - zIso(a)) / 86400000);
+const pn = s => { const d = zIso(s); return plus(s, -((d.getDay() + 6) % 7)); };          // poniedziałek tygodnia (pon-niedz)
+const plPelna = s => { const d = zIso(s); return `${dwa(d.getDate())}.${dwa(d.getMonth() + 1)}.${d.getFullYear()} (${DNI_SK[(d.getDay() + 6) % 7]})`; };
+const plKrotka = s => { const d = zIso(s); return `${dwa(d.getDate())}.${dwa(d.getMonth() + 1)}`; };
+function gramy(ilosc, ml, proc) { return Math.round(Number(ilosc) * Number(ml) * Number(proc) / 100 * GESTOSC * 100) / 100; }
+const pl = (x, n = 1) => (Math.round(x * 10 ** n) / 10 ** n).toFixed(n).replace('.', ',');
+function uuid() {
+  if (self.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+}
+
+// ====== zakres dat wydarzenia: wzorzec z ALKO-PC6 (Od, Do, liczba dni, przyciski do przodu) ======
+function zakresZDo(od, do_) { if (!do_ || do_ < od) do_ = od; return { od, do: do_, n: roznica(od, do_) + 1 }; }
+function zakresOdDni(od, n) { n = Math.max(1, parseInt(n) || 1); return { od, do: plus(od, n - 1), n }; }
+function zakresSzybki(od, rodzaj) {
+  if (rodzaj === 'Weekend') {
+    const w = (zIso(od).getDay() + 6) % 7;
+    if (w === 6) return { od, do: od, n: 1 };
+    const o = w === 5 ? od : plus(od, 5 - w);
+    return { od: o, do: plus(o, 1), n: 2 };
+  }
+  const przod = { '1 dzień': 0, '7 dni': 7, '14 dni': 14 }[rodzaj];
+  return zakresOdDni(od, przod + 1);
+}
+function przesunDo(od, do_, rodzaj) {
+  const d = zIso(do_);
+  if (rodzaj === '−7 d') do_ = plus(do_, -7);
+  else if (rodzaj === '+7 d') do_ = plus(do_, 7);
+  else if (rodzaj === '+1 mies.') {
+    const r = d.getFullYear() + (d.getMonth() === 11 ? 1 : 0), m = (d.getMonth() + 1) % 12;
+    const dl = new Date(r, m + 1, 0).getDate();
+    do_ = iso(new Date(r, m, Math.min(d.getDate(), dl)));
+  }
+  return zakresZDo(od, do_);
+}
+function opisZakresu(od, do_) { const z = zakresZDo(od, do_); return `${plPelna(z.od)} - ${plPelna(z.do)}, ${z.n} ${z.n === 1 ? 'dzień' : 'dni'}`; }
+
+// ====== dane: słowniki + snapshot + lokalne zdarzenia ======
+const slow = () => S.slowniki || { napoje: [], miejsca: [], kategorie: [], wydarzenia: [], ustawienia: {} };
+function kategoriaDom(id) { const k = slow().kategorie.find(x => x.id === id); return !!k && (k.nazwa || '').toLowerCase() === KAT_DOM.toLowerCase(); }
+function wydarzenia() {
+  const w = slow().wydarzenia.slice();
+  for (const e of S.lokalne) if (e.typ === 'wydarzenie_dodane' && !w.some(x => x.id === e.id)) {
+    w.push({ id: e.id, nazwa: e.nazwa, kategoria_id: e.kategoria_id, miejsce_id: e.miejsce_id, data_od: e.data_od, data_do: e.data_do, pora: e.pora || null });
+  }
+  return w;
+}
+const jednodn = e => !e.data_do || e.data_do === e.data_od;
+function pasujace(d, pora) {                              // jak alko._pasujace: wielodniowe zawsze, jednodniowe gdy pora pasuje
+  const wyn = [];
+  for (const e of wydarzenia()) {
+    if (!e.data_od || e.data_od > d || (e.data_do || e.data_od) < d || kategoriaDom(e.kategoria_id)) continue;
+    if (jednodn(e) && e.pora && pora && e.pora !== pora) continue;
+    wyn.push([roznica(e.data_od, e.data_do || e.data_od), e.data_od, e.nazwa, e]);
+  }
+  return wyn.sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0) || (a[2] < b[2] ? -1 : 1)).map(x => x[3]);
+}
+function wpisy() {                                        // snapshot ∪ lokalne (po UUID), bez cofniętych
+  const m = new Map();
+  for (const w of ((S.snapshot && S.snapshot.wpisy) || [])) m.set(w.id, { id: w.id, data: w.data, pora: w.pora, napoj_id: w.napoj_id, nazwa: w.nazwa, ilosc: w.ilosc, ml: w.ml, procent: w.procent, okazja_id: w.okazja_id, gramy: gramy(w.ilosc, w.ml, w.procent) });
+  for (const e of S.lokalne) if (e.typ === 'wpis_dodany') for (const l of e.linie) if (!m.has(l.id)) m.set(l.id, { id: l.id, data: e.data, pora: e.pora, napoj_id: l.napoj_id, nazwa: l.opis, ilosc: l.ilosc, ml: l.ml, procent: l.procent, okazja_id: e.kontekst === 'dom' ? null : e.kontekst, gramy: gramy(l.ilosc, l.ml, l.procent) });
+  const c = new Set(S.cofniete);
+  return [...m.values()].filter(w => !c.has(w.id));
+}
+const sumaDnia = d => wpisy().filter(w => w.data === d).reduce((a, w) => a + w.gramy, 0);
+
+// ====== ekran WPIS ======
+const W = { pora: 'wieczór', kontekst: null, ilosci: {}, inne: [] };       // kontekst: null = automat (pierwsze pasujące), 'dom' albo id wydarzenia
+const $ = id => document.getElementById(id);
+
+function ostatnioUzyte() {
+  const wyn = []; const widz = new Set();
+  const lista = wpisy().filter(w => w.napoj_id).sort((a, b) => (a.data < b.data ? 1 : a.data > b.data ? -1 : 0));
+  for (const w of lista) { if (!widz.has(w.napoj_id)) { widz.add(w.napoj_id); wyn.push(w.napoj_id); } if (wyn.length >= 3) break; }
+  return wyn;
+}
+function napojWiersz(n) {
+  const el = document.createElement('div'); el.className = 'nap';
+  const g = gramy(1, n.ml, n.procent);
+  el.innerHTML = `<div class="nz"><b></b><small>${pl(n.ml, 0)} ml · ${pl(n.procent, 1)}% · ${pl(g)} g</small></div>
+    <div class="lic"><button type="button" data-d="-1" aria-label="mniej">−</button><span>${W.ilosci[n.id] || 0}</span><button type="button" data-d="1" aria-label="więcej">+</button></div>`;
+  el.querySelector('b').textContent = n.nazwa;
+  el.querySelectorAll('button').forEach(b => b.onclick = () => { W.ilosci[n.id] = Math.max(0, (W.ilosci[n.id] || 0) + Number(b.dataset.d)); el.querySelector('span').textContent = W.ilosci[n.id]; przelicz(); });
+  return el;
+}
+function rysujNapoje() {
+  const N = slow().napoje, ost = ostatnioUzyte();
+  const ul = N.filter(n => n.ulubiony), os = ost.map(id => N.find(n => n.id === id)).filter(n => n && !n.ulubiony);
+  const gl = new Set([...ul, ...os].map(n => n.id));
+  const L = $('wLista'); L.innerHTML = '';
+  [...ul, ...os].forEach(n => L.appendChild(napojWiersz(n)));
+  if (!gl.size) L.innerHTML = '<p class="mala">Brak ulubionych napojów. Wybierz z katalogu albo dodaj inny napój.</p>';
+  const K = $('wKatLista'); K.innerHTML = '';
+  N.filter(n => !gl.has(n.id)).forEach(n => K.appendChild(napojWiersz(n)));
+  $('wKatalog').style.display = K.children.length ? '' : 'none';
+  rysujInne();
+}
+function rysujInne() {
+  const E = $('wInneLinie'); E.innerHTML = '';
+  W.inne.forEach((l, i) => {
+    const el = document.createElement('div'); el.className = 'nap';
+    el.innerHTML = '<div class="nz"><b></b><small></small></div><button type="button" class="chip" style="flex:0 0 auto">Usuń</button>';
+    el.querySelector('b').textContent = `${pl(l.ilosc, 0)} × ${l.opis}`;
+    el.querySelector('small').textContent = `${pl(l.ml, 0)} ml · ${pl(l.procent, 1)}% · ${pl(gramy(l.ilosc, l.ml, l.procent))} g`;
+    el.querySelector('button').onclick = () => { W.inne.splice(i, 1); rysujInne(); przelicz(); };
+    E.appendChild(el);
+  });
+}
+function linieWpisu() {
+  const L = [];
+  for (const n of slow().napoje) { const q = W.ilosci[n.id] || 0; if (q > 0) L.push({ id: uuid(), napoj_id: n.id, opis: n.nazwa, ilosc: q, ml: n.ml, procent: n.procent }); }
+  for (const l of W.inne) L.push({ id: uuid(), napoj_id: null, opis: l.opis, ilosc: l.ilosc, ml: l.ml, procent: l.procent });
+  return L;
+}
+function przelicz() {
+  const g = linieWpisu().reduce((a, l) => a + gramy(l.ilosc, l.ml, l.procent), 0);
+  $('wRazem').textContent = `Razem: ${pl(g)} g czystego alkoholu`;
+}
+function rysujKontekst(zmienData) {
+  const d = $('wData').value || dzisIso();
+  const P = pasujace(d, W.pora);
+  if (zmienData || (W.kontekst && W.kontekst !== 'dom' && !P.some(e => e.id === W.kontekst) && !wydarzenia().some(e => e.id === W.kontekst))) W.kontekst = null;
+  if (W.kontekst === null) W.kontekst = P.length ? P[0].id : 'dom';
+  const K = $('wKontekst'); K.innerHTML = '';
+  const dodaj = (id, nazwa) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (W.kontekst === id ? ' wyb' : ''); b.textContent = nazwa; b.onclick = () => { W.kontekst = id; rysujKontekst(false); }; K.appendChild(b); };
+  P.forEach(e => dodaj(e.id, e.nazwa));
+  dodaj('dom', 'W domu');
+  const S2 = $('wInne'); S2.innerHTML = '<option value="">(wybierz)</option>';
+  for (const e of wydarzenia().filter(e => !kategoriaDom(e.kategoria_id) && !P.some(p => p.id === e.id)).sort((a, b) => (a.data_od < b.data_od ? 1 : -1)).slice(0, 40)) {
+    const o = document.createElement('option'); o.value = e.id; o.textContent = `${e.nazwa} (${plKrotka(e.data_od)}${jednodn(e) ? '' : '-' + plKrotka(e.data_do)})`; S2.appendChild(o);
+  }
+  if (W.kontekst !== 'dom' && !P.some(e => e.id === W.kontekst)) S2.value = W.kontekst;
+}
+function rysujPory() {
+  const B = $('wPora'); B.innerHTML = '';
+  PORY.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (W.pora === p ? ' wyb' : ''); b.textContent = PORY_ET[p]; b.onclick = () => { W.pora = p; W.kontekst = null; rysujPory(); rysujKontekst(false); }; B.appendChild(b); });
+}
+function jakOstatnio() {
+  const d = $('wData').value || dzisIso();
+  const W2 = wpisy().filter(w => w.pora === W.pora && w.data < d);
+  if (!W2.length) { toast('Brak wcześniejszego wpisu z tej pory.'); return; }
+  const dm = W2.reduce((a, w) => (w.data > a ? w.data : a), '');
+  W.ilosci = {}; W.inne = [];
+  for (const w of W2.filter(w => w.data === dm)) {
+    if (w.napoj_id && slow().napoje.some(n => n.id === w.napoj_id)) W.ilosci[w.napoj_id] = (W.ilosci[w.napoj_id] || 0) + w.ilosc;
+    else W.inne.push({ opis: w.nazwa || 'napój', ml: w.ml, procent: w.procent, ilosc: w.ilosc });
+  }
+  rysujNapoje(); przelicz(); toast('Wczytano wpis z ' + plPelna(dm));
+}
+function zablokowany() { return !!(S.slowniki && Number(S.slowniki.wersja_schematu) > SCHEMAT); }
+function zdarzenie(typ, reszta) { return Object.assign({ wersja_schematu: SCHEMAT, id: uuid(), typ, czas: new Date().toISOString(), urzadzenie: S.konfig.dev }, reszta); }
+function dodajZdarzenie(e) { S.kolejka.push(e); if (e.typ !== 'wpis_cofniety') S.lokalne.push(e); zapisz(); odswiezStan(); planujWysylke(); }
+function zapiszWpis() {
+  if (zablokowany()) { toast('Zaktualizuj aplikację.'); return null; }
+  const L = linieWpisu();
+  if (!L.length) { toast('Dodaj co najmniej jeden napój.'); return null; }
+  const d = $('wData').value || dzisIso();
+  const e = zdarzenie('wpis_dodany', { data: d, pora: W.pora, kontekst: W.kontekst || 'dom', linie: L });
+  dodajZdarzenie(e);
+  const g = L.reduce((a, l) => a + gramy(l.ilosc, l.ml, l.procent), 0);
+  W.ilosci = {}; W.inne = [];
+  rysujNapoje(); przelicz(); rysujPodsumowanie();
+  toast(`Zapisano: ${pl(g)} g czystego alkoholu`);
+  return e;
+}
+
+// ====== ekran WYDARZENIE ======
+const E = { od: dzisIso(), do: dzisIso() };
+const SZYBKIE = ['1 dzień', 'Weekend', '7 dni', '14 dni'], PRZESUN = ['−7 d', '+7 d', '+1 mies.'];
+function ustawZakres(z) { E.od = z.od; E.do = z.do; $('eOd').value = z.od; $('eDo').value = z.do; $('eN').value = z.n; $('eOpis').textContent = opisZakresu(z.od, z.do); $('ePoraBlok').style.display = z.n === 1 ? '' : 'none'; }
+function przyciski(id, lista, fun) { const B = $(id); B.innerHTML = ''; lista.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = t; b.onclick = () => fun(t); B.appendChild(b); }); }
+function rysujWydarzenie() {
+  const s = slow();
+  const kat = $('eKat'); kat.innerHTML = '';
+  s.kategorie.forEach(k => { const o = document.createElement('option'); o.value = k.id; o.textContent = k.nazwa; kat.appendChild(o); });
+  const m = $('eMiejsce'); m.innerHTML = '<option value="">(domyślne dla kategorii)</option>';
+  s.miejsca.forEach(x => { const o = document.createElement('option'); o.value = x.id; o.textContent = x.nazwa; m.appendChild(o); });
+  const p = $('ePora'); p.innerHTML = '';
+  [['wieczór', 'Wieczór'], ['dopołudnie', 'Rano'], ['popołudnie', 'Popołudnie'], ['', 'Cały dzień']].forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; p.appendChild(o); });
+  przyciski('eSzybkie', SZYBKIE, t => ustawZakres(zakresSzybki(E.od, t)));
+  przyciski('ePrzesun', PRZESUN, t => ustawZakres(przesunDo(E.od, E.do, t)));
+  ustawZakres(zakresZDo(E.od, E.do));
+}
+function dodajWydarzenie() {
+  if (zablokowany()) { toast('Zaktualizuj aplikację.'); return null; }
+  const nazwa = $('eNazwa').value.trim();
+  if (!nazwa) { toast('Podaj nazwę wydarzenia.'); return null; }
+  const z = zakresZDo(E.od, E.do);
+  const e = zdarzenie('wydarzenie_dodane', { nazwa, kategoria_id: $('eKat').value || null, miejsce_id: $('eMiejsce').value || null, data_od: z.od, data_do: z.do, pora: z.n === 1 ? ($('ePora').value || null) : null });
+  dodajZdarzenie(e);
+  $('eNazwa').value = '';
+  toast(`Dodano: ${nazwa}, ${opisZakresu(z.od, z.do)}`);
+  rysujKontekst(false); rysujPodsumowanie();
+  return e;
+}
+
+// ====== PODSUMOWANIE i cofanie ======
+function rysujPodsumowanie() {
+  const d = dzisIso(), pon = pn(d);
+  const W7 = wpisy();
+  $('pDzis').textContent = pl(sumaDnia(d));
+  $('pTydz').textContent = pl(W7.filter(w => w.data >= pon && w.data <= d).reduce((a, w) => a + w.gramy, 0));
+  const T = $('pLista'); T.innerHTML = '';
+  for (let i = 0; i < 7; i++) {
+    const x = plus(d, -i), nz = wydarzenia().filter(e => e.data_od <= x && (e.data_do || e.data_od) >= x && !kategoriaDom(e.kategoria_id)).map(e => e.nazwa);
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td></td><td class="g"></td>';
+    tr.children[0].textContent = plPelna(x) + (nz.length ? ' · ' + nz.join(', ') : '');
+    tr.children[1].textContent = pl(sumaDnia(x)) + ' g';
+    T.appendChild(tr);
+  }
+  const o = ostatniWpisTelefonu();
+  $('cInfo').textContent = o ? `Ostatni wpis z tego telefonu: ${plPelna(o.data)}, ${o.linie.map(l => `${pl(l.ilosc, 0)} × ${l.opis}`).join(', ')}.` : 'Na tym telefonie nie ma wpisu do cofnięcia.';
+  $('bCofnij').disabled = !o;
+}
+function ostatniWpisTelefonu() {
+  const c = new Set(S.cofniete);
+  const L = S.lokalne.filter(e => e.typ === 'wpis_dodany' && !e.linie.every(l => c.has(l.id)));
+  return L.length ? L[L.length - 1] : null;
+}
+function cofnij(bezPotwierdzenia) {
+  const o = ostatniWpisTelefonu();
+  if (!o) { toast('Nie ma wpisu do cofnięcia.'); return false; }
+  const g = o.linie.reduce((a, l) => a + gramy(l.ilosc, l.ml, l.procent), 0);
+  if (!bezPotwierdzenia && !confirm(`Cofnąć wpis z ${plPelna(o.data)} (${pl(g)} g)?`)) return false;
+  const ids = o.linie.map(l => l.id);
+  const wKolejce = S.kolejka.findIndex(e => e.id === o.id);
+  if (wKolejce >= 0) {                                    // jeszcze niewysłany: znika lokalnie
+    S.kolejka.splice(wKolejce, 1); S.lokalne = S.lokalne.filter(e => e.id !== o.id);
+  } else {                                                // wysłany: zdarzenie wpis_cofniety (PC oznaczy wpis jako usunięty logicznie)
+    S.cofniete.push(...ids);
+    S.kolejka.push(zdarzenie('wpis_cofniety', { cofnij_id: o.id, wpisy: ids }));
+  }
+  zapisz(); odswiezStan(); rysujPodsumowanie(); planujWysylke();
+  toast('Cofnięto wpis.');
+  return true;
+}
+
+// ====== synchronizacja z GitHub (Contents API; pliki tylko dopisywane) ======
+const naglowki = (k, raw) => ({ Authorization: 'Bearer ' + k.token, Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' });
+const baza = k => `${k.api || API}/repos/${k.repo}/contents/`;
+class BladSieci extends Error {}
+async function zapytaj(url, op) { try { return await fetch(url, op); } catch (e) { throw new BladSieci('brak połączenia'); } }
+function bladHttp(r, repo) {
+  if (r.status === 401) return new Error('nieprawidłowy lub wygasły token');
+  if (r.status === 403) return new Error('token nie ma uprawnień do ' + repo + ' (Contents: odczyt i zapis)');
+  if (r.status === 404) return new Error('nie znaleziono ' + repo + ' albo token nie ma do niego dostępu');
+  return new Error('GitHub odpowiedział HTTP ' + r.status);
+}
+const b64 = s => { const b = new TextEncoder().encode(s); let t = ''; for (let i = 0; i < b.length; i += 0x8000) t += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(t); };
+const nazwaPliku = e => `${e.czas.slice(0, 10)}_${e.czas.slice(11, 19).replace(/:/g, '')}_${e.id}.json`;
+let trwa = false, tWys = null, biezaca = null, ponow = false;
+async function wyslijKolejke(k) {
+  while (S.kolejka.length) {
+    const e = S.kolejka[0];
+    const sciezka = `z_telefonu/${k.dev}/${nazwaPliku(e)}`;
+    const r = await zapytaj(baza(k) + sciezka, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, naglowki(k)), body: JSON.stringify({ message: 'ALKO: ' + e.typ, content: b64(JSON.stringify(e)) }) });
+    if (!r.ok && r.status !== 422) throw bladHttp(r, k.repo);   // 422 = plik już istnieje (powtórna próba): traktujemy jak wysłany
+    S.kolejka.shift(); zapisz(); odswiezStan();
+  }
+}
+async function pobierzPlik(k, nazwa) {
+  const r = await zapytaj(baza(k) + nazwa + '?t=' + Date.now(), { headers: naglowki(k, true), cache: 'no-store' });
+  if (r.status === 404) return null;
+  if (!r.ok) throw bladHttp(r, k.repo);
+  return JSON.parse(await r.text());
+}
+// Jedna synchronizacja naraz; prośba w trakcie trwającej powtarza cykl po jej zakończeniu (nic nie ginie).
+function synchronizuj() {
+  if (biezaca) { ponow = true; return biezaca; }
+  biezaca = (async () => { let ok; do { ponow = false; ok = await cykl(); } while (ponow); return ok; })().finally(() => { biezaca = null; });
+  return biezaca;
+}
+async function cykl() {
+  const k = S.konfig;
+  if (!k.token) { S.blad = 'brak tokenu'; odswiezStan(); return false; }
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) { S.blad = 'offline'; odswiezStan('offline'); return false; }
+  trwa = true; odswiezStan('trwa');
+  try {
+    await wyslijKolejke(k);
+    const sl = await pobierzPlik(k, 'slowniki.json'), sn = await pobierzPlik(k, 'snapshot.json');
+    if (sl) S.slowniki = sl;
+    if (sn) S.snapshot = sn;
+    S.lokalne = S.lokalne.filter(e => e.czas > new Date(Date.now() - 90 * 864e5).toISOString());
+    S.blad = (sl || sn) ? '' : 'komputer nie opublikował jeszcze danych (Publikuj na telefon)';
+    if (sl || sn) S.ostatnia = new Date().toISOString();
+    zapisz(); odswiezWidoki();
+    return true;
+  } catch (e) {
+    S.blad = e instanceof BladSieci ? 'offline' : e.message; zapisz();
+    return false;
+  } finally { trwa = false; odswiezStan(); }
+}
+function planujWysylke() { clearTimeout(tWys); tWys = setTimeout(() => { synchronizuj(); }, 1500); }
+
+// ====== pasek stanu ======
+const hhmm = s => { const d = new Date(s); return `${dwa(d.getDate())}.${dwa(d.getMonth() + 1)} ${dwa(d.getHours())}:${dwa(d.getMinutes())}`; };
+function stanTekst(tryb) {
+  const n = S.kolejka.length, el = $('stan');
+  const lic = n === 1 ? '1 wpis czeka na wysłanie' : n < 5 ? `${n} wpisy czekają na wysłanie` : `${n} wpisów czeka na wysłanie`;
+  let t, kl;
+  if (zablokowany()) { t = 'zaktualizuj aplikację'; kl = 'upd'; }
+  else if (tryb === 'trwa') { t = 'synchronizacja…'; kl = 'wait'; }
+  else if (!S.konfig.token) { t = n ? lic + ' (wpisz token w ustawieniach)' : 'wpisz token w ustawieniach'; kl = 'off'; }
+  else if (tryb === 'offline' || S.blad === 'offline') { t = n ? 'offline, ' + lic : 'offline'; kl = 'off'; }
+  else if (S.blad) { t = 'błąd: ' + S.blad + (n ? ', ' + lic : ''); kl = 'err'; }
+  else if (n) { t = lic; kl = 'wait'; }
+  else { t = S.ostatnia ? 'zsynchronizowano ' + hhmm(S.ostatnia) : 'jeszcze nie zsynchronizowano'; kl = 'ok'; }
+  el.textContent = t; el.className = kl; el.title = t;
+  return { tekst: t, klasa: kl };
+}
+function odswiezStan(tryb) { $('zaktual').style.display = zablokowany() ? 'block' : 'none'; $('bZapisz').disabled = zablokowany(); $('bWyd').disabled = zablokowany(); return stanTekst(tryb); }
+function odswiezWidoki() { rysujNapoje(); rysujKontekst(false); rysujWydarzenie(); rysujPodsumowanie(); przelicz(); odswiezStan(); }
+
+// ====== interfejs ======
+let tT = null;
+function toast(t) { const el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(tT); tT = setTimeout(() => { el.style.display = 'none'; }, 3200); }
+function ekran(nazwa) {
+  document.querySelectorAll('.ekran').forEach(x => x.classList.toggle('on', x.id === 'e-' + nazwa));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.e === nazwa));
+  if (nazwa === 'pod') rysujPodsumowanie();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => ekran(b.dataset.e));
+$('bSync').onclick = () => synchronizuj();
+$('bZapisz').onclick = zapiszWpis;
+$('bWyd').onclick = dodajWydarzenie;
+$('bOstatnio').onclick = jakOstatnio;
+$('bCofnij').onclick = () => cofnij(false);
+$('wData').onchange = () => rysujKontekst(true);
+$('wInne').onchange = () => { if ($('wInne').value) { W.kontekst = $('wInne').value; rysujKontekst(false); } };
+$('bInny').onclick = () => {
+  const il = parseFloat($('iIl').value), ml = parseFloat($('iMl').value), pr = parseFloat($('iPr').value), nz = $('iNazwa').value.trim();
+  if (!nz || !(ml > 0) || !(pr >= 0 && pr <= 100) || !(il > 0)) { toast('Podaj nazwę, objętość, moc i ilość.'); return; }
+  W.inne.push({ opis: nz, ml, procent: pr, ilosc: il }); $('iNazwa').value = ''; rysujInne(); przelicz();
+};
+$('eOd').onchange = () => ustawZakres(zakresZDo($('eOd').value || dzisIso(), E.do));
+$('eDo').onchange = () => ustawZakres(zakresZDo(E.od, $('eDo').value));
+$('eN').onchange = () => ustawZakres(zakresOdDni(E.od, $('eN').value));
+$('eNm').onclick = () => ustawZakres(zakresOdDni(E.od, zakresZDo(E.od, E.do).n - 1));
+$('eNp').onclick = () => ustawZakres(zakresOdDni(E.od, zakresZDo(E.od, E.do).n + 1));
+$('bUst').onclick = () => {
+  S.konfig.token = $('uToken').value.trim(); S.konfig.repo = $('uRepo').value.trim() || REPO_DOMYSLNE; S.konfig.dev = $('uDev').value.trim() || S.konfig.dev;
+  S.blad = ''; zapisz(); $('uInfo').textContent = 'Zapisano.'; synchronizuj().then(ok => { toast(ok ? 'Zsynchronizowano.' : 'Synchronizacja nie powiodła się: ' + (S.blad || '')); });
+};
+
+// ====== start ======
+function start() {
+  $('wData').value = dzisIso();
+  $('uToken').value = S.konfig.token; $('uRepo').value = S.konfig.repo; $('uDev').value = S.konfig.dev;
+  $('uWersja').textContent = `Wersja aplikacji ${SCHEMAT}.0, schemat danych ${SCHEMAT}. Dane i token zostają tylko w tym telefonie.`;
+  rysujPory(); rysujNapoje(); rysujKontekst(true); rysujWydarzenie(); rysujPodsumowanie(); przelicz(); odswiezStan();
+  if (!S.konfig.token) ekran('ust');
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  window.addEventListener('online', () => synchronizuj());
+  window.addEventListener('offline', () => { S.blad = 'offline'; odswiezStan('offline'); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) synchronizuj(); });
+  setInterval(() => synchronizuj(), 120000);
+  if (S.konfig.token && !/[?&]bezsync=1/.test(location.search)) synchronizuj();
+  document.documentElement.dataset.gotowe = '1';
+}
+// hak testowy (przeglądarka bez okna): te same funkcje, które wywołują przyciski
+window.ALKO = {
+  gramy, zakresSzybki, przesunDo, opisZakresu, zakresZDo, zakresOdDni, pasujace, wpisy, sumaDnia,
+  ustawSync: o => { Object.assign(S.konfig, o); zapisz(); },
+  synchronizuj, cofnij: () => cofnij(true), kolejka: () => S.kolejka.slice(), stan: () => stanTekst(), pamiec: () => S,
+  zapiszWpis: (o) => { W.pora = o.pora || 'wieczór'; $('wData').value = o.data || dzisIso(); W.kontekst = o.kontekst === undefined ? null : o.kontekst; rysujKontekst(false); W.ilosci = o.ilosci || {}; W.inne = o.inne || []; return zapiszWpis(); },
+  dodajWydarzenie: o => { $('eNazwa').value = o.nazwa; if (o.kat) $('eKat').value = o.kat; ustawZakres(zakresZDo(o.od, o.do)); return dodajWydarzenie(); },
+};
+start();
+})();
+</script>
+</body>
+</html>
