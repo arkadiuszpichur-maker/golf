@@ -1,9 +1,9 @@
 // Service worker aplikacji SPRAWY (karteczki) – tryb offline.
 // Pliki aplikacji: najpierw sieć (świeża wersja), bez sieci – kopia z pamięci. Dane (IndexedDB) i API GitHub – bez pamięci.
 // Po zmianie plików aplikacji podbij WERSJA.
-const WERSJA = 'sprawy-v5';
+const WERSJA = 'sprawy-v6';
 const PLIKI = ['./', './index.html', './karteczki.css', './logika.js', './synchronizacja.js', './karteczki.js',
-  './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './caveat-latin.woff2', './caveat-latin-ext.woff2',
+  './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './karteczki-v2-32.png', './karteczki-v2-192.png', './karteczki-v2-512.png', './karteczki-v2-maskable-192.png', './karteczki-v2-maskable-512.png', './caveat-latin.woff2', './caveat-latin-ext.woff2',
   './nunito-sans-latin.woff2', './nunito-sans-latin-ext.woff2'];
 
 self.addEventListener('install', e => {
