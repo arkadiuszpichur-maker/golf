@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="google" content="notranslate">
-<title>Karteczki – SPRAWY</title>
+<title>ŻÓŁTE KARTECZKI - SPRAWY</title>
 <meta name="theme-color" content="#fff176">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Sprawy">
+<meta name="apple-mobile-web-app-title" content="Karteczki">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -17,23 +17,30 @@
 <body>
 <header>
   <h1>Karteczki</h1>
+  <button class="main" id="bNew" title="Skrót: klawisz N"><span class="pelne">+ DODAJ WPIS</span><span class="skr">+</span></button>
+  <button class="skr" id="bRozwin" title="Rozwiń menu" aria-label="Rozwiń menu">☰</button>
+  <input type="search" class="tT" id="szuk" placeholder="Szukaj na tablicy" aria-label="Szukaj na tablicy" autocomplete="off">
+  <h2 class="gt">Widoki</h2>
   <div class="nav" role="group" aria-label="Widok">
     <button data-v="T" aria-pressed="true">Tablica</button>
     <button data-v="K" aria-pressed="false">Kalendarz</button>
     <button data-v="C" aria-pressed="false">Cykliczne</button>
-    <button data-v="G" aria-pressed="false">Kategorie</button>
     <button data-v="A" aria-pressed="false">Archiwum</button>
   </div>
-  <button class="main tT" id="bNew" title="Skrót: klawisz N">+ DODAJ WPIS</button>
-  <button class="tT" id="bAdd">+ Moja karteczka</button>
+  <h2 class="gt">Narzędzia</h2>
   <button class="tT" id="bUndo" title="Ctrl+Z">Cofnij</button>
-  <label class="tT">Pokaż dalsze <select id="far"><option value="0">nie</option><option value="1">do końca przyszłego roku</option><option value="2">2 lata</option><option value="3">3 lata</option><option value="99">wszystko</option></select></label>
   <button class="tT" id="bPrint">Drukuj A4</button>
+  <details class="wiecej" id="wiecej"><summary>Więcej</summary>
+    <button class="tT" id="bAdd">+ Moja karteczka</button>
+    <button data-v="G" aria-pressed="false" id="bKat">Kategorie</button>
+    <label class="tT">Pokaż dalsze <select id="far"><option value="0">nie</option><option value="1">do końca przyszłego roku</option><option value="2">2 lata</option><option value="3">3 lata</option><option value="99">wszystko</option></select></label>
+    <button id="bHelp" title="Instrukcja" aria-label="Instrukcja">Pomoc</button>
+  </details>
+  <button class="cnt" id="cPrz" title="Sprawy ukryte do dnia przypomnienia" hidden>Przypomnienia: 0</button>
+  <button class="cnt" id="cDal" title="Sprawy z terminem dalej niż 90 dni – wybór „Pokaż dalsze”" hidden>Dalsze: 0</button>
   <span class="sep"></span>
-  <button class="cnt" id="cPrz" title="Sprawy ukryte do dnia przypomnienia">Przypomnienia: 0</button>
-  <button class="cnt" id="cDal" title="Sprawy z terminem dalej niż 90 dni">Dalsze: 0</button>
-  <button class="cnt" id="bHelp" title="Instrukcja" aria-label="Instrukcja">?</button>
-  <button class="cnt sync" id="sync" title="Synchronizacja">…</button>
+  <button id="bZwin" title="Zwiń menu do wąskiego paska">Zwiń menu ›</button>
+  <button class="cnt sync" id="sync" title="Synchronizacja"><span class="ik" aria-hidden="true">●</span><span class="tk">…</span></button>
 </header>
 <main id="vT"><div id="board" aria-label="Tablica karteczek"></div></main>
 <main id="vK" hidden></main>
@@ -42,7 +49,7 @@
 <main id="vA" hidden></main>
 <main id="vS" hidden></main>
 <div class="pop" id="menu" role="dialog" aria-label="Opcje karteczki"></div>
-<div class="pop" id="imenu" role="dialog" aria-label="Opcje sprawy"></div>
+<div class="pop" id="imenu" role="dialog" aria-label="Okno sprawy"></div>
 <div class="pop" id="pomoc" role="dialog" aria-label="Instrukcja"><div class="tt">Jak to działa</div><p><b>Karteczki terminowe</b> układają się same według terminu. Wrzucenie sprawy na karteczkę ustawia termin (PILNE = 3 dni, tydzień = 7, miesiąc = 30, kwartał = 90; z soboty, niedzieli i święta cofa na dzień roboczy).</p><p><b>Nowa sprawa:</b> klik w puste miejsce karteczki lub pod nazwą kategorii albo „+ DODAJ WPIS” (klawisz N). <b>W treści:</b> „Kowalski – zarząd” (kategoria ze słownika), „do 20.12”, „od 1.04.2027 pilne”, „#prywatne”.</p><p><b>Przenoszenie:</b> chwyć sprawę myszką i upuść w innym kwadracie, pod inną kategorią lub na innej karteczce (zaznaczone Ctrl+klik przenoszą się razem). <b>Zmiana kategorii:</b> przeciągnięcie pod jej nazwę albo prawy przycisk → Kategoria. <b>Pogrubienie:</b> Ctrl+B w treści sprawy albo w menu sprawy. <b>Menu sprawy:</b> prawy przycisk lub przytrzymanie.</p><p><b>Tablica:</b> 5 kolumn × 2 rzędy. Karteczki zamieniasz miejscami, przeciągając pasek tytułowy na inną karteczkę. Gdy karteczek jest więcej niż 10, dziesiąte miejsce to stos z licznikiem: kliknij, żeby rozwinąć listę; przeciągnij karteczkę ze stosu na tablicę, żeby zamienić je miejscami (klik w pozycję listy też wyciąga ją na tablicę). NA DZIŚ zawsze zostaje na tablicy. Układ jest zapamiętany na tym urządzeniu. <b>Powiększenie:</b> dwuklik na pasku.</p></div>
 <div class="pop" id="stos" role="dialog" aria-label="Stos karteczek"></div>
 <div class="pop" id="dodaj" role="dialog" aria-label="Dodaj wpis"></div>
