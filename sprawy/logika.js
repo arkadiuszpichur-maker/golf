@@ -147,7 +147,21 @@ function podziel(its, groups, o) {
   its = its.slice().sort((a, b) => dk(a) < dk(b) ? -1 : dk(a) > dk(b) ? 1 : idx(a) - idx(b));
   const inne = groups.find(h => h.id === 'inne');
   const gOf = x => groups.find(h => h.id === x.grp) || inne;
-  const lista = kw => groups.filter(g => kwG(g) === kw).flatMap(g => { const gi = its.filter(x => gOf(x) === g).map(x => ({ g, x })); return gi.length ? gi : (g.stala && !o.far ? [{ g, x: null }] : []); });
+  // S4.2: pusta stała kategoria nigdy nie tworzy karteczki 2/2 ani nie przesuwa kreski – układ liczy się tylko ze spraw;
+  // nazwa pustej kategorii trafia na PIERWSZĄ karteczkę, i tylko gdy w kwadracie zostaje na nią miejsce.
+  const grupy = kw => groups.filter(g => kwG(g) === kw);
+  const lista = kw => grupy(kw).flatMap(g => its.filter(x => gOf(x) === g).map(x => ({ g, x })));
+  const uzyte = bl => bl.reduce((u, b) => u + o.HDR + b.items.reduce((s2, x) => s2 + o.linie(x), 0), 0);
+  const zPustymi = (kw, bloki, cap) => {
+    if (o.far) return bloki;
+    let u = uzyte(bloki); const wynik = [];
+    for (const g of grupy(kw)) {
+      const b = bloki.find(y => y.g === g);
+      if (b) wynik.push(b);
+      else if (g.stala && !its.some(x => gOf(x) === g) && u + o.HDR + 1 <= cap) { wynik.push({ g, items: [] }); u += o.HDR + 1; }
+    }
+    return wynik;
+  };
   const CAP = o.CAP, H = CAP / 2, strony = {};
   for (const bok of ['L', 'P']) {
     const gora = lista(bok + 'G'), dol = lista(bok + 'D'), st = strony[bok] = []; let ti = 0, bi = 0;
@@ -157,6 +171,7 @@ function podziel(its, groups, o) {
       let sp = H; if (T > H && B < H) sp = Math.min(T, CAP - B); else if (B > H && T < H) sp = Math.max(T, CAP - B);
       let [tb, ti2] = napelnij(gora, ti, sp, false, o), [bb, bi2] = napelnij(dol, bi, CAP - sp, false, o);
       if (ti2 === ti && bi2 === bi) { if (ti < gora.length) [tb, ti2] = napelnij(gora, ti, sp, true, o); else if (bi < dol.length) [bb, bi2] = napelnij(dol, bi, CAP - sp, true, o); }
+      if (!st.length) { tb = zPustymi(bok + 'G', tb, sp); bb = zPustymi(bok + 'D', bb, CAP - sp); }
       st.push({ sp, G: tb, D: bb }); ti = ti2; bi = bi2;
     } while (ti < gora.length || bi < dol.length);
   }
@@ -169,6 +184,9 @@ Object.assign(KL, { kwG, podziel });
 // Plik sprawy.json: { format, items{id:rek}, groups, free, rules, arch, settings{zm,dev,order,far,skala}, gen{"reguła|data":1} }.
 // Każdy rekord: id, zm (UTC z ms), dev, del (nagrobek: czas usunięcia albo null).
 const FORMAT = 'hub-sprawy-1';
+// S4: numer wersji formatu pliku (pole „wersja”). 1 = brak pola (S2 / S3), 2 = status spraw (wykonana / usunięta) zamiast kolekcji arch.
+// Aplikacja, która widzi nowszą wersję niż zna, niczego nie wysyła („Zaktualizuj aplikację”).
+const WERSJA = 2;
 const KOLEKCJE = ['items', 'groups', 'free', 'rules', 'arch'];
 const POLA_TECH = new Set(['zm', 'dev', 'del']);
 const kopia = o => JSON.parse(JSON.stringify(o));
@@ -182,7 +200,7 @@ function kanon(v) {                       // porównanie treści: bez zm/dev/del
 }
 const znacznik = r => r ? (r.zm || '') + '|' + (r.dev || '') : '';
 const nowszy = (a, b) => (a.zm || '') > (b.zm || '') || ((a.zm || '') === (b.zm || '') && (a.dev || '') > (b.dev || ''));
-function pusty() { const s = { format: FORMAT, gen: {}, settings: null }; KOLEKCJE.forEach(k => s[k] = {}); return s; }
+function pusty() { const s = { format: FORMAT, wersja: WERSJA, gen: {}, settings: null }; KOLEKCJE.forEach(k => s[k] = {}); return s; }
 function opis(r) { return r ? (r.t || r.name || r.title || r.id) : ''; }
 // Scalanie rekord po rekordzie: wygrywa nowszy zm, przy remisie porządek po dev; gen – suma.
 // o.zmiany: Set „kolekcja/id” zmienionych lokalnie od ostatniej synchronizacji; o.bazowe: znaczniki z ostatnio pobranego pliku
@@ -250,12 +268,14 @@ function bezWskrzeszen(lok, zdal) {
 }
 // Jedno wejście: { stan, konflikty, przejete }. o – jak w scal (zmiany, bazowe – do wpisów o konfliktach).
 function przyjmijStan(lok, zdal, o = {}) {
+  if (zdal && (zdal.wersja || 1) < WERSJA) { zdal = kopia(zdal); KL.migrujS4(zdal); }   // stary format zdalny: ta sama deterministyczna migracja
   // brak stanu zdalnego albo stan zupełnie pusty (np. puste lustro) – nic do przejęcia, lokalny bez zmian
   if (!zdal || (!zdal.settings && KOLEKCJE.every(k => !Object.keys(zdal[k] || {}).length))) return { stan: lok, konflikty: [], przejete: false };
   if (bezWlasnychZmian(lok)) return { stan: przejmij(lok, zdal), konflikty: [], przejete: true };
   return Object.assign(scal(bezWskrzeszen(lok, zdal), zdal, o), { przejete: false });
 }
-Object.assign(KL, { FORMAT, KOLEKCJE, kanon, znacznik, nowszy, pusty, scal, czysc, doWyslania, znaczniki, kopia,
+const nowszaWersja = s => !!(s && typeof s.wersja === 'number' && s.wersja > WERSJA);
+Object.assign(KL, { FORMAT, WERSJA, nowszaWersja, KOLEKCJE, kanon, znacznik, nowszy, pusty, scal, czysc, doWyslania, znaczniki, kopia,
   bezWlasnychZmian, przejmij, bezWskrzeszen, przyjmijStan });
 
 // Kolejność (ord): zachowuje najdłuższy rosnący podciąg, reszcie nadaje wartości pośrednie – zmienia się minimum rekordów.
@@ -284,8 +304,11 @@ function nadajOrd(arr) {
 function doPamieci(s) {
   const zyw = kol => Object.values(s[kol] || {}).filter(r => !r.del).map(kopia).sort((a, b) => (a.ord ?? 0) - (b.ord ?? 0) || (a.id < b.id ? -1 : 1));
   const st = s.settings || {};
-  const S = { items: zyw('items'), groups: zyw('groups'), free: zyw('free'), rules: zyw('rules'), arch: zyw('arch'), gen: Object.assign({}, s.gen || {}), far: st.far || 0, skala: st.skala || null };
-  S.arch.sort((a, b) => (a.zam < b.zam ? 1 : a.zam > b.zam ? -1 : 0));
+  const wszystkie = zyw('items');
+  // S4: sprawy ze statusem (wykonana / usunięta) to archiwum – osobna tablica w pamięci, rekordy zostają w kolekcji items.
+  const S = { items: wszystkie.filter(x => !x.status), groups: zyw('groups'), free: zyw('free'), rules: zyw('rules'), arch: wszystkie.filter(x => x.status),
+    gen: Object.assign({}, s.gen || {}), far: st.far || 0, skala: st.skala || null, auto: {} };
+  S.arch.sort((a, b) => (a.status_od < b.status_od ? 1 : a.status_od > b.status_od ? -1 : 0));
   const wolne = S.free.map(c => c.id), order = (st.order || []).filter(k => SYS.includes(k) || wolne.includes(k));
   SYS.forEach(k => { if (!order.includes(k)) order.push(k); });
   wolne.forEach(k => { if (!order.includes(k)) order.push(k); });
@@ -294,18 +317,21 @@ function doPamieci(s) {
 }
 // Rekordy ← stan w pamięci: rekordy o zmienionej treści dostają zm = teraz i dev tego urządzenia, usunięte – nagrobek.
 function zPamieci(S, s, dev, teraz = KL.zegar().toISOString()) {
-  const w = pusty(), zmiany = [];
+  const w = pusty(), zmiany = [], auto = S.auto || {};
   s = s || pusty();
   w.gen = Object.assign({}, s.gen || {}, S.gen || {});
   for (const kol of KOLEKCJE) {
-    const arr = S[kol] || [], poprz = s[kol] || {}, zywe = new Set();
-    if (kol !== 'arch') nadajOrd(arr);
+    // items = sprawy aktywne + archiwum (status); kolekcja arch (S2 / S3) nie ma już żywych rekordów – migracja przenosi je do items.
+    if (kol === 'items') nadajOrd(S.items);                 // ord tylko aktywnych – rekordy archiwum nie zmieniają się przy porządkowaniu
+    const arr = kol === 'arch' ? [] : kol === 'items' ? S.items.concat(S.arch || []) : (S[kol] || []), poprz = s[kol] || {}, zywe = new Set();
     for (const r of arr) {
       zywe.add(r.id);
       const p = poprz[r.id];
       if (p && !p.del && kanon(p) === kanon(r)) { w[kol][r.id] = p; continue; }
       const rek = kopia(r); delete rek.del;
-      if (!(!p && rek.dev === 'gen' && rek.zm)) { rek.zm = teraz; rek.dev = dev; }
+      const a = kol === 'items' ? auto[r.id] : null;
+      if (a && !a.del) { rek.zm = a.zm; rek.dev = a.dev; }   // krok automatu: zm = poprzednie + 1 ms, dev bez zmian (deterministycznie)
+      else if (!(!p && rek.dev === 'gen' && rek.zm)) { rek.zm = teraz; rek.dev = dev; }
       rek.del = null;
       w[kol][r.id] = rek; r.zm = rek.zm; r.dev = rek.dev;
       zmiany.push(kol + '/' + r.id);
@@ -313,16 +339,109 @@ function zPamieci(S, s, dev, teraz = KL.zegar().toISOString()) {
     for (const [id, p] of Object.entries(poprz)) {
       if (zywe.has(id)) continue;
       if (p.del) { w[kol][id] = p; continue; }
-      w[kol][id] = { id, zm: teraz, dev, del: teraz };
+      const a = kol === 'items' ? auto[id] : null;
+      w[kol][id] = a && a.del ? { id, zm: a.zm, dev: a.dev, del: a.del } : { id, zm: teraz, dev, del: teraz };
       zmiany.push(kol + '/' + id);
     }
   }
   const ust = { order: S.order || [], far: S.far || 0, skala: S.skala || null };
   if (!s.settings || kanon(s.settings) !== kanon(ust)) { w.settings = Object.assign(ust, { zm: teraz, dev, del: null }); zmiany.push('settings'); }
   else w.settings = s.settings;
+  S.auto = {};
   return { stan: w, zmiany };
 }
 Object.assign(KL, { nadajOrd, doPamieci, zPamieci });
+
+
+// ---------- S4: archiwum (status spraw), automat, migracja, nazwy ----------
+// Sprawa ma status: brak = aktywna, „wykonana” albo „usunieta”, z datą zmiany statusu (status_od, RRRR-MM-DD).
+// bylo_wykonane – sprawa przeszła z Wykonanych do Usuniętych po 90 dniach. Dni kalendarzowe.
+const DNI_WYKONANE = 90, DNI_USUNIETE = 30;
+const plusMs = (zm, n) => new Date((Date.parse(zm) || Date.parse('2026-12-14T00:00:00.000Z')) + n).toISOString();
+// Automat: deterministyczny – nie używa czasu bieżącego poza dzisiejszą datą; każdy krok to zm + 1 ms rekordu, dev bez zmian, więc dwa urządzenia
+// liczą ten sam wynik, a ręczne przywrócenie (zm = teraz) na innym urządzeniu wygrywa. S.auto[id] = { zm, dev[, del] } zapamiętuje stemple kroków.
+// Kolejne kroki wykonują się po kolei (także kilka naraz po długiej przerwie). Zwraca liczbę zmian.
+function automat(S, dz = dzis()) {
+  S.auto = S.auto || {};
+  let n = 0;
+  const krok = (x, pola) => { Object.assign(x, pola); x.zm = plusMs(x.zm, 1); S.auto[x.id] = { zm: x.zm, dev: x.dev }; n++; };
+  const zost = [];
+  for (const x of S.items) {                              // odhaczona kratką do końca dnia, następnego dnia w Wykonanych
+    if (x.done && x.doneAt && x.doneAt < dz) { krok(x, { status: 'wykonana', status_od: x.doneAt }); S.arch.unshift(x); } else zost.push(x);
+  }
+  S.items = zost;
+  const arch = [];
+  for (const x of S.arch) {
+    let zywa = true;
+    while (zywa) {
+      const dni = x.status_od ? roznica(dz, x.status_od) : 0;
+      if (x.status === 'wykonana' && dni >= DNI_WYKONANE) krok(x, { status: 'usunieta', bylo_wykonane: true, status_od: plus(x.status_od, DNI_WYKONANE) });
+      else if (x.status === 'usunieta' && dni >= DNI_USUNIETE) {   // usunięcie definitywne: nagrobek bez treści, 180 dni jak dotąd
+        S.auto[x.id] = { zm: plusMs(x.zm, 1), dev: x.dev, del: plus(x.status_od, DNI_USUNIETE) + 'T00:00:00.000Z' }; n++; zywa = false;
+      } else break;
+    }
+    if (zywa) arch.push(x);
+  }
+  S.arch = arch;
+  return n;
+}
+// Dni do następnego kroku: wykonane – do przejścia w Usunięte, usunięte – do zniknięcia.
+const dniDoKroku = (x, dz = dzis()) => (x.status === 'wykonana' ? DNI_WYKONANE : DNI_USUNIETE) - roznica(dz, x.status_od);
+// Przywrócenie z archiwum: ta sama treść, termin, kategoria, karteczka i pole. Termin minął – zostaje w przeszłości (NA DZIŚ, na czerwono);
+// brak kategorii – INNE; brak mojej karteczki – BIEŻĄCE (albo pierwsza własna); nie jest odhaczona.
+function przywroc(x, S) {
+  delete x.status; delete x.status_od; delete x.bylo_wykonane;
+  x.done = false; x.doneAt = null; x.wr = false;
+  if (x.grp && !S.groups.some(g => g.id === x.grp)) x.grp = 'inne';
+  if (!x.grp) x.grp = 'inne';
+  if (x.card && !S.free.some(c => c.id === x.card)) {
+    const c = S.free.find(c => c.id === 'bz') || S.free[0];
+    if (c && !x.due && !x.rem) { x.card = c.id; x.cell = 0; } else x.card = null;
+  }
+  if (x.card) { const c = S.free.find(c => c.id === x.card); if (c && (x.cell || 0) >= c.labels.length) x.cell = c.labels.length - 1; }
+  if (!x.due && !x.rem && !x.card) x.due = dzis();
+  return x;
+}
+// Migracja jednorazowa na poziomie rekordów (powtórzenie nic nie zmienia): wpisy kolekcji arch → sprawy ze statusem „wykonana”
+// (data = data archiwizacji, brak – data migracji), stary rekord arch dostaje nagrobek. Stemple deterministyczne (zm starego rekordu + 1 ms).
+function migrujS4(stan, dz = dzis()) {
+  let n = 0;
+  stan.items = stan.items || {}; stan.arch = stan.arch || {};
+  for (const [id, r] of Object.entries(stan.arch)) {
+    if (r.del) continue;
+    const zm = plusMs(r.zm, 1);
+    if (!stan.items[id]) {
+      const x = kopia(r);
+      ['zam', 'gname', 'zm', 'dev', 'del'].forEach(k => delete x[k]);
+      Object.assign(x, { done: false, doneAt: null, status: 'wykonana', status_od: String(r.zam || r.doneAt || dz).slice(0, 10), zm, dev: r.dev, del: null });
+      stan.items[id] = x;
+    }
+    stan.arch[id] = { id, zm, dev: r.dev, del: zm };
+    n++;
+  }
+  stan.wersja = WERSJA;
+  return n;
+}
+// Nazwa sprawy: tekst przed pierwszym „ - ” (także „ – ”, „ — ”) – pogrubiony; reszta zwykła. Zwraca { nazwa, reszta } albo null.
+const R_MYSLNIK = /\s[-–—]\s/;
+function czesciNazwy(t) {
+  t = String(t || ''); const m = R_MYSLNIK.exec(t);
+  return m && m.index > 0 ? { nazwa: t.slice(0, m.index), reszta: t.slice(m.index) } : null;
+}
+// Słowo rozpoznające ze wpisu: tekst przed myślnikiem albo pierwsze słowo (jak w grupaZ). zapisNazwa – wpis w formie „NAZWA - treść”.
+function slowoZ(t) {
+  t = String(t || '').trim(); const c = czesciNazwy(t);
+  return { slowo: (c ? c.nazwa : t.split(/[\s,–—-]/)[0] || '').trim(), zapisNazwa: !!c };
+}
+// Zapamiętanie nazwy w kategorii; słowa przypisanego już do innej kategorii (nazwa albo słowo) nie przenosi. Zwraca true, gdy dopisano.
+function zapamietajSlowo(groups, slowo, gid) {
+  const k = norm(slowo); if (!k) return false;
+  if (groups.some(g => norm(g.name) === k || (g.aliases || []).some(a => norm(a) === k))) return false;
+  const g = groups.find(g => g.id === gid); if (!g || g.id === 'inne') return false;
+  g.aliases = (g.aliases || []).concat(slowo.trim());
+  return true;
+}
+Object.assign(KL, { DNI_WYKONANE, DNI_USUNIETE, plusMs, automat, dniDoKroku, przywroc, migrujS4, czesciNazwy, slowoZ, zapamietajSlowo });
 
 // ---------- stan startowy ----------
 // Bez nazw klientów (plik aplikacji jest publiczny). Słowa rozpoznające klientów dokłada HUB AI z sprawy_config.json
