@@ -12,8 +12,11 @@ const MIES = ['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','
 const DTYG = ['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'];
 const W = KL.W, SYS = KL.SYS;
 const $ = id => document.getElementById(id);
-const board = $('board'), menu = $('menu'), im = $('imenu');
+const board = $('board'), menu = $('menu'), im = $('imenu');   // im = okno sprawy (S4)
 let S, stan, undo = [], tSave, dragId = null, mCard = null, delArm = false, widok = 'T';
+const MIN_DRUK = 6.5 / 7 * 100;       // wydruk: dopasowanie do linijki nie schodzi poniżej 6,5 pt (przy 7 pt)
+let FIT = new Map();                 // S4: dopasowanie długiej sprawy do linijki (id → % rozmiaru), liczone w pomiarze
+let archTab = 'w', archQ = '', szukF = '';
 let sel = new Set(), kMies = null, kDzien = null, edRule = null, lp = null, pend = false, mm = K, zdalneCzekaja = false;
 const waski = () => innerWidth <= 700;
 
@@ -52,7 +55,13 @@ function snap() { undo.push(JSON.stringify(S)); if (undo.length > 80) undo.shift
 function cofnij() { if (!undo.length) return; S = JSON.parse(undo.pop()); zamknij(); render(); utrwal(); }
 const item = id => S.items.find(x => x.id === id);
 const wolna = id => S.free.find(c => c.id === id);
-function toast(t) { const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = 'none', 3400); }
+// toast(tekst) – 3,4 s; toast(tekst, { etykieta, f }) – pasek na dole przez 10 s z przyciskiem (np. „Przywróć”)
+function toast(t, akcja) {
+  const e = $('toast'); clearTimeout(e._t);
+  e.textContent = t; e._f = akcja ? akcja.f : null;
+  if (akcja) { const b = document.createElement('button'); b.type = 'button'; b.className = 'tb'; b.textContent = akcja.etykieta; b.onclick = () => { const f = e._f; e.style.display = 'none'; e._f = null; if (f) f(); }; e.appendChild(b); }
+  e.style.display = 'flex'; e._t = setTimeout(() => e.style.display = 'none', akcja ? 10000 : 3400);
+}
 const pierwszaWolna = () => S.order.map(wolna).find(Boolean) || S.free[0];
 
 // Zmiany z innego urządzenia: stan zastąpiony scalonym, przeliczenie dnia, odświeżenie (po zakończeniu edycji).
@@ -76,16 +85,12 @@ function generuj(r, o) {
   if (j < 0) S.items.push(x); else S.items.splice(j, 0, x);
   return true;
 }
-// Codzienne przeliczenie: powroty przypomnień, odhaczone z poprzednich dni do archiwum, zadania cykliczne.
+// Codzienne przeliczenie: powroty przypomnień, automat archiwum (S4 – KL.automat), zadania cykliczne.
 function tick() {
+  if (tSave) utrwal();                  // własne zmiany dostają stempel przed krokami automatu (automat: zm + 1 ms)
   const t = dzis(); let n = 0;
   for (const x of S.items) if (x.rem && x.rem.d <= t) { x.due = termin(x.rem.w || 'D', x.rem.d); x.rem = null; x.card = null; x.wr = true; n++; }
-  const zost = [];
-  for (const x of S.items) {
-    if (x.done && x.doneAt && x.doneAt < t) { const { zm, dev, del, ...reszta } = x; S.arch.unshift({ ...reszta, zam: x.doneAt, gname: grupa(x.grp).name }); n++; }
-    else zost.push(x);
-  }
-  S.items = zost;
+  n += KL.automat(S, t);
   for (const r of S.rules) {
     if (!r.on) continue;
     const occ = wystapienia(r, r.utw, plus(t, 800));
@@ -100,16 +105,31 @@ function tick() {
 const linie = x => !x ? 1 : MIAR.get(x.id) ?? Math.max(1, Math.ceil((x.t.length + 2) / CH));
 // Pomiar w DOM: wysokość kolumny (CAP), nagłówka kategorii (HDR) i każdej sprawy w liniach – nic nie może być ucięte.
 // o: { w, h, mm } – rozmiar karteczki w px i skala (S3: karteczka z siatki albo wzorzec wydruku 75 × 125); bez o – jak na telefonie.
+// S4: kolejność pomiarów – (1) czcionka załadowana (start), (2) dopasowanie długich spraw do linijki (FIT), (3) wysokość spraw, kreska pozioma, karteczki 2/2.
+function dopasujEl(t, minProc = 0) {
+  t.style.fontSize = '';
+  const w = t.clientWidth; if (!w) return null;
+  const ws = t.style.whiteSpace; t.style.whiteSpace = 'nowrap';
+  const q = document.createRange(); q.selectNodeContents(t);
+  const m = q.getBoundingClientRect().width; t.style.whiteSpace = ws;
+  // za długa o najwyżej 12%: proporcjonalnie mniejsze litery, jeden wiersz; dłuższa łamie się w normalnym rozmiarze
+  if (m > w && m <= w * 1.12) { const p = Math.floor(w / m * .99 * 1000) / 10; if (p < minProc) return null; t.style.fontSize = p + '%'; return p; }
+  return null;
+}
 function pomiar(o = {}) {
   const mmP = o.mm || mm;
   const m = document.createElement('div'); m.style.cssText = 'position:absolute;visibility:hidden;left:-99999px;top:0';
   m.style.setProperty('--mm', mmP + 'px');
+  if (o.druk) m.style.setProperty('--fs', 'var(--fs-druk)');             // wydruk: stały rozmiar (7 pt), nie od okna
   const rozm = o.w ? ` style="width:${o.w}px;height:${o.h}px"` : '';
-  m.innerHTML = `<div class="card sys"${rozm}><div class="grip"><div class="title">X</div><span class="rng">X</span></div><div class="body"><div class="kol"></div><div class="kol" style="grid-template-rows:1fr 0fr"><div class="kw"><div class="gb"><div class="gh">X</div><ul>${S.items.map(liHTML).join('')}</ul></div></div><div class="kw"></div></div></div></div>`;
+  m.innerHTML = `<div class="card sys"${rozm}><div class="grip"><div class="title">X</div><span class="rng">X</span></div><div class="body"><div class="kol"></div><div class="kol" style="grid-template-rows:1fr 0fr"><div class="kw"><div class="gb"><div class="gh">X</div><ul>${S.items.map(x => liHTML(x, true)).join('')}</ul></div></div><div class="kw"></div></div></div></div>`;
   board.appendChild(m);
+  FIT = new Map();
+  m.querySelectorAll('li').forEach(li => { const p = dopasujEl(li.querySelector('.t'), o.druk ? MIN_DRUK : 0); if (p) FIT.set(li.dataset.i, p); });
   const unit = 2.9 * 1.32 * mmP, kol = m.querySelectorAll('.kol')[1];
   CAP = Math.floor(kol.clientHeight / unit) - 1.2;
-  HDR = m.querySelector('.gh').getBoundingClientRect().height / unit + .15;
+  // nagłówek kategorii + większy odstęp przed kolejną kategorią (.gb + .gb)
+  HDR = (m.querySelector('.gh').getBoundingClientRect().height + 2.4 * mmP) / unit + .15;
   MIAR = new Map([...m.querySelectorAll('li')].map(li => [li.dataset.i, Math.max(1, li.getBoundingClientRect().height / unit)]));
   m.remove();
 }
@@ -117,8 +137,9 @@ const KW = { LG: 'Kwadrat 1 (lewy górny)', LD: 'Kwadrat 2 (lewy dolny)', PG: 'K
 const kwG = KL.kwG;
 function karteczkiTerm(key, its, name, rng, far) {
   const idx = new Map(S.items.map((x, i) => [x.id, i]));
+  const lic = far ? 0 : its.filter(x => !x.done).length;       // liczba nieodhaczonych spraw (na pierwszej części; 0 = bez znaczka)
   return KL.podziel(its, S.groups, { CAP, HDR, linie, far, idx: x => idx.get(x.id) })
-    .map(p => ({ kind: 'sys', key, name, rng, far, part: p.part, parts: p.parts, kol: p.kol }));
+    .map(p => ({ kind: 'sys', key, name, rng, far, part: p.part, parts: p.parts, kol: p.kol, lic: p.part === 1 ? lic : 0 }));
 }
 function karteczki() {
   const out = [], widoczne = S.items.filter(x => !ukryta(x));
@@ -140,19 +161,22 @@ function badge(x) {
   const r = roznica(x.due, dzis());
   return `<span class="bd ${!x.done && r < 0 ? 'po' : ''}" title="Termin wykonania ${fmt(x.due)}">${r === 0 ? 'dziś' : r === 1 ? 'jutro' : fmt(x.due)}</span>`;
 }
-const liHTML = x => `<li data-i="${x.id}" title="${x.due ? 'Termin: ' + fmt(x.due) : x.rem ? 'Przypomnienie: ' + fmt(x.rem.d) : ''}" class="${x.done ? 'done' : ''} ${x.wr ? 'wr' : ''} ${!x.done && x.due && x.due < dzis() ? 'po' : ''} ${sel.has(x.id) ? 'sel' : ''}"><span class="h" draggable="true" title="Przeciągnij">⋮⋮</span><input type="checkbox" ${x.done ? 'checked' : ''} aria-label="Zrobione"><span class="t ${x.b || x.t.includes('!') ? 'pilne' : ''}" contenteditable="true" spellcheck="false">${esc(x.t)}</span>${x.cyk ? '<span class="cy" title="Z zadania cyklicznego">↻</span>' : ''}${badge(x)}</li>`;
+// S4: nazwa przed „ - ” (także „ – ”) pogrubiona, reszta zwykła; wyróżnienie (x.b / „!”) = pomarańczowy zakreślacz; fit = dopasowanie do linijki.
+const trescHTML = x => { const c = KL.czesciNazwy(x.t); return c ? `<strong>${esc(c.nazwa)}</strong>${esc(c.reszta)}` : esc(x.t); };
+const liHTML = (x, bezFit) => `<li data-i="${x.id}" title="${x.due ? 'Termin: ' + fmt(x.due) : x.rem ? 'Przypomnienie: ' + fmt(x.rem.d) : ''}" class="${x.done ? 'done' : ''} ${x.wr ? 'wr' : ''} ${!x.done && x.due && x.due < dzis() ? 'po' : ''} ${sel.has(x.id) ? 'sel' : ''}"><span class="h" draggable="true" title="Przeciągnij">⋮⋮</span><span class="t ${x.b || x.t.includes('!') ? 'pilne' : ''}" contenteditable="true" spellcheck="false"${bezFit !== true && FIT.has(x.id) ? ` style="font-size:${FIT.get(x.id)}%"` : ''}>${trescHTML(x)}</span>${x.cyk ? '<span class="cy" title="Z zadania cyklicznego">↻</span>' : ''}${badge(x)}</li>`;
 function kartaHTML(v) {
   if (v.kind === 'sys') return `<div class="card sys k-${v.key} ${v.key === 'D' ? 'dzis' : ''} ${v.far ? 'far' : ''}" data-c="${v.key}" data-p="${v.part}" data-kid="${v.key}:${v.part}" style="--c:${v.far ? '#dfe9f5' : KOL[0]}">
-    <div class="grip" title="Przeciągnij, żeby zmienić kolejność. Dwuklik: powiększ."><div class="title">${esc(v.name)}${v.parts > 1 ? ` <small>${v.part}/${v.parts}</small>` : ''}</div><span class="rng">${v.rng}</span></div>
-    <div class="body">${['L', 'P'].map(k => { const st = v.kol[k]; const blok = b => `<div class="gb" data-g="${b.g.id}"><div class="gh">${esc(b.g.name)}</div><ul data-g="${b.g.id}">${b.items.map(liHTML).join('')}</ul></div>`; return `<div class="kol" style="grid-template-rows:${st.sp}fr ${CAP - st.sp}fr"><div class="kw" data-kw="${k}G">${st.G.map(blok).join('')}</div><div class="kw" data-kw="${k}D">${st.D.map(blok).join('')}</div></div>`; }).join('')}</div></div>`;
+    <div class="grip" title="Przeciągnij, żeby zmienić kolejność. Dwuklik: powiększ."><div class="title">${esc(v.name)}${v.parts > 1 ? ` <small>${v.part}/${v.parts}</small>` : ''}</div>${v.lic ? `<em class="lic" title="Liczba nieodhaczonych spraw">${v.lic}</em>` : ''}<span class="rng">${v.rng}</span></div>
+    <div class="body">${['L', 'P'].map(k => { const st = v.kol[k]; const blok = b => `<div class="gb" data-g="${b.g.id}"><div class="gh ${b.items.length ? '' : 'nul'}">${esc(b.g.name)}</div><ul data-g="${b.g.id}">${b.items.map(x => liHTML(x)).join('')}</ul></div>`; return `<div class="kol" style="grid-template-rows:${st.sp}fr ${CAP - st.sp}fr"><div class="kw" data-kw="${k}G">${st.G.map(blok).join('')}</div><div class="kw" data-kw="${k}D">${st.D.map(blok).join('')}</div></div>`; }).join('')}</div></div>`;
   const c = v.c, wid = S.items.filter(x => x.card === c.id && !x.due && !ukryta(x));
   return `<div class="card free" data-c="${c.id}" data-kid="${c.id}" style="--c:${c.color}">
     <div class="grip" title="Przeciągnij, żeby zmienić kolejność. Dwuklik: powiększ."><div class="title" contenteditable="true" spellcheck="false">${esc(c.title)}</div><button class="mb" aria-label="Opcje karteczki">⋯</button></div>
-    <div class="grid" style="--cols:${c.cols};--rows:${c.rows}">${c.labels.map((l, k) => `<div class="cell ${k % c.cols ? 'cl' : ''} ${k >= c.cols ? 'cr' : ''}" data-k="${k}"><div class="lab" contenteditable="true" spellcheck="false">${esc(l)}</div><ul>${wid.filter(x => (x.cell || 0) === k || (k === c.labels.length - 1 && (x.cell || 0) >= c.labels.length)).map(liHTML).join('')}</ul></div>`).join('')}</div></div>`;
+    <div class="grid" style="--cols:${c.cols};--rows:${c.rows}">${c.labels.map((l, k) => `<div class="cell ${k % c.cols ? 'cl' : ''} ${k >= c.cols ? 'cr' : ''}" data-k="${k}"><div class="lab" contenteditable="true" spellcheck="false">${esc(l)}</div><ul>${wid.filter(x => (x.cell || 0) === k || (k === c.labels.length - 1 && (x.cell || 0) >= c.labels.length)).map(x => liHTML(x)).join('')}</ul></div>`).join('')}</div></div>`;
 }
 function liczniki() {
-  $('cPrz').textContent = 'Przypomnienia: ' + S.items.filter(ukryta).length;
-  $('cDal').textContent = 'Dalsze: ' + S.items.filter(x => !ukryta(x) && okno(x) === 'F').length;
+  const np = S.items.filter(ukryta).length, nd = S.items.filter(x => !ukryta(x) && okno(x) === 'F').length;
+  $('cPrz').textContent = 'Przypomnienia: ' + np; $('cPrz').hidden = !np;     // S4: widoczne tylko, gdy N > 0
+  $('cDal').textContent = 'Dalsze: ' + nd; $('cDal').hidden = !nd;
 }
 // ---------- układ tablicy (S3) ----------
 // Szeroki ekran: stała siatka 5 × 2, dziesiąte miejsce = stos, gdy karteczek > 10. Kolejność karteczek zapamiętana na urządzeniu
@@ -213,11 +237,12 @@ function renderT() {
   const g = szeroki ? geom() : null;
   pomiar(g ? { w: g.w, h: g.h } : {});
   const lista = karteczki();
-  if (!g) { pelna = lista; stosKarty = []; board.innerHTML = lista.map(kartaHTML).join(''); return; }
+  if (!g) { pelna = lista; stosKarty = []; board.innerHTML = lista.map(kartaHTML).join(''); szukaj(); pokazCel(); return; }
   const { plansza, stos } = rozdziel(uloz(lista));
   pelna = plansza.concat(stos); stosKarty = stos;
   board.innerHTML = plansza.map(kartaHTML).join('') + (stos.length ? stosHTML(stos.length) : Array.from({ length: MIEJSC - plansza.length }, slotHTML).join(''));
   if ($('stos').style.display === 'block') { if (stos.length) rysujStos(); else $('stos').style.display = 'none'; }
+  szukaj(); pokazCel();
 }
 function render() { pend = false; zdalneCzekaja = false; liczniki(); if (widok === 'T') renderT(); else if (widok === 'K') renderK(); else if (widok === 'C') renderC(); else if (widok === 'G') renderG(); else if (widok === 'S') renderS(); else renderA(); }
 function pozniej() { setTimeout(() => { const a = document.activeElement; if (a && a.isContentEditable && board.contains(a)) pend = true; else render(); }, 0); }
@@ -253,13 +278,17 @@ function zatwierdz(li) {
 }
 function wyczyscSel() { sel.clear(); document.querySelectorAll('li.sel').forEach(l => l.classList.remove('sel')); }
 
-board.addEventListener('focusin', e => { if (e.target.isContentEditable) snap(); });
+board.addEventListener('focusin', e => {
+  const t = e.target; if (!t.isContentEditable) return;
+  snap();
+  if (t.classList.contains('t') && t.firstElementChild) t.textContent = t.textContent;      // w edycji zwykły tekst; pogrubienie nazwy wraca po zatwierdzeniu
+});
 board.addEventListener('input', e => {
   const t = e.target; if (!t.isContentEditable) return;
   const cEl = t.closest('.card');
   if (t.classList.contains('title')) { const c = wolna(cEl.dataset.c); if (c) c.title = t.textContent; }
   else if (t.classList.contains('lab')) { const c = wolna(cEl.dataset.c); if (c) c.labels[+t.closest('.cell').dataset.k] = t.textContent; }
-  else { const x = item(t.closest('li').dataset.i); if (!x) return; x.t = t.textContent; t.classList.toggle('pilne', !!x.b || t.textContent.includes('!')); }
+  else { const x = item(t.closest('li').dataset.i); if (!x) return; x.t = t.textContent; t.classList.toggle('pilne', !!x.b || t.textContent.includes('!')); dopasujEl(t); }
   save();
 });
 board.addEventListener('keydown', e => {
@@ -269,7 +298,7 @@ board.addEventListener('keydown', e => {
   if ((t.classList.contains('title') || t.classList.contains('lab')) && e.key === 'Enter') { e.preventDefault(); t.blur(); return; }
   if (!t.classList.contains('t')) return;
   const li = t.closest('li');
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') { e.preventDefault(); const x = item(li.dataset.i); if (!x) return; x.b = !x.b; t.classList.toggle('pilne', x.b || x.t.includes('!')); save(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') { e.preventDefault(); const x = item(li.dataset.i); if (!x) return; x.b = !x.b; t.classList.toggle('pilne', x.b || x.t.includes('!')); save(); return; }   // S4: Ctrl+B = wyróżnienie (zakreślacz)
   if (e.key === 'Enter') {
     e.preventDefault();
     if (!t.textContent.trim()) { t.blur(); return; }
@@ -287,13 +316,6 @@ board.addEventListener('focusout', e => {
   const t = e.target;
   if (t.classList?.contains('t')) { if (t.dataset.skip) return; zatwierdz(t.closest('li')); pozniej(); }
   else if (t.isContentEditable && pend) pozniej();
-});
-board.addEventListener('change', e => {
-  if (e.target.type !== 'checkbox') return;
-  snap(); const li = e.target.closest('li'), x = item(li.dataset.i); if (!x) return;
-  x.done = e.target.checked; x.doneAt = x.done ? dzis() : null; if (x.done) x.wr = false;
-  li.outerHTML = liHTML(x); save();
-  if (x.done) toast('Odhaczone. Jutro sprawa sama przejdzie do archiwum.');
 });
 board.addEventListener('mousedown', e => {
   const li = e.target.closest('li');
@@ -477,94 +499,220 @@ menu.addEventListener('click', e => {
   renderT(); save(); if (mCard) rysujMenu();
 });
 
-// ---------- menu sprawy ----------
-function otworzIm(x, y) {
-  const its = [...sel].map(item).filter(Boolean); if (!its.length) return;
+// ---------- okno sprawy (S4) ----------
+// Prawy przycisk (telefon: przytrzymanie) otwiera okno obok sprawy: treść do edycji, Wykonane / Usuń, termin, kategoria, zwinięte
+// przypomnienie i przeniesienie na moją karteczkę. Zaznaczone Ctrl+klik sprawy – jedno okno dla wszystkich (bez edycji treści).
+let oknoXY = null, nGgrupa = false;
+const KOLOR_OKNA = { D: ['#d32f2f', '#fff'], P: ['#fb8c00', '#1b1b18'], T: ['#e0a800', '#1b1b18'], M: ['#26b5a8', '#1b1b18'], Q: ['#9aa3ad', '#1b1b18'] };
+const KR_OKNA = { D: 'DZIŚ', P: 'PILNE', T: 'TYDZIEŃ', M: 'MIESIĄC', Q: 'KWARTAŁ' };
+const gdzieJest = x => x.rem ? 'przypomnienie ' + fmt(x.rem.d) : x.due ? (okno(x) === 'F' ? 'Dalsze' : W[okno(x)].n.replace('NAJBLIŻSZY ', '').toLowerCase().replace(/^./, c => c.toUpperCase())) : (wolna(x.card)?.title || 'moja karteczka');
+function oknoZaznaczone() { return [...sel].map(item).filter(Boolean); }
+function otworzIm(px, py) { oknoXY = { x: px, y: py }; nGgrupa = false; rysujOkno(); pozycjaOkna(); const t = $('oT'); if (t) t.focus(); }
+function rysujOkno() {
+  const its = oknoZaznaczone(); if (!its.length) { im.style.display = 'none'; return; }
   const one = its.length === 1 ? its[0] : null;
-  const q = (a, v, t, cls = '') => `<button data-a="${a}" data-v="${v}" class="${cls}">${t}</button>`;
-  const okna = SYS.map(k => q('w', k, W[k].n.replace('NAJBLIŻSZY ', ''), one && okno(one) === k && !one.rem ? 'on' : '')).join('');
+  const q = (a, v, t, cls = '', extra = '') => `<button data-a="${a}" data-v="${v}" class="${cls}" ${extra}>${t}</button>`;
+  const wszystkieB = its.every(y => y.b);
+  const opis = one ? `${esc(gdzieJest(one))}${one.due ? ', termin ' + DTYG[dt(one.due).getDay()] + ' ' + fmt(one.due) : one.rem ? '' : ', bez terminu'}, ${esc(grupa(one.grp).name)}` : '';
   const wolne = S.order.map(wolna).filter(Boolean).map(c => c.labels.map((l, k) => `<button class="dest" data-a="mv" data-v="${c.id}|${k}">${esc(c.title)}${c.labels.length > 1 ? ' › ' + esc(l || 'pole ' + (k + 1)) : ''}</button>`).join('')).join('');
-  im.innerHTML = `<div class="tt">${one ? esc(one.t || '(pusta sprawa)') : 'Zaznaczone sprawy: ' + its.length}</div>
-    ${one && (one.due || one.rem) ? `<div class="mt">${one.due ? 'Termin: ' + fmt(one.due) + ' (' + DTYG[dt(one.due).getDay()] + ')' : 'Przypomnienie: ' + fmt(one.rem.d)}</div>` : ''}
-    <div class="row">${q('b', 0, '<b>B</b> ' + (one && one.b ? 'Zdejmij pogrubienie' : 'Pogrub'), one && one.b ? 'on' : '')}</div>
-    <div class="mt">Termin: przenieś na karteczkę</div><div class="row">${okna}</div>
-    <div class="row"><input type="date" data-a="dueD" value="${one?.due || ''}" aria-label="Dokładny termin">${q('due', 'x', 'Bez terminu')}</div>
-    <div class="mt">Przypomnienie: ukryj do dnia, potem pokaż jako</div>
-    <div class="row"><input type="date" id="remD" value="${one?.rem?.d || ''}" aria-label="Dzień przypomnienia"><select id="remW">${SYS.map(k => `<option value="${k}" ${one?.rem?.w === k ? 'selected' : ''}>${W[k].n}</option>`).join('')}</select>${q('rem', 0, 'Ustaw')}</div>
-    <div class="mt">Kategoria</div><div class="row">${S.groups.map(g => q('g', g.id, esc(g.name), one && one.grp === g.id ? 'on' : '')).join('')}</div>
-    <div class="row"><input type="text" id="nG" placeholder="nowa kategoria, np. KOWALSKI" aria-label="Nazwa nowej kategorii" style="flex:1;min-height:34px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:var(--bar);color:var(--ink);font-size:15px">${q('ng', 0, 'Utwórz i przypisz')}</div>
-    ${S.free.length ? `<details><summary>Przenieś na moją karteczkę (bez terminu)</summary><div class="lst">${wolne}</div></details>` : ''}
-    <div class="row">${q('del', 0, its.length > 1 ? 'Usuń zaznaczone' : 'Usuń sprawę', 'del')}</div>`;
-  pozycja(im, x + 6, y + 6);
+  im.innerHTML = `<div class="hd">${one ? `<input id="oT" aria-label="Treść sprawy" value="${esc(one.t)}" autocomplete="off" spellcheck="false">` : `<b class="oN">Zaznaczone sprawy: ${its.length}</b>`}
+      <button data-a="b" class="${wszystkieB ? 'bon' : ''}" title="Wyróżnij (Ctrl+B)" aria-label="Wyróżnij"><span class="mk">A</span></button><button data-a="x" title="Zamknij (Esc)" aria-label="Zamknij">✕</button>${one ? `<p>${opis}</p>` : ''}</div>
+    <div class="big"><button class="ok" data-a="end" data-v="w">✓ Wykonane</button><button class="del" data-a="end" data-v="u">Usuń</button></div>
+    <div class="sec"><h2>Termin</h2><div class="five">${SYS.map(k => `<button data-a="w" data-v="${k}" class="${one && okno(one) === k && !one.rem ? 'sel' : ''}" style="--c:${KOLOR_OKNA[k][0]};--fg:${KOLOR_OKNA[k][1]};border-color:${KOLOR_OKNA[k][0]}">${KR_OKNA[k]}</button>`).join('')}</div>
+      <div class="wrap"><input type="date" data-a="dueD" value="${one?.due || ''}" aria-label="Data terminu">${q('due', 'x', 'Bez terminu', one && !one.due && !one.rem ? 'sel' : '')}</div></div>
+    <div class="sec"><h2>Kategoria</h2><div class="wrap" style="margin:0">${S.groups.map(g => q('g', g.id, esc(g.name), one && one.grp === g.id ? 'sel' : '')).join('')}${q('ngt', 0, '+ nowa')}</div>
+      ${nGgrupa ? `<div class="wrap"><input type="text" id="nG" placeholder="nazwa nowej kategorii, np. KOWALSKI" aria-label="Nazwa nowej kategorii">${q('ng', 0, 'Utwórz i przypisz', 'sel')}</div>` : ''}</div>
+    <div class="sec"><details><summary>Przypomnienie: ukryj do dnia</summary><div class="wrap"><input type="date" id="remD" value="${one?.rem?.d || ''}" aria-label="Dzień przypomnienia"><select id="remW" aria-label="Pokaż jako">${SYS.map(k => `<option value="${k}" ${one?.rem?.w === k ? 'selected' : ''}>${W[k].n}</option>`).join('')}</select>${q('rem', 0, 'Ustaw')}</div></details>
+      ${S.free.length ? `<details><summary>Przenieś na moją karteczkę</summary><div class="lst">${wolne}</div></details>` : ''}</div>`;
+  im.style.display = 'block';
+}
+function pozycjaOkna() {
+  const its = oknoZaznaczone(); if (!its.length) return;
+  const w = im.offsetWidth, h = im.offsetHeight, li = board.querySelector(`li[data-i="${its[0].id}"]`);
+  if (waski()) { im.style.left = '8px'; im.style.top = 'auto'; im.style.bottom = '8px'; return; }
+  im.style.bottom = 'auto';
+  const r = li ? li.getBoundingClientRect() : { left: oknoXY.x, right: oknoXY.x, top: oknoXY.y };
+  let l = r.right + 10; if (l + w > innerWidth - 8) l = r.left - w - 10;
+  im.style.left = Math.max(8, Math.min(l, innerWidth - w - 8)) + 'px';
+  im.style.top = Math.max(8, Math.min(r.top - 20, innerHeight - h - 8)) + 'px';
+}
+function oknoOdswiez(przesun) { rysujOkno(); if (przesun) pozycjaOkna(); else { const h = im.offsetHeight; im.style.top = Math.max(8, Math.min(parseFloat(im.style.top) || 8, innerHeight - h - 8)) + 'px'; } }
+// Zakończenie sprawy: „Wykonane” → od razu do Wykonanych, „Usuń” → do Usuniętych. Pasek na dole przez 10 s z „Przywróć”.
+function zakoncz(ids, st) {
+  const its = ids.map(item).filter(Boolean); if (!its.length) return;
+  snap(); const dz = dzis();
+  for (const x of its) {
+    S.items = S.items.filter(y => y !== x);
+    Object.assign(x, { status: st === 'w' ? 'wykonana' : 'usunieta', status_od: dz, done: false, doneAt: null, wr: false }); delete x.bylo_wykonane;
+    S.arch.unshift(x);
+  }
+  wyczyscSel(); zamknij(); render(); save();
+  const txt = its.length > 1 ? `${its.length} sprawy` : its[0].t;
+  toast((st === 'w' ? 'Wykonane: ' : 'Usunięto: ') + txt, { etykieta: 'Przywróć', f: () => przywrocIds(its.map(x => x.id)) });
+}
+// Przywrócenie z archiwum (też z paska i Ctrl+Z): ta sama treść, termin, kategoria, karteczka i pole; nie jest odhaczona.
+function przywrocIds(ids, bezToastu) {
+  snap(); let po = 0, dokad = '';
+  for (const id of ids) {
+    const i = S.arch.findIndex(x => x.id === id); if (i < 0) continue;
+    const x = S.arch.splice(i, 1)[0]; KL.przywroc(x, S);
+    const j = S.items.findIndex(y => typeof y.ord === 'number' && typeof x.ord === 'number' && y.ord > x.ord);
+    if (j < 0) S.items.push(x); else S.items.splice(j, 0, x);
+    if (x.due && x.due < dzis()) po++;
+    dokad = gdzieJest(x);
+  }
+  render(); save(); $('toast').style.display = 'none';
+  if (!bezToastu) toast('Przywrócono na: ' + dokad + (po ? ' (po terminie)' : ''));
 }
 function wykonaj(a, v) {
-  const its = [...sel].map(item).filter(Boolean); if (!its.length) return;
-  if (a === 'ng') { const n = $('nG').value.trim(); if (!n) { $('nG').focus(); return; } snap(); const g = nowaGrupa(n, [n]); its.forEach(x => { x.grp = g.id; x.gm = true; }); wyczyscSel(); zamknij(); render(); save(); toast(`Kategoria ${g.name}: przypisano ${its.length}. Nowe sprawy „${n} – …” trafią tu same.`); return; }
+  const its = oknoZaznaczone(); if (!its.length) return;
+  if (a === 'x') { zamknij(); wyczyscSel(); return; }
+  if (a === 'end') { zakoncz(its.map(x => x.id), v); return; }
+  if (a === 'ngt') { nGgrupa = true; rysujOkno(); pozycjaOkna(); const n = $('nG'); if (n) n.focus(); return; }
+  if (a === 'ng') { const n = $('nG').value.trim(); if (!n) { $('nG').focus(); return; } snap(); const g = nowaGrupa(n, [n]); its.forEach(x => { x.grp = g.id; x.gm = true; }); nGgrupa = false; render(); save(); oknoOdswiez(); toast(`Kategoria ${g.name}: przypisano ${its.length}. Nowe sprawy „${n} – …” trafią tu same.`); return; }
   snap(); let info = ''; const one1 = its.length === 1;
-  if (a === 'b' && !one1) { const v2 = !its.every(y => y.b); its.forEach(y => y.b = v2); wyczyscSel(); zamknij(); render(); save(); return; }
+  if (a === 'b') { const v2 = !its.every(y => y.b); its.forEach(y => y.b = v2); render(); save(); oknoOdswiez(); return; }
   for (const x of its) {
     if (a === 'w') naTerminowa(x, v);
     if (a === 'due') { if (v === 'x') { x.due = null; if (!x.card) { const c = pierwszaWolna(); if (c) { x.card = c.id; x.cell = 0; info = 'Bez terminu: przeniesione na ' + c.title + '.'; } else x.due = dzis(); } } else { x.due = v; x.rem = null; x.card = null; x.wr = false; } }
     if (a === 'rem') { const d = $('remD').value, w = $('remW').value; if (!d) { toast('Wybierz dzień przypomnienia.'); return; } x.rem = { d, w }; x.due = null; x.card = null; x.wr = false; parsuj(x); info = d > dzis() ? `Ukryte do ${fmt(d)}, potem pokaże się jako ${W[w].n}.` : ''; }
     if (a === 'g') { x.grp = v; x.gm = true; }
-    if (a === 'b') x.b = one1 ? !x.b : !its.every(y => y.b);
     if (a === 'mv') { const [cid, k] = v.split('|'); naWolna(x, cid, +k); }
-    if (a === 'del') S.items = S.items.filter(y => y !== x);
   }
   if (a === 'w') info = 'Termin: ' + W[v].n + ' (' + fmt(its[0].due) + ').';
-  wyczyscSel(); zamknij(); render(); save(); if (info) toast(info);
+  render(); save();
+  if (a === 'rem' && its.some(ukryta)) { wyczyscSel(); zamknij(); } else oknoOdswiez(true);
+  if (info) toast(info);
 }
 im.addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (b) wykonaj(b.dataset.a, b.dataset.v); });
 im.addEventListener('change', e => { if (e.target.dataset.a === 'dueD' && e.target.value) wykonaj('due', e.target.value); });
-document.addEventListener('pointerdown', e => { if (!e.target.closest('.pop') && !e.target.closest('.mb') && !e.target.closest('#bNew') && !e.target.closest('#bHelp') && !e.target.closest('.stos')) { const otwarte = [menu, im, $('dodaj'), $('stos'), $('pomoc')].some(p => p.style.display === 'block'); menu.style.display = 'none'; im.style.display = 'none'; $('dodaj').style.display = 'none'; $('stos').style.display = 'none'; $('pomoc').style.display = 'none'; mCard = null; if (otwarte && zdalneCzekaja) setTimeout(render, 0); } });
+// treść w oknie: zmiana na żywo na karteczce; zatwierdzenie (Enter / wyjście z pola) – składnia „do pt”, kategoria ze słownika
+im.addEventListener('input', e => {
+  if (e.target.id !== 'oT') return;
+  const x = oknoZaznaczone()[0]; if (!x) return;
+  x.t = e.target.value;
+  const t = board.querySelector(`li[data-i="${x.id}"] .t`); if (t) { t.innerHTML = trescHTML(x); t.classList.toggle('pilne', !!x.b || x.t.includes('!')); dopasujEl(t); }
+  save();
+});
+function zatwierdzOkno() {
+  const x = oknoZaznaczone()[0], t = $('oT'); if (!x || !t) return;
+  if (!x.t.trim()) return;
+  const przed = JSON.stringify([x.due, x.rem, x.grp]);
+  parsuj(x); if (JSON.stringify([x.due, x.rem, x.grp]) !== przed || t.value !== x.t) { t.value = x.t; render(); save(); oknoOdswiez(true); }
+}
+im.addEventListener('focusout', e => { if (e.target.id === 'oT') zatwierdzOkno(); });
+im.addEventListener('keydown', e => {
+  if (e.target.id === 'oT' && e.key === 'Enter') { e.preventDefault(); zatwierdzOkno(); }
+  if (e.target.id === 'nG' && e.key === 'Enter') { e.preventDefault(); wykonaj('ng'); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') { e.preventDefault(); wykonaj('b'); }
+});
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.pop') && !e.target.closest('.mb') && !e.target.closest('#bNew') && !e.target.closest('#bHelp') && !e.target.closest('.stos') && !e.target.closest('.wiecej')) { const otwarte = [menu, im, $('stos'), $('pomoc')].some(p => p.style.display === 'block'); menu.style.display = 'none'; im.style.display = 'none'; $('stos').style.display = 'none'; $('pomoc').style.display = 'none'; mCard = null; if (otwarte && zdalneCzekaja) setTimeout(render, 0); } });
 
-// ---------- DODAJ WPIS ----------
-let DS = { w: 'D', g: null, auto: true, t: '' };
+// ---------- DODAJ WPIS (S4) ----------
+// Okno w prawym dolnym rogu (telefon: u góry). Pole treści, zaraz pod nim „Dodaj i następny” (Enter) i „Dodaj i zamknij” (Ctrl+Enter).
+// Po „Dodaj i następny” okno zostaje: pole się czyści, termin zostaje, kategoria liczy się od nowa. Esc zamyka, niedokończona treść czeka.
+let DS = { w: 'D', g: null, mem: null, t: '', dd: '', dr: '', last: null };
+const DNI_OPIS = DTYG;
+const dzienOpis = d => DTYG[dt(d).getDay()] + ' ' + fmt(d);
+// Wynik z bieżącej treści i wyborów: termin (składnia „do …” ma pierwszeństwo), kategoria (#kategoria ma pierwszeństwo przed przyciskami).
+function wynikDodaj() {
+  const t = DS.t.trim(), p = t ? parsuj({ id: 'p', t, done: false, grp: null }) : { t: '', grp: null };
+  const { slowo, zapisNazwa } = KL.slowoZ(t), znana = t ? grupaZ(p.t) : null;
+  const grp = p.gm ? p.grp : (DS.g || znana || 'inne');
+  let due = null, rem = null, z = 'przyciski';
+  if (p.due) { due = p.due; z = 'tresc'; } else if (p.rem) { rem = p.rem; z = 'tresc'; }
+  else if (DS.dd) due = DS.dd; else if (DS.w !== 'X') due = termin(DS.w);
+  if (DS.dr && DS.dr > dzis() && !rem) { rem = { d: DS.dr, w: DS.w === 'X' ? 'D' : DS.w }; due = null; }
+  return { t, p, slowo, zapisNazwa, znana, grp, due, rem, z, jawna: !!p.gm };
+}
+function celTerminu(w) { return w.rem ? null : w.due ? (okno({ due: w.due }) === 'F' ? null : okno({ due: w.due })) : 'BZ'; }
+function pokazCel() {
+  board.querySelectorAll('.card.aim').forEach(c => c.classList.remove('aim'));
+  if ($('dodaj').style.display !== 'block') return;
+  const k = celTerminu(wynikDodaj()); if (!k) return;
+  if (k === 'BZ') { const c = pierwszaWolna(); if (c) board.querySelectorAll(`.card[data-c="${c.id}"]`).forEach(e => e.classList.add('aim')); return; }
+  board.querySelectorAll(`.card.sys[data-c="${k}"]`).forEach(e => e.classList.add('aim'));
+}
 function otworzDodaj() {
-  zamknij(); DS.t = ''; DS.auto = true; DS.g = null; rysujDodaj();
-  const b = $('bNew').getBoundingClientRect(), p = $('dodaj'); p.style.display = 'block';
-  if (waski()) pozycja(p, b.left, b.bottom + 6); else pozycja(p, b.left - p.offsetWidth - 8, b.top);
-  $('dT').focus();
+  if (widok !== 'T') przelacz('T');
+  zamknij(); DS.last = null; rysujDodaj();
+  const p = $('dodaj'); p.style.display = 'block'; p.style.left = p.style.top = p.style.right = p.style.bottom = '';
+  $('dT').focus(); abody(); pokazCel();
 }
+function zamknijDodaj() { $('dodaj').style.display = 'none'; pokazCel(); }
 function rysujDodaj() {
-  const d = $('dodaj');
-  d.innerHTML = `<div class="tt">Dodaj wpis</div>
-    <input class="inp" type="text" id="dT" placeholder="np. Kowalski – zarząd do pt" value="${esc(DS.t)}" aria-label="Treść sprawy" enterkeyhint="done">
-    <div class="mt">Termin: na którą karteczkę</div>
-    <div class="row">${SYS.map(k => `<button data-d="w" data-v="${k}" class="${DS.w === k ? 'on' : ''}">${W[k].n.replace('NAJBLIŻSZY ', '')}</button>`).join('')}<button data-d="w" data-v="X" class="${DS.w === 'X' ? 'on' : ''}">Bez terminu</button></div>
-    <div class="row"><span style="width:auto;font-size:13px">lub dokładny termin</span><input type="date" id="dD" aria-label="Dokładny termin"></div>
-    <div class="mt">Przypomnienie (opcjonalnie): ukryj do dnia, potem pokaż na karteczce wybranej wyżej</div>
-    <div class="row"><input type="date" id="dR" aria-label="Dzień przypomnienia"></div>
-    <div class="mt" id="dGl">Kategoria${DS.auto ? ' (rozpoznawana z treści)' : ''}</div>
-    <div class="row" id="dG">${S.groups.map(g => `<button data-d="g" data-v="${g.id}" class="${DS.g === g.id ? 'on' : ''}">${esc(g.name)}</button>`).join('')}</div>
-    <div class="row"><button class="prim" data-d="ok">Dodaj</button><button data-d="ok2">Dodaj i następny (Enter)</button></div>`;
+  $('dodaj').innerHTML = `<div class="hd"><input id="dT" autocomplete="off" spellcheck="false" aria-label="Treść nowej sprawy" placeholder="np. ALFA - odpowiedź na mail" value="${esc(DS.t)}" enterkeyhint="done"><button data-d="x" title="Zamknij (Esc)" aria-label="Zamknij">✕</button>
+    <div class="big"><button class="p" data-d="ok2">Dodaj i następny<kbd>Enter</kbd></button><button data-d="ok">Dodaj i zamknij<kbd>Ctrl+Enter</kbd></button></div></div><div id="ab"></div>`;
 }
-function zaznaczKat() { $('dG').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === DS.g)); }
+function abody() {
+  const w = wynikDodaj(), e = $('ab'); if (!e) return;
+  const nazwaK = w.z === 'tresc' && w.due ? `termin z treści: ${dzienOpis(w.due)}` : w.rem ? `przypomnienie ${fmt(w.rem.d)}` : w.due ? dzienOpis(w.due) : 'bez terminu, karteczka ' + (pierwszaWolna()?.title || 'BIEŻĄCE');
+  const aktywna = w.z === 'tresc' || w.rem ? null : (w.due ? (DS.dd ? null : DS.w) : 'X');
+  const kat = w.jawna ? ': z #kategoria' : DS.g ? '' : w.znana ? ': rozpoznana po słowie ' + esc(w.slowo) : w.slowo && w.t ? `: nie znam słowa ${esc(w.slowo)}, więc INNE` : '';
+  const oferta = !!(DS.g && !w.jawna && w.slowo && !w.znana && w.grp !== 'inne');
+  const mem = DS.mem ?? w.zapisNazwa;
+  e.innerHTML = `${DS.last ? `<div class="last">✓ Dodano: <b>${esc(DS.last.t)}</b>, ${esc(DS.last.gdzie)}, ${esc(DS.last.kat)} <button data-d="cofnij" type="button">Cofnij</button></div>` : ''}
+   <div class="sec"><h2>Termin: ${esc(nazwaK)}</h2><div class="five">${SYS.map((k, i) => `<button data-d="w" data-v="${k}" title="Alt+${i + 1}" class="${aktywna === k ? 'sel' : ''}" style="--c:${KOLOR_OKNA[k][0]};--fg:${KOLOR_OKNA[k][1]};border-color:${KOLOR_OKNA[k][0]}">${KR_OKNA[k]}</button>`).join('')}</div>
+     <div class="wrap"><input type="date" id="dD" aria-label="Dokładny termin" value="${DS.dd}"><button data-d="w" data-v="X" class="${aktywna === 'X' ? 'sel' : ''}">Bez terminu</button></div></div>
+   <div class="sec"><h2>Kategoria${kat}</h2><div class="wrap" style="margin:0">${S.groups.map(g => `<button data-d="g" data-v="${g.id}" class="${w.grp === g.id && (DS.g || w.jawna || w.znana || w.t) ? 'sel' : ''}">${esc(g.name)}</button>`).join('')}</div>
+     ${oferta ? `<label class="mem"><input type="checkbox" id="dM" ${mem ? 'checked' : ''}> <span>Zapamiętaj: ${esc(w.slowo)} to zawsze ${esc(grupa(w.grp).name)}</span></label>` : ''}</div>
+   <div class="sec"><details><summary>Przypomnienie: ukryj do dnia</summary><div class="wrap"><input type="date" id="dR" aria-label="Dzień przypomnienia" value="${DS.dr}"><span>potem pokaże się na wybranej karteczce</span></div></details></div>`;
+}
 function dodajWpis(dalej) {
-  const t = $('dT').value.trim(); if (!t) { $('dT').focus(); return; }
-  snap(); const x = { id: uid(), t, done: false, grp: DS.g };
-  parsuj(x); if (!DS.auto && DS.g) { x.grp = DS.g; x.gm = true; }
-  const dD = $('dD').value, dR = $('dR').value;
-  if (!x.due && !x.rem) { if (dD) x.due = dD; else if (DS.w !== 'X') x.due = termin(DS.w); else { const c = pierwszaWolna(); if (c) { x.card = c.id; x.cell = 0; } else x.due = dzis(); } }
-  if (dR && dR > dzis()) { x.rem = { d: dR, w: DS.w === 'X' ? 'D' : DS.w }; x.due = null; x.card = null; }
+  const f = $('dT'), t = f.value.trim(); if (!t) { f.focus(); return; }
+  DS.t = t; const w = wynikDodaj();
+  snap(); const x = { id: uid(), t, done: false, grp: null };
+  parsuj(x);
+  if (!x.gm && DS.g) { x.grp = DS.g; x.gm = true; }
+  if (!x.due && !x.rem) { if (DS.dd) x.due = DS.dd; else if (DS.w !== 'X') x.due = termin(DS.w); else { const c = pierwszaWolna(); if (c) { x.card = c.id; x.cell = 0; } else x.due = dzis(); } }
+  if (DS.dr && DS.dr > dzis() && !x.rem) { x.rem = { d: DS.dr, w: DS.w === 'X' ? 'D' : DS.w }; x.due = null; x.card = null; }
+  // zapamiętanie nazwy: tylko nieznana nazwa i ręcznie wybrana kategoria; słowa zajętego przez inną kategorię nie przenosimy
+  let alias = null;
+  if (DS.g && !w.jawna && w.slowo && !w.znana && (DS.mem ?? w.zapisNazwa)) { if (KL.zapamietajSlowo(S.groups, w.slowo, DS.g)) alias = { g: DS.g, slowo: w.slowo }; }
   S.items.push(x); save(); render();
-  const gdzie = x.rem ? `przypomnienie ${fmt(x.rem.d)}` : x.due ? (okno(x) === 'F' ? 'Dalsze ' + fmt(x.due) : W[okno(x)].n) : 'moja karteczka ' + (wolna(x.card)?.title || '');
-  toast(`Dodano: ${gdzie} › ${grupa(x.grp).name}`);
-  if (dalej) { DS.t = ''; DS.auto = true; DS.g = null; rysujDodaj(); $('dT').focus(); } else $('dodaj').style.display = 'none';
+  const gdzie = x.rem ? `przypomnienie ${fmt(x.rem.d)}` : x.due ? (okno(x) === 'F' ? 'Dalsze ' + fmt(x.due) : W[okno(x)].n) : (wolna(x.card)?.title || 'moja karteczka');
+  DS.last = { id: x.id, t, gdzie, kat: grupa(x.grp).name, manual: !!DS.g, g: DS.g, alias };
+  DS.t = ''; DS.g = null; DS.mem = null;                         // termin zostaje, kategoria liczy się od nowa
+  if (dalej) { rysujDodaj(); abody(); $('dT').focus(); pokazCel(); }
+  else { zamknijDodaj(); toast(`Dodano: ${gdzie} › ${grupa(x.grp).name}`); }
 }
-$('dodaj').addEventListener('input', e => { if (e.target.id !== 'dT') return; DS.t = e.target.value; if (DS.auto) { DS.g = grupaZ(DS.t); zaznaczKat(); } });
+function cofnijDodanie() {
+  const l = DS.last; if (!l) return;
+  snap(); S.items = S.items.filter(y => y.id !== l.id);
+  if (l.alias) { const g = S.groups.find(h => h.id === l.alias.g); if (g) g.aliases = (g.aliases || []).filter(a => a !== l.alias.slowo); }
+  DS.t = l.t; DS.g = l.manual ? l.g : null; DS.mem = null; DS.last = null;
+  save(); render(); rysujDodaj(); abody(); $('dT').focus(); pokazCel();
+}
+$('dodaj').addEventListener('input', e => { if (e.target.id === 'dT') { DS.t = e.target.value; abody(); pokazCel(); } });
+$('dodaj').addEventListener('change', e => {
+  if (e.target.id === 'dD') { DS.dd = e.target.value; abody(); pokazCel(); }
+  if (e.target.id === 'dR') { DS.dr = e.target.value; abody(); }
+  if (e.target.id === 'dM') DS.mem = e.target.checked;
+});
 $('dodaj').addEventListener('click', e => {
   const b = e.target.closest('button[data-d]'); if (!b) return;
-  if (b.dataset.d === 'w') { DS.w = b.dataset.v; b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }
-  if (b.dataset.d === 'g') { DS.g = b.dataset.v; DS.auto = false; zaznaczKat(); $('dGl').textContent = 'Kategoria'; }
-  if (b.dataset.d === 'ok') dodajWpis(false);
-  if (b.dataset.d === 'ok2') dodajWpis(true);
+  const d = b.dataset.d;
+  if (d === 'x') { zamknijDodaj(); return; }
+  if (d === 'w') { DS.w = b.dataset.v; DS.dd = ''; abody(); pokazCel(); $('dT').focus(); return; }
+  if (d === 'g') { DS.g = b.dataset.v; DS.mem = null; abody(); $('dT').focus(); return; }
+  if (d === 'cofnij') { cofnijDodanie(); return; }
+  if (d === 'ok') dodajWpis(false);
+  if (d === 'ok2') dodajWpis(true);
 });
-$('dodaj').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'dT') { e.preventDefault(); dodajWpis(true); } if (e.key === 'Escape') $('dodaj').style.display = 'none'; });
-document.addEventListener('keydown', e => { if (e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.isContentEditable && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) && widok === 'T') { e.preventDefault(); otworzDodaj(); } });
+$('dodaj').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.id === 'dT') { e.preventDefault(); dodajWpis(!(e.ctrlKey || e.metaKey)); }
+  if (e.key === 'Escape') { e.stopPropagation(); zamknijDodaj(); }
+});
+// Alt+1…Alt+5 – termin (nie reaguje, gdy wciśnięty jest też Ctrl: to AltGr i polskie znaki)
+document.addEventListener('keydown', e => {
+  if ($('dodaj').style.display !== 'block' || !e.altKey || e.ctrlKey || e.metaKey) return;
+  const m = /^Digit([1-5])$/.exec(e.code); if (!m) return;
+  e.preventDefault(); DS.w = SYS[+m[1] - 1]; DS.dd = ''; abody(); pokazCel();
+});
+document.addEventListener('keydown', e => { if (e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.isContentEditable && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); otworzDodaj(); } });
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.target.isContentEditable && !/INPUT|SELECT/.test(e.target.tagName)) { e.preventDefault(); cofnij(); }
-  if (e.key === 'Escape') { zamknij(); wyczyscSel(); document.querySelectorAll('.zoom').forEach(c => c.classList.remove('zoom')); }
+  if (e.key === 'Escape') { zamknij(); wyczyscSel(); document.querySelectorAll('.zoom').forEach(c => c.classList.remove('zoom')); if (szukF) { $('szuk').value = ''; szukF = ''; szukaj(); } }
 });
 
 // ---------- kalendarz ----------
@@ -675,18 +823,32 @@ $('vG').addEventListener('click', e => {
   if (e.target.id === 'gRe') { snap(); let n = 0; S.items.forEach(x => { const g = grupaZ(x.t); if (g && g !== x.grp && !x.gm) { x.grp = g; n++; } }); save(); renderG(); toast('Zmieniono kategorię w sprawach: ' + n); }
 });
 
-// ---------- archiwum ----------
+// ---------- archiwum (S4) ----------
+// Wykonane (90 dni, potem automatycznie do Usuniętych na 30 dni z dopiskiem „było wykonane”) i Usunięte (30 dni, potem definitywnie).
+const dniTxt = n => n === 1 ? '1 dzień' : n + ' dni';
+function wierszeA() {
+  const dz = dzis(), q = norm(archQ), st = archTab === 'w' ? 'wykonana' : 'usunieta';
+  const L = S.arch.filter(x => x.status === st && (!q || norm(x.t + ' ' + grupa(x.grp).name).includes(q)))
+    .sort((a, b) => (a.status_od < b.status_od ? 1 : a.status_od > b.status_od ? -1 : 0));
+  let p = null;
+  return L.map(x => {
+    const left = KL.dniDoKroku(x, dz);
+    const h = x.status_od !== p ? `<div class="day">${x.status_od === dz ? 'Dziś, ' : x.status_od === plus(dz, -1) ? 'Wczoraj, ' : ''}${DTYG[dt(x.status_od).getDay()]} ${fmt(x.status_od)}${dt(x.status_od).getFullYear() === dt(dz).getFullYear() ? '.' + dt(x.status_od).getFullYear() : ''}</div>` : '';
+    p = x.status_od;
+    const z = (x.status === 'wykonana' ? 'do Usuniętych za ' : x.bylo_wykonane ? 'było wykonane, zniknie za ' : 'zniknie za ') + dniTxt(left);
+    return h + `<div class="arow"><i class="${x.status === 'wykonana' ? 'w' : 'u'}">${x.status === 'wykonana' ? '✓' : '✕'}</i><span class="at">${esc(x.t)}</span><span class="c">${esc(grupa(x.grp).name)}</span><span class="z ${left <= 7 ? 'soon' : ''}">${z}</span><button class="btn" data-ar="${esc(x.id)}" title="${x.status === 'wykonana' ? 'Przywróć na tablicę' : 'Przywróć usunięte'}">Przywróć</button></div>`;
+  }).join('') || `<div class="pusta apusta">${archQ ? 'Nic nie pasuje do wyszukiwania.' : archTab === 'w' ? 'Brak spraw wykonanych w ostatnich 3 miesiącach.' : 'Brak usuniętych spraw.'}</div>`;
+}
 function renderA() {
-  $('vA').innerHTML = `<h2>Archiwum</h2><p class="pusta">Odhaczone sprawy przechodzą tu same następnego dnia.</p>
-  ${S.arch.length ? `<table class="lista stack"><thead><tr><th>Zamknięto</th><th>Sprawa</th><th>Kategoria</th><th></th></tr></thead><tbody>${S.arch.map((x, i) => `<tr><td>${fmt(x.zam)}</td><td>${esc(x.t)}</td><td>${esc(x.gname || '')}</td><td><button class="btn" data-ar="${esc(x.id)}">Przywróć na NA DZIŚ</button></td></tr>`).join('')}</tbody></table>` : '<p class="pusta">Archiwum jest puste.</p>'}`;
+  const nw = S.arch.filter(x => x.status === 'wykonana').length, nu = S.arch.filter(x => x.status === 'usunieta').length;
+  $('vA').innerHTML = `<h2>Archiwum</h2><div class="atabs"><button class="btn ${archTab === 'w' ? 'prim' : ''}" data-at="w">Wykonane (${nw})</button><button class="btn ${archTab === 'u' ? 'prim' : ''}" data-at="u">Usunięte (${nu})</button><input type="search" id="aq" placeholder="Szukaj w archiwum" aria-label="Szukaj w archiwum" value="${esc(archQ)}" autocomplete="off"></div>
+  <p class="pusta">${archTab === 'w' ? 'Wykonane widać przez 3 miesiące (90 dni), potem przechodzą do Usuniętych.' : 'Usunięte można przywrócić przez miesiąc (30 dni), potem znikają na stałe.'} Sprawy odhaczone wcześniej kratką trafiają tu następnego dnia.</p><div id="arows">${wierszeA()}</div>`;
 }
 $('vA').addEventListener('click', e => {
-  const b = e.target.closest('[data-ar]'); if (!b) return;
-  const i = S.arch.findIndex(x => x.id === b.dataset.ar); if (i < 0) return;
-  snap(); const x = S.arch.splice(i, 1)[0];
-  ['zam', 'gname', 'doneAt', 'card', 'zm', 'dev', 'del', 'ord'].forEach(k => delete x[k]); x.done = false; x.due = dzis(); S.items.push(x);
-  save(); renderA(); toast('Przywrócono na NA DZIŚ.');
+  const t = e.target.closest('[data-at]'); if (t) { archTab = t.dataset.at; renderA(); return; }
+  const b = e.target.closest('[data-ar]'); if (b) przywrocIds([b.dataset.ar]);
 });
+$('vA').addEventListener('input', e => { if (e.target.id === 'aq') { archQ = e.target.value; $('arows').innerHTML = wierszeA(); } });
 
 // ---------- synchronizacja: ustawienia i dziennik ----------
 function renderS() {
@@ -708,18 +870,35 @@ $('vS').addEventListener('click', async e => {
   if (e.target.id === 'sUsun') { await SY.ustawKonfig({ token: '' }); toast('Token usunięty z tego urządzenia.'); renderS(); }
 });
 
-// ---------- pasek ----------
+// ---------- pasek (menu po prawej, S4) ----------
 function przelacz(v) {
   widok = v; zamknij();
-  document.querySelectorAll('.nav button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  document.querySelectorAll('header [data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
   ['T', 'K', 'C', 'G', 'A', 'S'].forEach(x => $('v' + x).hidden = x !== v);
   document.querySelectorAll('.tT').forEach(x => x.hidden = v !== 'T');
   render();
 }
-document.querySelector('.nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) przelacz(b.dataset.v); });
+document.querySelector('header').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) przelacz(b.dataset.v); });
 $('cPrz').onclick = () => przelacz('K');
-$('cDal').onclick = () => { S.far = S.far || 3; $('far').value = S.far; save(); przelacz('T'); toast('Pokazuję sprawy dalsze niż 90 dni.'); };
+// „Dalsze: N” otwiera wybór „Pokaż dalsze” (w „Więcej”)
+$('cDal').onclick = () => { if (widok !== 'T') przelacz('T'); $('wiecej').open = true; $('far').focus(); };
 $('far').onchange = e => { S.far = +e.target.value; save(); renderT(); };
+// „Szukaj na tablicy”: przygasza niepasujące sprawy, niczego nie przenosi i nie zapisuje; Esc czyści
+function szukaj() {
+  const q = norm(szukF);
+  board.querySelectorAll('li').forEach(li => { const x = item(li.dataset.i); li.classList.toggle('dim', !!q && !(x && norm(x.t + ' ' + grupa(x.grp).name).includes(q))); });
+}
+$('szuk').addEventListener('input', e => { szukF = e.target.value; szukaj(); });
+// Zwijanie menu: wąski pasek z „+”, „☰” i ikoną synchronizacji; stan zapamiętany na urządzeniu (bez synchronizacji); telefon – bez zwijania
+const MENU_KLUCZ = 'sprawy-menu-v1';
+function menuZwiniete(z, odswiez = true) {
+  document.body.classList.toggle('menu-zw', !!z && !waski());
+  try { localStorage.setItem(MENU_KLUCZ, z ? '1' : '0'); } catch (er) {}
+  if (odswiez && widok === 'T') setTimeout(renderT, 0);
+}
+$('bZwin').onclick = () => menuZwiniete(true);
+$('bRozwin').onclick = () => menuZwiniete(false);
+try { if (localStorage.getItem(MENU_KLUCZ) === '1' && !waski()) document.body.classList.add('menu-zw'); } catch (er) {}
 function dodajKarteczke() {
   snap(); const c = { id: uid(), title: 'Nowa karteczka', color: KOL[0], cols: 2, rows: 1, labels: ['', ''] };
   S.free.push(c); S.order.push(c.id); renderT(); save();
@@ -735,18 +914,21 @@ $('bNew').onclick = otworzDodaj;
 $('sync').onclick = () => przelacz('S');
 // Wydruk A4: po 4 karteczki 75 × 125 mm w skali 100%, linie cięcia, kolory zachowane.
 $('bPrint').onclick = () => {
-  const d = $('druk'); pomiar({ w: 75 * K, h: 125 * K, mm: K }); const k = karteczki(); let h = '';
+  const d = $('druk'); pomiar({ w: 75 * K, h: 125 * K, mm: K, druk: true }); const k = karteczki(); let h = '';
   for (let i = 0; i < k.length; i += 4) h += '<div class="strona">' + k.slice(i, i + 4).map(kartaHTML).join('') + '</div>';
   d.innerHTML = h; d.querySelectorAll('[contenteditable]').forEach(x => x.removeAttribute('contenteditable'));
   renderT();                                                                          // z powrotem pomiar wg karteczki na ekranie
   try { window.print(); } catch (er) {}
   toast('Drukuj na A4 w skali 100% (bez dopasowania do strony), z grafiką tła.');
 };
-SY.naStatus(st => { const e = $('sync'); e.textContent = st.tekst; e.className = 'cnt sync ' + (st.klasa || ''); e.title = st.tytul || 'Synchronizacja – kliknij, żeby zobaczyć ustawienia i dziennik'; if (widok === 'S') renderS(); });
+SY.naStatus(st => { const e = $('sync'); e.querySelector('.tk').textContent = st.tekst; e.className = 'cnt sync ' + (st.klasa || ''); e.title = (st.tekst + (st.tytul ? ' – ' + st.tytul : '')) + ' (kliknij: ustawienia i dziennik)'; if (widok === 'S') renderS(); });
 
 // ---------- start ----------
 const zapisany = await SY.start({ stan: () => { if (tSave) utrwal(); return stan; }, utrwal: () => { if (tSave) utrwal(); }, zastosuj: zastosujZdalne });
 stan = zapisany && zapisany.format === KL.FORMAT ? zapisany : KL.stanStartowy();
+if ((stan.wersja || 1) < KL.WERSJA) KL.migrujS4(stan);     // S4: jednorazowo (powtórzenie nic nie zmienia): arch → sprawy ze statusem, wersja formatu 2
+// kolejność pomiarów: najpierw czcionka (inaczej dopasowanie i wysokości liczone na czcionce zastępczej „skaczą”)
+try { await Promise.race([Promise.all([document.fonts.load('500 14px "Nunito Sans"', 'Aąćęłńóśźż'), document.fonts.load('700 14px "Nunito Sans"', 'Aąćęłńóśźż'), document.fonts.load('700 20px Caveat', 'Aąź')]), new Promise(r => setTimeout(r, 2500))]); } catch (er) {}
 S = KL.doPamieci(stan);
 tick(); utrwal(); SY.zapiszStan(stan);
 $('far').value = S.far || 0; bylWaski = waski(); render();
@@ -762,6 +944,8 @@ addEventListener('resize', () => {
   }, 200);
 });
 setInterval(() => { const a = document.activeElement; if (tick() && !(a && a.isContentEditable)) render(); }, 60000);
+// czcionka doładowana po starcie (wolny dysk) – raz jeszcze pomiar i układ
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { clearTimeout(window._ft); window._ft = setTimeout(() => { const a = document.activeElement; if (widok === 'T' && $('vT').clientWidth && !(a && a.isContentEditable)) renderT(); }, 120); });
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 // Haczyk dla testów (tests/test_s2_sprawy.py – dwa profile przeglądarki): odczyt stanu i proste operacje bez myszy.
@@ -778,7 +962,12 @@ self.KARTECZKI = {
   status: () => SY.status(),
   dziennik: () => SY.dziennik(),
   oczekujace: () => SY.oczekujace(),
-  tick: () => { const n = tick(); utrwal(); return n; }
+  tick: () => { const n = tick(); utrwal(); return n; },
+  // S4: archiwum (zakończenie / przywrócenie bez myszy), reguły cykliczne, wczytanie stanu jak przy starcie (migracja)
+  zakoncz: (ids, st) => { zakoncz(ids, st); utrwal(); },
+  przywroc: ids => { przywrocIds(ids, true); utrwal(); },
+  regula(r) { const x = { id: uid(), on: true, utw: dzis(), ...r }; S.rules.push(x); tick(); utrwal(); render(); return x.id; },
+  wczytaj(nowy) { stan = nowy; if ((stan.wersja || 1) < KL.WERSJA) KL.migrujS4(stan); S = KL.doPamieci(stan); tick(); utrwal(); render(); return KL.kopia(stan); }
 };
 document.documentElement.dataset.gotowe = '1';
 })();
