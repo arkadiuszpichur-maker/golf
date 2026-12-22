@@ -17,7 +17,7 @@ const PROBY = 5, OPOZNIENIE = 2000, CO_ILE = 30000, MAKS_LOG = 200;
 // ?bezhub=1 – tylko testy (dwa profile przeglądarki synchronizują się wyłącznie przez GitHub / atrapę API)
 const lokalnyHub = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && location.port !== '' && !/[?&]bezhub=1/.test(location.search);
 
-let db = null, meta = null, cb = null, tWys = null, biezacy = null, kolejny = null, stanStatusu = { tekst: '', klasa: '' };
+let db = null, meta = null, cb = null, tWys = null, biezacy = null, kolejny = null, stanStatusu = { tekst: '', klasa: '' }, nowszyFormat = false;
 const sluchacze = [];
 
 // ---------- IndexedDB (zapas: localStorage) ----------
@@ -57,6 +57,7 @@ const hhmm = d => d ? new Date(d).toLocaleTimeString('pl-PL', { hour: '2-digit',
 function ustawStatus(tekst, klasa, tytul = '') { stanStatusu = { tekst, klasa, tytul }; sluchacze.forEach(f => f(stanStatusu)); }
 function odswiezStatus(blad) {
   const n = meta.pending.length, k = meta.konfig;
+  if (nowszyFormat) { ustawStatus('Zaktualizuj aplikację', 'err', 'Dane pochodzą z nowszej wersji aplikacji (format pliku sprawy.json). Zaktualizuj aplikację – do tego czasu nic nie jest wysyłane.'); return; }
   if (!k.token) {
     ustawStatus(lokalnyHub ? (meta.hub ? 'tylko ten komputer · kopia w HUB AI ' + hhmm(meta.hub) : 'tylko ten komputer') : 'tylko to urządzenie',
       'wyl', 'Synchronizacja z telefonem wyłączona – kliknij, żeby wpisać token GitHub.');
@@ -74,6 +75,7 @@ function zB64(s) { const bin = atob(String(s).replace(/\s/g, '')); const b = new
 
 // ---------- GitHub ----------
 class BladSieci extends Error {}
+class NowszyFormat extends Error {}   // S4: plik z nowszej wersji formatu – niczego nie wysyłamy
 const naglowki = (k, raw) => ({ Authorization: 'Bearer ' + k.token, Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' });
 const adres = k => `${k.api || API}/repos/${k.repo}/contents/${PLIK}`;
 function bladHttp(r, przy) {
@@ -98,6 +100,7 @@ async function ghPobierz(k) {
   }
   const stan = tekst ? JSON.parse(tekst) : null;
   if (stan && stan.format !== KL.FORMAT) throw new Error('nieznany format pliku ' + PLIK);
+  if (KL.nowszaWersja(stan)) throw new NowszyFormat('Zaktualizuj aplikację');
   return { sha: j.sha, stan };
 }
 async function ghWyslij(k, stan, sha) {
@@ -150,13 +153,15 @@ async function runda(powod) {
   clearTimeout(tWys);
   {
     cb.utrwal();
+    nowszyFormat = false;
     if (lokalnyHub) {
       const h = await hubPobierz();
-      if (h && h.format === KL.FORMAT) przyjmij(h, 'hub', false);
+      if (h && h.format === KL.FORMAT && KL.nowszaWersja(h)) nowszyFormat = true;
+      else if (h && h.format === KL.FORMAT) przyjmij(h, 'hub', false);
     }
     const k = meta.konfig;
     let blad = '';
-    if (k.token) {
+    if (k.token && !nowszyFormat) {
       try {
         for (let p = 1; ; p++) {
           const { sha, stan: zdal } = await ghPobierz(k);
@@ -177,12 +182,13 @@ async function runda(powod) {
         }
         if (!blad) meta.ostatnia = new Date().toISOString();
       } catch (e) {
-        if (e instanceof BladSieci) blad = 'offline';
+        if (e instanceof NowszyFormat) { nowszyFormat = true; if (meta.ostatniBlad !== 'nowszy') wpis('Plik ' + PLIK + ' pochodzi z nowszej wersji aplikacji – zaktualizuj aplikację. Nic nie zostało wysłane.', 'blad'); blad = 'nowszy'; }
+        else if (e instanceof BladSieci) blad = 'offline';
         else { blad = e.message; if (meta.ostatniBlad !== blad) wpis('Błąd synchronizacji: ' + blad, 'blad'); }
       }
     }
     meta.ostatniBlad = blad;
-    if (lokalnyHub) await hubWyslij(cb.stan());
+    if (lokalnyHub && !nowszyFormat) await hubWyslij(cb.stan());
     await zapiszMeta();
     odswiezStatus(blad);
   }
