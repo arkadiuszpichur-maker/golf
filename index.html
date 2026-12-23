@@ -414,6 +414,7 @@ html.hub .div .track::after{background:#cbd5e1}
 #hvRoot .hv-est{color:#b45309;font-size:.72rem;font-weight:600}
 #hvRoot .hv-why{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px}
 #hvRoot .hv-why ul{margin:0;padding-left:18px}#hvRoot .hv-why li{margin:4px 0}#hvRoot .hv-sum{font-weight:700;margin-bottom:6px}
+@media (max-width:900px) and (orientation:portrait){#hvRoot #hvMap{height:66vh}}
 @media (max-width:900px){#hvRoot .hv-stage{grid-template-columns:1fr}#hvRoot .hv-pane+.hv-pane{border-left:0;border-top:3px solid #fff}#hvRoot #hvPaneB{height:360px}#hvRoot .hv-cols{grid-template-columns:1fr}}
 #app .hv-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:12px}
 #app .hv-th{margin:0;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;background:#fff;cursor:pointer}
@@ -444,7 +445,7 @@ const SYM=['!','+','0','−','−−'];
 const GCOL=['var(--g0)','var(--g1)','var(--g2)','var(--g3)','var(--g4)'];
 const LS='golf-shotlog-v1';
 const $=s=>document.querySelector(s);
-const APP_VER='golf-v17'; // = WERSJA w sw.js – podbijać razem
+const APP_VER='golf-v26'; // = WERSJA w sw.js – podbijać razem
 const HUB=(()=>{try{return window.self!==window.top}catch(e){return true}})();if(HUB)document.documentElement.classList.add('hub');
 // HUB: h3 + treść do następnego h3 → biała karta (wygląd jak MÓJ MAJĄTEK); filtry analizy → pasek
 function hubKarty(app){if(!HUB)return;const k=[...app.children];let sec=null;k.forEach(el=>{if(el.tagName==='H3'){sec=document.createElement('section');sec.className='hcard';app.insertBefore(sec,el)}if(sec&&el!==sec)sec.appendChild(el);else if(!sec&&el.classList&&el.classList.contains('row')&&el.querySelector('select')){const w=document.createElement('div');w.className='hfilters';app.insertBefore(w,el);w.appendChild(el)}})}
@@ -525,7 +526,7 @@ const SEED_COURSES=[
   {"id":"belek-carya","name":"Carya Golf Club","city":"Belek (Turcja)","n":18,"pars":[4,3,4,4,4,3,5,3,4,5,4,5,4,3,5,4,4,4],"si":[16,12,8,4,6,10,2,14,18,5,1,13,9,17,11,15,3,7],"verified":false,"tees":[{"id":"e-carya-bk","name":"Czarne","g":"M","cr":74.9,"slope":145,"len":6605,"holes":18,"lens":[391,209,416,368,364,177,553,172,383,496,343,498,373,157,494,395,406,410]},{"id":"e-carya-wh","name":"Białe","g":"M","cr":72.3,"slope":136,"len":6149,"holes":18,"lens":[370,181,387,349,337,150,465,156,362,475,334,475,353,142,460,385,378,390]},{"id":"e-carya-ye","name":"Żółte","g":"M","cr":70.4,"slope":130,"len":5750,"holes":18,"lens":[348,161,349,332,325,134,442,135,342,462,315,463,328,127,445,333,366,343]},{"id":"e-carya-yek","name":"Żółte","g":"K","cr":73.9,"slope":133,"len":5750,"holes":18,"lens":[348,161,349,332,325,134,442,135,342,462,315,463,328,127,445,333,366,343]},{"id":"e-carya-rdk","name":"Czerwone","g":"K","cr":71.0,"slope":127,"len":4862,"holes":18,"lens":[305,112,303,280,279,85,412,119,289,394,273,386,280,109,374,260,297,305]}]},
   {"id":"belek-national","name":"National Golf Club","city":"Belek (Turcja)","n":18,"pars":[5,3,4,5,3,4,4,4,4,4,3,5,4,5,5,3,4,4],"si":[7,17,9,3,15,13,1,11,5,14,18,4,10,2,8,16,6,12],"verified":false,"tees":[{"id":"e-nat-bk","name":"Czarne","g":"M","cr":75.9,"slope":150,"len":6558,"holes":18,"lens":[535,144,378,519,166,330,396,382,412,344,156,464,390,478,482,191,367,339]},{"id":"e-nat-wh","name":"Białe","g":"M","cr":72.8,"slope":143,"len":6086,"holes":18},{"id":"e-nat-ye","name":"Żółte","g":"M","cr":70.7,"slope":132,"len":5611,"holes":18},{"id":"e-nat-rdk","name":"Czerwone","g":"K","cr":73.3,"slope":130,"len":5120,"holes":18}]},
   {"id":"belek-montgomerie","name":"Montgomerie Maxx Royal","city":"Belek (Turcja)","n":18,"pars":[5,3,4,5,3,4,4,3,4,4,5,4,5,3,4,3,4,5],"si":[7,17,13,9,11,1,5,15,3,16,10,2,8,14,6,18,12,4],"verified":false,"tees":[{"id":"e-mont-bk","name":"Czarne","g":"M","cr":74.3,"slope":143,"len":6522,"holes":18,"lens":[522,148,367,527,205,441,420,166,408,331,521,448,516,161,308,165,358,510]},{"id":"e-mont-sv","name":"Srebrne (≈ białe)","g":"M","cr":70.9,"slope":136,"len":5862,"holes":18,"lens":[470,131,307,459,185,378,401,146,369,291,477,398,463,137,278,157,330,485]},{"id":"e-mont-gd","name":"Złote (≈ żółte)","g":"M","cr":69.4,"slope":125,"len":5527,"holes":18,"lens":[443,131,285,428,154,355,383,146,349,268,458,377,444,137,278,135,307,449]},{"id":"e-mont-gdk","name":"Złote (≈ żółte)","g":"K","cr":74.5,"slope":142,"len":5527,"holes":18,"lens":[443,131,285,428,154,355,383,146,349,268,458,377,444,137,278,135,307,449]},{"id":"e-mont-rdk","name":"Czerwone","g":"K","cr":70.9,"slope":139,"len":4922,"holes":18,"lens":[410,107,253,378,88,336,321,121,321,246,428,340,421,119,235,109,286,403]}]},
-  {"id":"belek-sultan","name":"Antalya GC – PGA Sultan","city":"Belek (Turcja)","n":18,"pars":[4,3,5,4,4,3,5,3,4,4,4,4,4,4,4,5,3,4],"si":[5,17,15,1,7,11,3,13,9,16,12,2,10,4,14,6,18,8],"verified":false,"tees":[{"id":"e-sul-bk","name":"Czarne","g":"M","cr":73.9,"slope":142,"len":6477,"holes":18,"lens":[407,154,485,420,340,219,492,186,328,360,366,433,401,372,392,539,174,403]},{"id":"e-sul-gd","name":"Złote (≈ żółte)","g":"M","cr":71.4,"slope":135,"len":5958,"holes":18,"lens":[369,139,472,400,326,205,456,174,304,329,343,422,356,326,367,444,136,386]},{"id":"e-sul-whk","name":"Białe","g":"K","cr":75.2,"slope":142,"len":5575,"holes":18,"lens":[347,122,449,379,305,187,439,161,279,307,308,390,332,295,339,433,132,362]},{"id":"e-sul-rdk","name":"Czerwone","g":"K","cr":71.9,"slope":130,"len":5003,"holes":18,"lens":[303,100,430,335,285,166,411,134,237,283,276,362,300,270,293,366,110,335]}]},
+  {"id":"belek-sultan","name":"Antalya GC – PGA Sultan","city":"Belek (Turcja)","n":18,"pars":[4,3,5,4,4,3,5,3,4,4,4,5,4,4,4,5,3,4],"si":[5,17,15,1,7,11,3,13,9,16,12,2,10,4,14,6,18,8],"verified":false,"tees":[{"id":"e-sul-bk","name":"Czarne","g":"M","cr":73.9,"slope":142,"len":6477,"holes":18,"lens":[407,154,485,420,340,219,492,186,328,360,366,433,401,372,392,539,174,403]},{"id":"e-sul-gd","name":"Złote (≈ żółte)","g":"M","cr":71.4,"slope":135,"len":5958,"holes":18,"lens":[369,139,472,400,326,205,456,174,304,329,343,422,356,326,367,444,136,386]},{"id":"e-sul-whk","name":"Białe","g":"K","cr":75.2,"slope":142,"len":5575,"holes":18,"lens":[347,122,449,379,305,187,439,161,279,307,308,390,332,295,339,433,132,362]},{"id":"e-sul-rdk","name":"Czerwone","g":"K","cr":71.9,"slope":130,"len":5003,"holes":18,"lens":[303,100,430,335,285,166,411,134,237,283,276,362,300,270,293,366,110,335]}]},
   {"id":"belek-cullinan-aspendos","name":"Cullinan Links – Aspendos","city":"Belek (Turcja)","n":18,"pars":[4,4,3,4,5,4,3,4,5,4,5,4,3,4,4,4,3,5],"si":[4,16,18,12,8,2,14,6,10,11,9,5,13,7,1,3,15,17],"verified":false,"note":"Karta klubu 2026 (tee A/B/C/D = białe M, żółte M, żółte K, czerwone K); do potwierdzenia z kartą na miejscu","tees":[{"id":"e-cula-wh","name":"Białe","g":"M","cr":70.5,"slope":130,"len":5807,"holes":18,"lens":[396,290,124,298,429,341,110,365,447,358,478,360,152,312,346,415,139,447]},{"id":"e-cula-ye","name":"Żółte","g":"M","cr":68.1,"slope":118,"len":5332,"holes":18,"lens":[366,251,104,280,410,323,95,337,420,294,447,336,144,285,320,377,117,426]},{"id":"e-cula-yek","name":"Żółte","g":"K","cr":73.5,"slope":129,"len":5332,"holes":18,"lens":[366,251,104,280,410,323,95,337,420,294,447,336,144,285,320,377,117,426]},{"id":"e-cula-rdk","name":"Czerwone","g":"K","cr":70.2,"slope":124,"len":4808,"holes":18,"lens":[334,223,86,255,382,310,74,309,382,266,392,311,118,250,295,350,99,372]}]},
   {"id":"belek-cullinan-olympos","name":"Cullinan Links – Olympos","city":"Belek (Turcja)","n":18,"pars":[4,3,5,3,5,4,5,3,4,4,3,4,4,4,3,5,3,5],"si":[3,13,9,11,7,1,17,15,5,4,10,14,6,16,18,2,12,8],"verified":false,"note":"Karta klubu ze strony klubu (13.12.2026): tee A/B/C/D = białe M, żółte M, żółte K, czerwone K; CR/slope do potwierdzenia z kartą na miejscu","tees":[{"id":"e-culo-wh","name":"Białe","g":"M","cr":68.3,"slope":122,"len":5391,"holes":18,"lens":[393,156,515,130,424,376,453,141,327,312,140,258,295,290,123,436,136,486]},{"id":"e-culo-ye","name":"Żółte","g":"M","cr":66.7,"slope":114,"len":5029,"holes":18,"lens":[369,135,497,123,417,345,429,123,315,302,126,248,265,254,111,411,110,449]},{"id":"e-culo-yek","name":"Żółte","g":"K","cr":71.8,"slope":126,"len":5029,"holes":18,"lens":[369,135,497,123,417,345,429,123,315,302,126,248,265,254,111,411,110,449]},{"id":"e-culo-rdk","name":"Czerwone","g":"K","cr":68.4,"slope":113,"len":4431,"holes":18,"lens":[345,106,467,99,350,320,379,92,280,288,117,212,188,229,99,367,90,403]}]},
   {"id":"belek-cullinan-termessos","name":"Cullinan Links – Termessos (nocne)","city":"Belek (Turcja)","n":18,"pars":[4,5,4,3,4,4,4,3,5,4,3,4,4,4,3,5,3,5],"si":[11,9,5,13,7,1,3,15,17,4,10,14,6,16,18,2,12,8],"verified":false,"note":"Pętla nocna: dołki 1–9 = Aspendos 10–18, dołki 10–18 = Olympos 10–18; karta klubu 2026 (tee A/B/C/D = białe M, żółte M, żółte K, czerwone K)","tees":[{"id":"e-cult-wh","name":"Białe","g":"M","cr":68.6,"slope":125,"len":5483,"holes":18,"lens":[358,478,360,152,312,346,415,139,447,312,140,258,295,290,123,436,136,486]},{"id":"e-cult-ye","name":"Żółte","g":"M","cr":66.5,"slope":111,"len":5022,"holes":18,"lens":[294,447,336,144,285,320,377,117,426,302,126,248,265,254,111,411,110,449]},{"id":"e-cult-yek","name":"Żółte","g":"K","cr":71.4,"slope":127,"len":5022,"holes":18,"lens":[294,447,336,144,285,320,377,117,426,302,126,248,265,254,111,411,110,449]},{"id":"e-cult-rdk","name":"Czerwone","g":"K","cr":68.3,"slope":117,"len":4446,"holes":18,"lens":[266,392,311,118,250,295,350,99,372,288,117,212,188,229,99,367,90,403]}]}
@@ -630,6 +631,8 @@ function normalize(s){
     if(ch)seedAdd=true}
   if(!s.wroV17){s.wroV17=1;const c=s.courses.find(x=>x.id==='wroclaw-gc'),t=c&&(c.tees||[]).find(x=>x.id==='e-white-m');   // golf-v17: dołek 14 białe 146→131 m wg strony klubu
     if(t&&Array.isArray(t.lens)&&t.lens[13]===146){t.lens[13]=131;t.len=t.lens.reduce((p,q)=>p+(+q||0),0);seedAdd=true}}
+  if(!s.sulV26){s.sulV26=1;const c=s.courses.find(x=>x.id==='belek-sultan');   // golf-v26: Sultan dołek 12 = par 5 (par pola 72)
+    if(c&&Array.isArray(c.pars)&&c.pars[11]===4){c.pars[11]=5;seedAdd=true}}
   if(seedAdd&&s.players&&s.updated)s.updated=Date.now();
   if(!s.puttGroups)s.puttGroups=[{id:'pg1',name:'Krótkie'},{id:'pg2',name:'Średnie'},{id:'pg3',name:'Długie'}];
   if(!s.puttBuckets||s.puttBuckets.some(b=>!('max' in b))){const old=s.puttBuckets||[];const mx=[1,3,5,8,12,15,20,null],dg=['pg1','pg1','pg2','pg2','pg3','pg3','pg3','pg3'];
@@ -683,9 +686,12 @@ function ghAuto(teraz){
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')ghAuto(true)});
 window.addEventListener('online',()=>ghAuto(true));
 setTimeout(()=>ghAuto(true),4000);          // przy starcie: wyślij zaległe zmiany
+setTimeout(()=>hvPhoneLoad(),300);           // golf-v19: dane widoku dołka na telefonie
 lsLoad();
 if(!S.settings)S.settings=defaultSettings();
 S.settings=normalize(S.settings);
+/* golf-v26: zapisane rundy na Sultanie dostają par 5 na dołku 12 (jeśli runda nie jest zatwierdzona) */
+{const c=S.settings.courses.find(x=>x.id==='belek-sultan');if(c&&c.pars[11]===5)Object.values(S.rounds).forEach(r=>{if(r.courseId!=='belek-sultan'||r.zatw)return;const h=(r.holes||[]).find(x=>x.no===12);if(h&&h.par===4){h.par=5;r.updated=Date.now();meta.dirty['r-'+r.id]=r.updated;lsSave()}})}
 
 let COL=null,flushing=false,flushTimer=null,firstSnap=true;
 function setSync(st,txt){const el=$('#sync');if(!el)return;el.querySelector('.dot').className='dot '+st;el.querySelector('span:last-child').textContent=txt}
@@ -1729,7 +1735,10 @@ function distDial(cur,h,editing){const m=cur.m;
   <div class="distrow"><button class="step2" data-act="mStep" data-d="-10" aria-label="Minus 10 metrów">−10</button><button class="step2" data-act="mStep" data-d="-1" aria-label="Minus 1 metr">−1</button>
   <label class="distnum"><input id="distM" type="number" min="0" max="${DIST_MAX}" step="1" inputmode="numeric" data-act="distM" value="${m??''}" placeholder="–" aria-label="Odległość do dołka w metrach"><span>m</span></label>
   <button class="step2" data-act="mStep" data-d="1" aria-label="Plus 1 metr">+1</button><button class="step2" data-act="mStep" data-d="10" aria-label="Plus 10 metrów">+10</button></div>
+  ${m!=null&&m<=ZA_MAX&&h.shots.length?`<div class="row" style="margin-top:6px;justify-content:center"><button class="chip${cur.za?' on':''}" data-act="zaFlaga" aria-pressed="${!!cur.za}" title="Piłka leży za flagą (przestrzelone poprzednie uderzenie)">${cur.za?'✓ ':''}Za flagą</button></div>`:''}
   <div class="dial" id="dial" role="slider" aria-label="Pokrętło odległości do dołka" aria-valuemin="0" aria-valuemax="${DIST_MAX}" aria-valuenow="${m??0}" tabindex="0"><div class="tape" style="--m:${m??0}">${DIST_LABELS}</div><div class="needle"></div></div></div>`}
+/* golf-v20: „za flagą” – piłka przed tym uderzeniem leży za flagą (do ZA_MAX m); rozstawienie na przedłużeniu linii dołka */
+const ZA_MAX=40;
 const DIST_LABELS=Array.from({length:DIST_MAX/10+1},(_,i)=>`<span style="left:${i*10*DIST_PX}px">${i*10}</span>`).join('');
 /* ustawienie dystansu: z pokrętła, przycisków lub pola */
 function commitDist(v,rerender){const r=curRound();if(!r)return;const h=r.holes[ui.hole];
@@ -1814,7 +1823,10 @@ function act(e){
       const id=newId();
       S.rounds[id]={id,playerId:P().id,date:$('#nDate').value||today(),course:name,courseId:course?course.id:null,tee:tee?{name:tee.name+(tee.g?' ('+tee.g+')':''),cr:tee.cr,slope:tee.slope,holes:tee.holes||course.n||18}:null,hi:(hi==null||isNaN(hi))?null:hi,note:$('#nNote').value.trim(),holes,cv:P().cv||1,status:'open',halves:{},created:new Date().toISOString(),updated:Date.now()};
       markDirty('r-'+id);ui.rid=id;ui.hole=0;ui.sel=null;ui.draft={t:null,c:null};ui.newOpen=false;lsSave();render();break;}
-    case 'openRound':ui.rid=el.dataset.id;ui.card=false;ui.hole=0;ui.sel=null;ui.draft={t:null,c:null};ui.view='round';lsSave();render();window.scrollTo(0,0);break;
+    case 'hvZatwRundy':{const rr=S.rounds[el.dataset.id];if(!rr)break;const sv=hvSaved(rr.id),nos=rr.holes.filter(h=>holeStats(h)&&hvLayoutFor(rr.courseId,h.no)).map(h=>h.no),brak=nos.filter(x=>!sv.has(x));
+      if(!ask(el,'zatw',(brak.length?'Niezatwierdzone dołki: '+brak.join(', ')+'. ':'')+'Zatwierdzić rundę? Potem zmiany będą możliwe tylko na komputerze.',{ok:'Zatwierdź rundę'}))return;
+      rr.zatw={ts:Date.now(),gdzie:'telefon'};touchRound(rr);HV.st=null;render();toast('Runda zatwierdzona');break}
+    case 'openRound':if(!HUB&&hvLocked(S.rounds[el.dataset.id])){toast('Runda zatwierdzona – zmiany tylko na komputerze');break}ui.rid=el.dataset.id;ui.card=false;ui.hole=0;ui.sel=null;ui.draft={t:null,c:null};ui.view='round';lsSave();render();window.scrollTo(0,0);break;
     case 'closeRound':saveCourse(r);ui.rid=null;ui.card=false;lsSave();render();break;
     case 'delRound':{const id=el.dataset.id;const rr=S.rounds[id];ui.delArm=null;if(!rr)return;const ns=rr.holes.reduce((a,x)=>a+x.shots.length,0);
       if(!ask(el,'del:'+id,`Ostateczne potwierdzenie: usunąć rundę ${rr.date} ${rr.course||''} (${ns} ${plU(ns)})? Tego nie da się cofnąć.`,{ok:'Usuń rundę',danger:true}))return;
@@ -1865,10 +1877,11 @@ function act(e){
     case 'grade':{const g=+el.dataset.g;if(el.disabled)return;
       if(ui.sel!=null){h.shots[ui.sel].g=g;touchRound(r)}
       else{const ns={t:ui.draft.t,c:ui.draft.c,g};if(roleOf(ui.draft.t)==='putt'&&ui.draft.st!=null)ns.st=ui.draft.st;
-        if(roleOf(ns.t)!=='putt'&&ui.draft.m!=null)ns.m=ui.draft.m;if(isAtk(ns.t)&&atkInfo(typeById(ns.t),ns.c))ns.dyn=1;if(ui.draft.pen){ns.pen=ui.draft.pen;h.pen=(h.pen||0)+ns.pen}clearTimeout(ui.distT);h.shots.push(ns);if(isHoledPutt(ns)||isHoledShot(ns))h.done=true;
+        if(roleOf(ns.t)!=='putt'&&ui.draft.m!=null){ns.m=ui.draft.m;if(ui.draft.za&&ns.m<=ZA_MAX)ns.za=1}if(isAtk(ns.t)&&atkInfo(typeById(ns.t),ns.c))ns.dyn=1;if(ui.draft.pen){ns.pen=ui.draft.pen;h.pen=(h.pen||0)+ns.pen}clearTimeout(ui.distT);h.shots.push(ns);if(isHoledPutt(ns)||isHoledShot(ns))h.done=true;
         if(ui.draft.t==='tee'&&h.par>=4&&!h.fir&&g<=1)h.fir='hit';
         touchRound(r);ui.draft=defaultNext(r,h);ui.over25=false;if(navigator.vibrate)navigator.vibrate(15)}
       render();break;}
+    case 'zaFlaga':{if(ui.sel!=null){const sh=h.shots[ui.sel];if(sh.za)delete sh.za;else sh.za=1;touchRound(r)}else ui.draft.za=!ui.draft.za;render();break;}
     case 'selShot':{const i=+el.dataset.i;ui.sel=ui.sel===i?null:i;if(ui.sel==null)ui.draft=defaultNext(r,h);render();break;}
     case 'cancelSel':ui.sel=null;ui.draft=defaultNext(r,h);render();break;
     case 'delShot':dropShotPen(h,h.shots[ui.sel]);h.shots.splice(ui.sel,1);h.done=false;toast('Usunięto uderzenie');ui.sel=null;ui.draft=defaultNext(r,h);touchRound(r);render();break;
@@ -1980,16 +1993,42 @@ $('#importFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)r
    Dane: window.__GOLF__.layouts (układy golf-uklad-1, Z7m) i .positions (pozycje zapisane w HUB, Z7o).
    Pozycje zapisywane w układzie współrzędnych układu (metry od środka greenu: x wschód, y północ), niezależnie od obrotu.
    Zapisany dystans uderzenia (m, st) nigdy się nie zmienia; długość na torze liczona z pierwszego rozstawienia. */
-const HV={st:null,resize:false,view:'mapa'};
+const HV={st:null,resize:false,view:'widok'};
 /* zdjęcie satelitarne dołka (Z7q): window.__GOLF__.sat[pole_id][dolek] = {plik|src, x, y, w, h} – metry od origin układu,
    x wschód, y POŁUDNIE (górny lewy róg obrazu, jak w makiecie); obraz obracany razem z dołkiem */
 const hvSat=st=>{const a=(hvG().sat||{})[st.courseId];const s=a&&a[String(st.no)];return s&&(s.plik||s.src)?s:null};
 const HV_GC=['#16703F','#5E9F68','#8E9690','#D98E2F','#BF3F33'];
 const HV_TEECOL={'Czarne':'#111827','Srebrne':'#cbd5e1','Złote':'#facc15','Czerwone':'#dc2626','Białe':'#f8fafc','Żółte':'#fde047','Niebieskie':'#2563eb','Zielone':'#16a34a','Pomarańczowe':'#f97316'};
 const HV_KROK=0.9,HV_ZR=27,HV_NS='http://www.w3.org/2000/svg';
-const hvG=()=>window.__GOLF__||{};
+const hvG=()=>window.__GOLF__||HVPH;
+/* golf-v19: dane widoku dołka na telefonie – układy i zdjęcia z publikacji (dane/uklady.json, sat/…, Z7u),
+   pozycje i blokady z HUB (hub.json w repozytorium golf-dane, Z7v); własne pozycje w rundzie: r.pos[dołek] (golf-pozycje-1) */
+let HVPH={};
+function hvPortrait(){return !HUB&&window.innerHeight>window.innerWidth}
+function hvLocked(r){return !!(r&&(r.zatw||((hvG().blokady||{})[r.id])))}
+function hvPosOf(rid){const base=((hvG().positions||{})[rid])||{};if(window.__GOLF__)return base;
+  const r=S.rounds[rid],loc=(r&&r.pos)||{},out={...base};
+  const tz=v=>typeof v==='number'?v:(Date.parse(v)||0);
+  for(const k in loc){const a=out[k],b=loc[k];if(!a||tz(b.zm)>=tz(a.zm))out[k]=b}return out}
+async function hvPhoneLoad(){if(window.__GOLF__)return;let zm=false;
+  try{const r=await fetch('./dane/uklady.json',{cache:'no-cache'});if(r.ok){const j=await r.json();HVPH.layouts=j.layouts||{};HVPH.sat=j.sat||{};zm=true}}catch(e){}
+  try{const c=ghCfg();if(c.token&&c.repo&&navigator.onLine){
+    const r=await fetch('https://api.github.com/repos/'+c.repo+'/contents/hub.json',{headers:{'Authorization':'Bearer '+c.token,'Accept':'application/vnd.github.raw+json','X-GitHub-Api-Version':'2022-11-28'},cache:'no-store'});
+    if(r.ok){const j=await r.json();HVPH.positions=j.positions||{};HVPH.blokady=j.blokady||{};
+      try{localStorage.setItem('golf-hub-v1',JSON.stringify({positions:HVPH.positions,blokady:HVPH.blokady}))}catch(e){}
+      /* runda zatwierdzona w HUB: wersja z HUB zastępuje kopię w telefonie (tylko odczyt) */
+      let n=0;for(const rid in (j.rundy||{})){const h=j.rundy[rid],loc=S.rounds[rid];if(h&&(!loc||(h.updated||0)>(loc.updated||0))){S.rounds[rid]=h;n++}}
+      /* odblokowanie w HUB (Z7v: odblokowane {id: czas}) zdejmuje zatwierdzenie zapisane w telefonie */
+      for(const rid in (j.odblokowane||{})){const loc=S.rounds[rid],t=j.odblokowane[rid];if(loc&&loc.zatw&&(loc.zatw.ts||0)<=t&&!(j.blokady||{})[rid]){delete loc.zatw;loc.updated=Date.now();markDirty('r-'+rid);n++}}
+      if(n)lsSave();zm=true}}}catch(e){}
+  if(!HVPH.positions){try{const o=JSON.parse(localStorage.getItem('golf-hub-v1')||'null');if(o){HVPH.positions=o.positions||{};HVPH.blokady=o.blokady||{};zm=true}}catch(e){}}
+  if(zm){HV.st=null;render()}}
+window.addEventListener('resize',()=>{const st=HV.st;if(!st||!st.G||HUB)return;const p=hvPortrait();if(st._pt===p)return;
+  const keep=st.mode==='runda'?hvDane(st):null,dirty=st.dirty;HV.st=hvBuild({mode:st.mode,rid:st.rid,no:st.no,courseId:st.courseId,ro:st.ro});
+  if(keep){hvApply(HV.st,keep);HV.st.dirty=dirty}render()});
+
 function hvLayoutFor(courseId,no){const L=(hvG().layouts||{})[courseId];if(!L||!L.dolki)return null;const d=L.dolki[String(no)];return d&&d.uklad?{U:d.uklad,status:d.status,wersja:L.wersja}:null}
-function hvHasLayouts(r){return !!(HUB&&r&&r.courseId&&(hvG().layouts||{})[r.courseId])}
+function hvHasLayouts(r){return !!(r&&r.courseId&&(hvG().layouts||{})[r.courseId])}
 const hvTeeName=r=>r&&r.tee&&r.tee.name?String(r.tee.name).split(' (')[0].trim():null;
 const hvMk=(n,a,p)=>{const e=document.createElementNS(HV_NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
 const hvPts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
@@ -2005,13 +2044,13 @@ const hvFmtD=s=>s.st!=null?nstr(s.st)+' kr.':s.t==='putt'?Math.max(1,Math.round(
 /* przygotowanie dołka: obrót tak, by tee→flaga było poziomo (tee z lewej) */
 function hvPrep(U,len,teeName){
   const teeXY=(U.tees&&teeName&&U.tees[teeName])?U.tees[teeName].xy:hvAlongFromEnd(U.linia,len);
-  const ang=Math.atan2(0-teeXY[1],0-teeXY[0]),ca=Math.cos(-ang),sa=Math.sin(-ang);
+  const ang=Math.atan2(0-teeXY[1],0-teeXY[0])-(hvPortrait()?Math.PI/2:0),ca=Math.cos(-ang),sa=Math.sin(-ang);
   const T=p=>[p[0]*ca-p[1]*sa,-(p[0]*sa+p[1]*ca)];
   const Ti=q=>[ca*q[0]-sa*q[1],-sa*q[0]-ca*q[1]];
   const tR=T(teeXY);const Lr=[tR];
   U.linia.filter(p=>Math.hypot(p[0],p[1])<len-5&&Math.hypot(p[0]-teeXY[0],p[1]-teeXY[1])>5).forEach(p=>Lr.push(T(p)));
   if(Lr.length<2||Math.hypot(Lr[Lr.length-1][0],Lr[Lr.length-1][1])>.5)Lr.push([0,0]);
-  const O=(U.obiekty||[]).map(o=>o.l?{k:o.k,l:o.l.map(T)}:{k:o.k,p:(o.p||[]).map(T),zr:o.zr}).filter(o=>(o.l&&o.l.length>1)||(o.p&&o.p.length>2));
+  const O=(U.obiekty||[]).map(o=>o.l?{k:o.k,l:o.l.map(T)}:{k:o.k,p:(o.p||[]).map(T),zr:o.zr,w:o.w}).filter(o=>(o.l&&o.l.length>1)||(o.p&&o.p.length>2));
   const TS={};if(U.tees)for(const k in U.tees)TS[k]=T(U.tees[k].xy);
   const cr=[];let id=(U.dolek||1)*1000;O.filter(o=>o.k==='trees').forEach(o=>{const xs=o.p.map(p=>p[0]),ys=o.p.map(p=>p[1]);
     const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),st=4.6;let any=false;
@@ -2033,7 +2072,7 @@ function hvBuild(o){
     st.teeName=hvTeeName(r);if(!(U.tees&&U.tees[st.teeName]))st.teeName=U.tees?Object.keys(U.tees).find(k=>st.teeName&&k.toLowerCase()===st.teeName.toLowerCase())||null:null;
     st.len=h.len||(st.teeName&&U.tees[st.teeName].len)||Math.round(hvPolyLen(U.linia));}
   else{const ks=U.tees?Object.keys(U.tees):[];st.teeName=ks.includes('Złote')?'Złote':ks[0]||null;st.len=(st.teeName&&U.tees[st.teeName].len)||Math.round(hvPolyLen(U.linia))}
-  st.curTee=st.teeName;st.G=hvPrep(U,st.len,st.teeName);hvLayout(st,true);return st}
+  st.curTee=st.teeName;st._pt=hvPortrait();st.G=hvPrep(U,st.len,st.teeName);hvLayout(st,true);return st}
 
 function hvLayout(st,applySaved){
   const G=st.G;st.flag=[0,0];st.vbA=null;st.kpos={};st.sel=-1;
@@ -2044,7 +2083,7 @@ function hvLayout(st,applySaved){
       if(s.t==='putt'){s.mm=nxt?nxt.mm+3*HV_KROK:3}else{s.mm=Math.max(nxt?nxt.mm+8:15,15)}s.est=true}}});
   let side=0;if(H.fir==='L')side=-1;if(H.fir==='R')side=1;const used=new Set();
   const balls=shots.map((s,i)=>{if(i===0)return {x:G.tee[0],y:G.tee[1]};
-    let p=hvOnLine(G.line,[0,0],s.mm);
+    let p=hvOnLine(G.line,[0,0],s.mm);if(s.za)p=[-p[0],-p[1]];
     if(i===1&&side)p=hvRot(p,[0,0],-side*24/s.mm);
     if(s.t==='rough'||s.t==='rec')p=hvRot(p,[0,0],-(side||1)*20/s.mm);
     if(s.t==='fwb'||s.t==='fwbl'||s.t==='sand'){let best=null,bd=1e9;
@@ -2063,7 +2102,7 @@ function hvLayout(st,applySaved){
   st.shots=shots;st.balls=balls;
   st.FL=balls.map((a,i)=>{const b=i+1<balls.length?balls[i+1]:{x:0,y:0};return Math.hypot(b.x-a.x,b.y-a.y)});
   st.curTee=st.teeName;
-  if(applySaved){const P=((hvG().positions||{})[st.rid]||{})[String(st.no)];if(P&&P.format==='golf-pozycje-1')hvApply(st,P)}}
+  if(applySaved){const P=hvPosOf(st.rid)[String(st.no)];if(P&&P.format==='golf-pozycje-1')hvApply(st,P)}}
 
 function hvLayoutKeep(st){st.shots.forEach((s,i)=>{const H=st.h.shots[i];if(!H)return;s.st=H.st;s.m=H.m;if(H.st!=null)s.mm=H.st*HV_KROK;else if(H.m!=null)s.mm=H.m;s.est=s.est&&H.m==null&&H.st==null})}
 function hvApply(st,P){const G=st.G;
@@ -2078,7 +2117,7 @@ function hvDane(st){const G=st.G,r2=v=>Math.round(v*10)/10,inv=p=>{const q=G.Ti(
   return {format:'golf-pozycje-1',pole_id:st.courseId,wersja:st.wersja,tee:st.curTee,flaga:inv(st.flag),pilki,kary,zm:new Date().toISOString()}}
 
 /* potwierdzenie rozstawienia: dołek ma zapisane pozycje w HUB (golf_pozycje) – także „bez zmian” (potwierdzenie rozstawienia automatycznego) */
-const hvSaved=rid=>new Set(Object.keys(((hvG().positions||{})[rid])||{}).map(Number));
+const hvSaved=rid=>new Set(Object.keys(hvPosOf(rid)).map(Number));
 function hvProgress(st){if(st.mode!=='runda')return {n:0,all:0};const r=S.rounds[st.rid],sv=hvSaved(st.rid);const nos=r.holes.filter(h=>holeStats(h)&&hvLayoutFor(r.courseId,h.no)).map(h=>h.no);
   return {n:nos.filter(n=>sv.has(n)).length,all:nos.length,next:nos.find(n=>n>st.no&&!sv.has(n))??nos.find(n=>!sv.has(n))}}
 /* przy zapisie: zapisany dystans do flagi (dalmierz) jest nadrzędny; pytamy tylko w wyjątkach – duża różnica
@@ -2098,7 +2137,18 @@ function hvSave(force){const st=HV.st;if(!st||st.ro||(!st.dirty&&hvSaved(st.rid)
         <td><label class="hv-chk"><input type="checkbox" data-k="${k}" ${x.brak?'checked':''}> ${x.brak?'uzupełnij':'zmień zapis'}</label></td></tr>`}).join('')}</table>`,
       w=>{const ch=[...w.querySelectorAll('input[data-k]')].filter(c=>c.checked).map(c=>iss[+c.dataset.k]);hvSend(st,ch)});return}
   hvSend(st,[])}
-function hvSend(st,zm){const dane=hvDane(st);const g=hvG();
+/* golf-v19: zapis na telefonie – pozycje w rundzie (r.pos), zmiany odległości wprost w uderzeniach; synchronizacja do HUB z rundą */
+function hvSendPhone(st,zm){const r=S.rounds[st.rid];if(!r||hvLocked(r)){toast('Runda zatwierdzona – zmiany tylko na komputerze');return}
+  const dane=hvDane(st);r.pos=r.pos||{};r.pos[String(st.no)]=dane;
+  zm.forEach(x=>{const H=st.h.shots[x.i];if(!H)return;if(x.pole==='st')H.st=x.nowe;else H.m=x.nowe});
+  touchRound(r);st.dirty=false;const pr=hvProgress(st);if(zm.length)toast('Zmieniono odległości: '+zm.length);
+  const hb=document.querySelector(`.hv-hb[data-hvno="${st.no}"]`);if(hb)hb.classList.add('ok');
+  if(pr.n>=pr.all){hvBar();toast('Wszystkie dołki zatwierdzone ('+pr.all+'/'+pr.all+') – możesz zatwierdzić rundę');render()}
+  else{toast('Dołek '+st.no+' zatwierdzony – teraz dołek '+pr.next+' ('+pr.n+'/'+pr.all+')');const nb=document.querySelector(`.hv-hb[data-hvno="${pr.next}"]`);if(nb)setTimeout(()=>nb.click(),250);else hvBar()}}
+function hvZatwHtml(r){if(HUB||!r)return '';if(hvLocked(r)){const z=r.zatw||(hvG().blokady||{})[r.id]||{};return `<p class="small" style="margin:8px 0"><span class="tag">🔒 runda zatwierdzona${z.gdzie==='hub'?' w HUB':''}</span> Zmiany tylko na komputerze.</p>`}
+  const sv=hvSaved(r.id),nos=r.holes.filter(h=>holeStats(h)&&hvLayoutFor(r.courseId,h.no)).map(h=>h.no),n=nos.filter(x=>sv.has(x)).length;
+  return `<div class="row" style="margin:8px 0;align-items:center;gap:10px"><span class="small muted">Dołki zatwierdzone: <b>${n}/${nos.length}</b></span><button class="btn" data-act="hvZatwRundy" data-id="${r.id}" ${n<nos.length?'title="Najpierw zatwierdź wszystkie dołki"':''}>Zatwierdź rundę</button></div>`}
+function hvSend(st,zm){if(!HUB)return hvSendPhone(st,zm);const dane=hvDane(st);const g=hvG();
   g.positions=g.positions||{};g.positions[st.rid]=g.positions[st.rid]||{};g.positions[st.rid][String(st.no)]=dane;
   const dyst=zm.map(x=>{const H=st.h.shots[x.i];return {nr:x.i+1,rodzaj:H.t,pole:x.pole,stare:x.pole==='st'?(H.st!=null?H.st:null):x.stare,nowe:x.nowe}});
   /* golf-v16: zmiana odległości dopiero po zapisie w HUB (HUB przeładowuje ramkę); przy odrzuceniu dane w ramce zostają bez zmian */
@@ -2112,10 +2162,17 @@ function hvSend(st,zm){const dane=hvDane(st);const g=hvG();
 /* ---------- rysowanie ---------- */
 function hvBounds(st){const G=st.G,xs=[G.tee[0],0],ys=G.line.map(p=>p[1]).concat([0]);for(const k in G.TS){xs.push(G.TS[k][0]);ys.push(G.TS[k][1])}
   st.balls.forEach(b=>{xs.push(b.x);ys.push(b.y)});
-  const x0=Math.min(...xs)-28,x1=Math.max(...xs)+40,w=x1-x0,h=Math.max(w/2.05,Math.max(...ys)-Math.min(...ys)+90),cy=(Math.max(...ys)+Math.min(...ys))/2;
+  const z=hvZoomVB(st),x0=Math.min(...xs)-28,x1=Math.max(Math.max(...xs)+40,z[0]+z[2]+8),w=x1-x0,Y0=Math.min(Math.min(...ys)-45,z[1]-6),Y1=Math.max(Math.max(...ys)+45,z[1]+z[3]+6),h=Math.max(w/2.05,Y1-Y0),cy=(Y0+Y1)/2;
   return [x0,cy-h/2,w,h]}
 /* okienko greenu: kadr stały (wokół środka greenu, nie flagi) – przy przesuwaniu flagi obraz się nie przesuwa */
-function hvZoomVB(st){const L=st.G.line,q=L[Math.max(0,L.length-2)],d=Math.hypot(q[0],q[1])||1;const c=[q[0]/d*9,q[1]/d*9];return [c[0]-HV_ZR,c[1]-HV_ZR,2*HV_ZR,2*HV_ZR]}
+function hvZoomVB(st){const G=st.G;if(G._zvb)return G._zvb;const L=G.line,q=L[Math.max(0,L.length-2)],d=Math.hypot(q[0],q[1])||1;const c=[q[0]/d*4,q[1]/d*4];
+  /* ramka „okolice greenu”: kwadrat HV_ZR wokół podejścia, poszerzony tak, by objąć cały green i całe przeszkody przy nim (bunkry, woda, waste do 8 m od greenu) + 6 m zapasu */
+  const Z=HV_ZR+8;let x0=c[0]-Z,x1=c[0]+Z,y0=c[1]-Z,y1=c[1]+Z;const bb=p=>{let a=[1e9,1e9,-1e9,-1e9];p.forEach(([x,y])=>{a[0]=Math.min(a[0],x);a[1]=Math.min(a[1],y);a[2]=Math.max(a[2],x);a[3]=Math.max(a[3],y)});return a};
+  const gp=hvGreenP(st);if(gp){const g=bb(gp),M=8;
+    const add=b=>{x0=Math.min(x0,b[0]-6);y0=Math.min(y0,b[1]-6);x1=Math.max(x1,b[2]+6);y1=Math.max(y1,b[3]+6)};add(g);
+    (G.obj||[]).forEach(o=>{if(!o.p||!['bunker','water','waste'].includes(o.k))return;const b=bb(o.p);if(b[2]-b[0]>70||b[3]-b[1]>70)return;
+      if(b[0]<=g[2]+M&&b[2]>=g[0]-M&&b[1]<=g[3]+M&&b[3]>=g[1]-M&&o.p.some(([x,y])=>x>=g[0]-M&&x<=g[2]+M&&y>=g[1]-M&&y<=g[3]+M))add(b)})}
+  const h=Math.min(48,Math.max(x1-x0,y1-y0)/2),cx=(x0+x1)/2,cy=(y0+y1)/2;return G._zvb=[cx-h,cy-h,2*h,2*h]}
 /* flaga tylko na greenie: punkt poza greenem → najbliższy punkt brzegu, 0,8 m do środka */
 function hvGreenP(st){if(st._gp!==undefined)return st._gp;const gs=st.G.obj.filter(o=>o.k==='green');let g=gs.find(o=>hvInPoly([0,0],o.p));
   if(!g&&gs.length)g=gs.reduce((a,o)=>Math.hypot(...hvCen(o.p))<Math.hypot(...hvCen(a.p))?o:a);return st._gp=g?g.p:null}
@@ -2168,6 +2225,7 @@ function hvScene(st,svg,id,vb,isZoom){svg.setAttribute('viewBox',vb.join(' '));s
   if(rebuild)hvTerrain(st,svg,id,isZoom?[-90,-90,180,180]:vb,isZoom,T,u,SAT,view);
   hvDyn(st,svg,id,vb,isZoom,D,u)}
 function hvTerrain(st,svg,id,vb,isZoom,root,u,SAT,view){
+  if(!SAT&&view!=='mapa')view='mapa';
   const G=st.G,O=G.obj;
   const inV=(x,y,m)=>x>vb[0]-m&&x<vb[0]+vb[2]+m&&y>vb[1]-m&&y<vb[1]+vb[3]+m;
   hvMk('rect',{x:vb[0]-400,y:vb[1]-400,width:vb[2]+800,height:vb[3]+800,fill:'#5e8a48'},root);
@@ -2192,7 +2250,45 @@ function hvTerrain(st,svg,id,vb,isZoom,root,u,SAT,view){
     hvMk('polygon',{points:hvPts(o.p),fill:`url(#${id}sand)`,stroke:'#fbf5e6','stroke-width':.5,'stroke-linejoin':'round'},root)});
   if(CR.length){hvMk('path',{d:CR.map(t=>circ(t.x,t.y,t.r)).join(''),fill:'#2f6a2c',stroke:'#1d4a1f','stroke-width':.5},root);
     hvMk('path',{d:CR.filter(t=>t.r>3.2).map(t=>circ(t.x-t.r*.3,t.y-t.r*.3,t.r*.45)).join(''),fill:'rgba(140,190,100,.35)'},root)}
-  }}
+  }
+  if(view==='widok')hvWidok(st,id,vb,isZoom,root,u,O)}
+/* golf-v18: „Widok” – zdjęcie satelitarne + mapa dołka w stylu Garmin (półprzezroczysta), płaskie bunkry, poza dołkiem przyciemnienie */
+function hvWidok(st,id,vb,isZoom,root,u,O){const G=st.G;
+  const g=hvMk('g',{opacity:.55},root);
+  O.forEach(o=>{if(!o.p)return;
+    if(o.k==='water')hvMk('polygon',{points:hvPts(o.p),fill:'#2f7fd0',stroke:'#2f7fd0','stroke-width':.6,'stroke-linejoin':'round'},g);
+    else if(o.k==='waste')hvMk('polygon',{points:hvPts(o.p),fill:'#c9a774',stroke:'none'},g);
+    else if(o.k==='fairway'){hvMk('polygon',{points:hvPts(o.p),fill:'#8fd46a',stroke:'#8fd46a','stroke-width':.8,'stroke-linejoin':'round'},g);hvMk('polygon',{points:hvPts(o.p),fill:`url(#${id}mow)`,stroke:'none',opacity:.6},g)}
+    else if(o.k==='tee')hvMk('polygon',{points:hvPts(o.p),fill:'#9be07a',stroke:'none'},g);
+    else if(o.k==='green'){hvMk('polygon',{points:hvPts(o.p),fill:'#a6e889',stroke:'#a6e889','stroke-width':1.2,'stroke-linejoin':'round'},g);hvMk('polygon',{points:hvPts(o.p),fill:`url(#${id}gmow)`,stroke:'none',opacity:.6},g)}
+    else if(o.k==='pathA')hvMk('polygon',{points:hvPts(o.p),fill:'#ece8dc',stroke:'none'},g)});
+  O.forEach(o=>{if(o.k==='path'&&o.l)hvMk('polyline',{points:hvPts(o.l),fill:'none',stroke:'#ece8dc','stroke-width':2.2,'stroke-linecap':'round',opacity:.7},root)});
+  /* ważne drzewa (w:1): prawdziwe drzewo ze zdjęcia odsłonięte spod warstwy, lekko rozjaśnione */
+  const TW=O.filter(o=>o.k==='trees'&&o.w&&o.p.some(p=>p[0]>vb[0]-20&&p[0]<vb[0]+vb[2]+20&&p[1]>vb[1]-20&&p[1]<vb[1]+vb[3]+20)),SA=hvSat(st);
+  if(TW.length&&SA){const df=hvMk('defs',{},root),X=[],Y=[];TW.forEach(o=>o.p.forEach(p=>{X.push(p[0]);Y.push(p[1])}));
+    const x0=Math.max(Math.min(...X)-4,vb[0]-20),y0=Math.max(Math.min(...Y)-4,vb[1]-20),R={x:x0,y:y0,width:Math.min(Math.max(...X)+4,vb[0]+vb[2]+20)-x0,height:Math.min(Math.max(...Y)+4,vb[1]+vb[3]+20)-y0};
+    const bl=hvMk('filter',{id:id+'twb',filterUnits:'userSpaceOnUse',...R},df);hvMk('feGaussianBlur',{stdDeviation:.35},bl);
+    const lf=hvMk('filter',{id:id+'twl',filterUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB',...R},df),ct=hvMk('feComponentTransfer',{},lf);
+    [['R',1.06,.86],['G',1.12,.82],['B',1.0,.9]].forEach(([c,a,e])=>hvMk('feFunc'+c,{type:'gamma',amplitude:a,exponent:e,offset:0},ct));
+    const mk=hvMk('mask',{id:id+'twm',maskUnits:'userSpaceOnUse',...R},df),mg=hvMk('g',{filter:`url(#${id}twb)`},mk);
+    TW.forEach(o=>hvMk('polygon',{points:hvPts(o.p),fill:'#fff',stroke:'#fff','stroke-width':.5,'stroke-linejoin':'round'},mg));
+    const tg=hvMk('g',{mask:`url(#${id}twm)`},root),ti=hvMk('g',{filter:`url(#${id}twl)`},tg);
+    hvMk('image',{href:SA.plik||SA.src,x:SA.x,y:SA.y,width:SA.w,height:SA.h,preserveAspectRatio:'none',transform:`rotate(${G.ang*180/Math.PI} 0 0)`},ti)}
+  if(!isZoom&&G.line&&G.line.length>1){const df=hvMk('defs',{},root),M=400,E=G.line[G.line.length-1];
+    const VR={x:vb[0]-M,y:vb[1]-M,width:vb[2]+2*M,height:vb[3]+2*M},fl=hvMk('filter',{id:id+'spf',filterUnits:'userSpaceOnUse',...VR},df);hvMk('feGaussianBlur',{stdDeviation:14},fl);
+    const mk=hvMk('mask',{id:id+'spm',maskUnits:'userSpaceOnUse',x:vb[0]-M,y:vb[1]-M,width:vb[2]+2*M,height:vb[3]+2*M},df);
+    hvMk('rect',{x:vb[0]-M,y:vb[1]-M,width:vb[2]+2*M,height:vb[3]+2*M,fill:'#fff'},mk);
+    const gm=hvMk('g',{filter:`url(#${id}spf)`},mk);
+    hvMk('polyline',{points:hvPts(G.line),fill:'none',stroke:'#000','stroke-width':80,'stroke-linecap':'round','stroke-linejoin':'round'},gm);
+    hvMk('circle',{cx:E[0],cy:E[1],r:42,fill:'#000'},gm);
+    /* jasne pozostaje wszystko, co należy do dołka: jego fairwaye oraz bunkry, waste i ważne drzewa przy nich */
+    const dL=p=>{let d=1e9;for(let i=1;i<G.line.length;i++){const a=G.line[i-1],b=G.line[i],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));d=Math.min(d,Math.hypot(a[0]+t*dx-p[0],a[1]+t*dy-p[1]))}return d};
+    const own=O.filter(o=>o.p&&(o.k==='fairway'||o.k==='green')&&Math.min(...o.p.map(dL),dL(hvCen(o.p)))<14),oth=O.filter(o=>o.p&&o.k==='fairway'&&!own.includes(o));
+    const dP=(p,A)=>{let d=1e9;A.forEach(o=>{for(let i=0,n=o.p.length;i<n;i++){const a=o.p[i],b=o.p[(i+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));d=Math.min(d,Math.hypot(a[0]+t*dx-p[0],a[1]+t*dy-p[1]))}});return d};
+    own.forEach(o=>hvMk('polygon',{points:hvPts(o.p),fill:'#000',stroke:'#000','stroke-width':30,'stroke-linejoin':'round'},gm));
+    O.filter(o=>o.p&&(o.k==='bunker'||o.k==='waste'||(o.k==='trees'&&o.w))).forEach(o=>{const c=hvCen(o.p),d=dP(c,own);if(d<32&&d<=dP(c,oth))hvMk('polygon',{points:hvPts(o.p),fill:'#000',stroke:'#000','stroke-width':44,'stroke-linejoin':'round'},gm)});
+    hvMk('rect',{x:vb[0]-M,y:vb[1]-M,width:vb[2]+2*M,height:vb[3]+2*M,fill:'#06140a',opacity:.38,mask:`url(#${id}spm)`},root)}
+  O.filter(o=>o.k==='bunker').forEach(o=>hvMk('polygon',{points:hvPts(o.p),fill:'#f1e6c6',stroke:'#d7c597','stroke-width':u*1.2,'stroke-linejoin':'round'},root));}
 function hvDyn(st,svg,id,vb,isZoom,root,u){const G=st.G,flag=st.flag,shots=st.shots,balls=st.balls,showLbl=st.showLbl;
   const inVb=(x,y)=>x>vb[0]&&x<vb[0]+vb[2]&&y>vb[1]&&y<vb[1]+vb[3];
   if(!isZoom)hvMk('polyline',{points:hvPts(G.line),fill:'none',stroke:'rgba(255,255,255,.4)','stroke-width':u*1,'stroke-dasharray':`${u*5} ${u*5}`},root);
@@ -2281,7 +2377,7 @@ function hvWhy(st){const el=document.getElementById('hvWhy');if(!el)return;const
   if(good.length)t+='<div class="small" style="font-weight:600;margin-top:6px">Co pomogło</div><ul>'+good.map(item).join('')+'</ul>';
   el.innerHTML=t}
 function hvBar(){const st=HV.st,b=document.getElementById('hvSave');if(!b||!st)return;const sv=hvSaved(st.rid).has(st.no),pr=hvProgress(st);
-  b.disabled=!st.dirty&&sv;b.textContent=st.dirty?'Zapisz pozycje w HUB':sv?'Dołek zapisany ✓':'Potwierdź rozstawienie dołka';
+  b.disabled=!st.dirty&&sv;b.textContent=HUB?(st.dirty?'Zapisz pozycje w HUB':sv?'Dołek zapisany ✓':'Potwierdź rozstawienie dołka'):(sv&&!st.dirty?'Dołek zatwierdzony ✓':'Zatwierdź dołek');
   const pg=document.getElementById('hvProg');if(pg){const all=pr.all&&pr.n>=pr.all;pg.className='hv-pill '+(all?'ok':'');pg.textContent=all?'✓ Rozstawienie rundy potwierdzone ('+pr.n+'/'+pr.all+')':'Rozstawienie rundy: '+pr.n+'/'+pr.all+' dołków'}
   const w=document.getElementById('hvFlagW');if(w)w.style.display=Math.hypot(st.flag[0],st.flag[1])>.3?'':'none'}
 
@@ -2365,8 +2461,8 @@ function renderHoleView(r){if(!hvHasLayouts(r))return '';
   let no=(HV.st&&HV.st.rid===r.id&&HV.st.mode==='runda')?HV.st.no:null;
   if(!no){const h=r.holes.find(h=>holeStats(h)&&hvLayoutFor(r.courseId,h.no));no=h?h.no:null}
   if(!no)return '';
-  if(!HV.st||HV.st.rid!==r.id||HV.st.no!==no||HV.st.mode!=='runda')HV.st=hvBuild({mode:'runda',rid:r.id,no,courseId:r.courseId,ro:!HUB||ui.view==='holemap'});
-  return `<h3>Widok dołka</h3><div id="hvRoot">${hvShell(HV.st,hvHolesRound(r,no))}</div>`}
+  if(!HV.st||HV.st.rid!==r.id||HV.st.no!==no||HV.st.mode!=='runda')HV.st=hvBuild({mode:'runda',rid:r.id,no,courseId:r.courseId,ro:(!HUB&&hvLocked(r))||ui.view==='holemap'});
+  return `<h3>Widok dołka</h3>${hvZatwHtml(r)}<div id="hvRoot">${hvShell(HV.st,hvHolesRound(r,no))}</div>`}
 /* POLA ZAPISANE: podgląd jednego dołka (tylko odczyt) */
 function renderHolemapView(){const c=ui.hm||window.__HOLEMAP__;if(!c)return '<div class="empty">Wybierz dołek w POLA ZAPISANE.</div>';
   const no=+c.dolek;if(!hvLayoutFor(c.pole_id,no))return `<div class="empty">Brak układu dołka ${no} dla tego pola i wersji.</div>`;
@@ -2374,8 +2470,13 @@ function renderHolemapView(){const c=ui.hm||window.__HOLEMAP__;if(!c)return '<di
   return `<div id="hvRoot">${hvShell(HV.st,'')}</div>`}
 window.__GOLF_HOLEMAP__=c=>{ui.hm=c;render()};
 
+/* golf-v18: przycisk „Widok” w przełączniku podkładu (wstawiany po render, żeby nie zmieniać fragmentów osadzenia HUB) */
+function hvWidokBtn(root,st){if(!hvSat(st))return;const seg=root.querySelector('.hv-seg[aria-label="Podkład"]');if(!seg||seg.querySelector('[data-hvview="widok"]'))return;
+  const b=document.createElement('button');b.dataset.hvview='widok';b.textContent='Widok';b.setAttribute('aria-pressed',HV.view==='widok');
+  if(HV.view==='widok')seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));seg.insertBefore(b,seg.firstChild)}
 /* po render(): podpięcie zdarzeń i rysowanie */
 function hvMount(){const root=document.getElementById('hvRoot'),st=HV.st;if(!root||!st||!st.G)return;
+  hvWidokBtn(root,st);
   hvHeader(st);if(st.mode==='runda')hvWhy(st);
   root.querySelectorAll('.hv-hb').forEach(b=>b.onclick=()=>{const no=+b.dataset.hvno;if(no===st.no)return;
     if(st.dirty&&!b.dataset.go){hvModal(`<b>Pozycje dołka ${st.no} nie są zapisane.</b><p class="small muted">„Zapisz” zapisze je i przejdzie do następnego niezapisanego dołka.</p>`,()=>{hvSave(true)},()=>{st.dirty=false;b.click()});return}
