@@ -448,6 +448,10 @@ html.tel.wpis nav.tabs{display:none}html.tel.wpis .wrap{padding-bottom:calc(40px
 html.tel .panel{border-radius:16px;border-color:transparent;box-shadow:0 1px 3px rgba(20,40,30,.10)}html.tel .btn{border-radius:12px}
 html.tel [style*="position:sticky"]{bottom:0!important;padding-bottom:10px!important}
 }
+/* golf-v35: pomijanie ustawiania, pod „Ustaw piłki” */
+.pomin{display:flex;justify-content:flex-end;margin-top:10px}.pomin .btn{width:calc(50% - 4px);min-height:56px;padding:8px 10px;font-size:1rem;line-height:1.25;white-space:normal;text-align:center;color:var(--green);border:2px solid var(--green);background:color-mix(in srgb,var(--green) 12%,var(--surface))}
+/* golf-v34: krok 1, sama flaga */
+#hvStage.k1 .tprz,#hvStage.k1 #tFlaga,html.tel #hvStage.k1~.takc #hvPlay{display:none}html.tel #hvStage.k1 .hv-tip{font-weight:700}
 /* golf-v32: warstwa tła, przyciski powiększania, mapa rundy bez nagłówka */
 #hvRoot.tm .hv-tlo{position:absolute;inset:-25%;transform-origin:50% 50%;will-change:transform;pointer-events:none}#hvRoot.tm .hv-tlo~svg *{pointer-events:none}
 .tm .tzm{position:absolute;right:12px;bottom:22px;display:flex;flex-direction:column;gap:8px;z-index:2}.tm .tzm button{width:48px;height:48px;border:0;border-radius:50%;background:rgba(12,26,18,.78);color:#fff;font-size:1.6rem;font-weight:600;line-height:1;padding:0;touch-action:manipulation}.tm .tzm button:disabled{opacity:.35}.tm .tzm{pointer-events:none}.tm .tzm button{pointer-events:auto}#hvRoot.tm .tzm svg{width:24px;height:24px;display:block;margin:auto;fill:#ef4444;stroke:#fff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.tm .tzm button[aria-pressed=true]{background:#fff}#hvRoot.tm .tzm button[aria-pressed=true] svg{stroke:#16201b}
@@ -507,7 +511,7 @@ const SYM=['!','+','0','−','−−'];
 const GCOL=['var(--g0)','var(--g1)','var(--g2)','var(--g3)','var(--g4)'];
 const LS='golf-shotlog-v1';
 const $=s=>document.querySelector(s);
-const APP_VER='golf-v33'; // = WERSJA w sw.js – podbijać razem
+const APP_VER='golf-v35'; // = WERSJA w sw.js – podbijać razem
 const HUB=(()=>{try{return window.self!==window.top}catch(e){return true}})();document.documentElement.classList.add(HUB?'hub':'tel');
 /* golf-v30: na telefonie okno się nie przewija. Przewija się tylko #scr, a pasek zakładek leży pod nim jako część układu */
 if(!HUB){const s=document.createElement('div');s.id='scr';document.body.insertBefore(s,document.body.firstChild);
@@ -1054,7 +1058,7 @@ function renderRound(){
   <div class="navrow">
     <button class="btn" data-act="goHole" data-i="${ui.hole-1}" ${ui.hole===0?'disabled':''}>← Poprzedni</button>
     ${pilkiTeraz(r,h)?`<button class="btn primary" data-act="rmap" data-id="${r.id}" data-no="${h.no}" data-po="1">Ustaw piłki →</button>`:ui.hole<r.holes.length-1?`<button class="btn primary" data-act="goHole" data-i="${ui.hole+1}">Następny dołek →</button>`:`<button class="btn primary" data-act="finish">${rStatus(r)==='done'?'Karta wyników':'Zakończ rundę →'}</button>`}
-  </div>${pilkiTeraz(r,h)?`<div style="text-align:right">${ui.hole<r.holes.length-1?`<button class="btn ghost small" style="margin-top:8px" data-act="goHole" data-i="${ui.hole+1}">Pomiń ustawianie, następny dołek</button>`:`<button class="btn ghost small" style="margin-top:8px" data-act="finish">Pomiń ustawianie, zakończ rundę</button>`}</div>`:''}`;
+  </div>${pilkiTeraz(r,h)?`<div class="pomin">${ui.hole<r.holes.length-1?`<button class="btn" data-act="goHole" data-i="${ui.hole+1}">Pomiń ustawianie, następny dołek</button>`:`<button class="btn" data-act="finish">Pomiń ustawianie, zakończ rundę</button>`}</div>`:''}`;
 }
 /* golf-v31: dołek zakończony, ma uderzenia i mapę, a piłki nie są jeszcze ustawione */
 function dolekGotowy(r,h){return !HUB&&!!h.done&&ui.sel==null&&h.shots.length>0&&rStatus(r)==='open'&&!hvLocked(r)&&!!hvLayoutFor(r.courseId,h.no)}
@@ -2143,7 +2147,7 @@ async function hvPhoneLoad(){if(window.__GOLF__)return;let zm=false;
   if(zm){HV.st=null;render()}}
 window.addEventListener('resize',()=>{const st=HV.st;if(!st||!st.G||HUB)return;const p=hvPortrait();if(st._pt===p)return;
   const keep=st.mode==='runda'?hvDane(st):null,dirty=st.dirty;HV.st=hvBuild({mode:st.mode,rid:st.rid,no:st.no,courseId:st.courseId,ro:st.ro});
-  if(keep){hvApply(HV.st,keep);HV.st.dirty=dirty}render()});
+  if(keep){hvApply(HV.st,keep);HV.st.dirty=dirty;HV.st.krok=st.krok;HV.st.gr=st.gr}render()});
 
 function hvLayoutFor(courseId,no){const L=(hvG().layouts||{})[courseId];if(!L||!L.dolki)return null;const d=L.dolki[String(no)];return d&&d.uklad?{U:d.uklad,status:d.status,wersja:L.wersja}:null}
 function hvHasLayouts(r){return !!(r&&r.courseId&&(hvG().layouts||{})[r.courseId])}
@@ -2190,8 +2194,26 @@ function hvBuild(o){
     st.teeName=hvTeeName(r);if(!(U.tees&&U.tees[st.teeName]))st.teeName=U.tees?Object.keys(U.tees).find(k=>st.teeName&&k.toLowerCase()===st.teeName.toLowerCase())||null:null;
     st.len=h.len||(st.teeName&&U.tees[st.teeName].len)||Math.round(hvPolyLen(U.linia));}
   else{const ks=U.tees?Object.keys(U.tees):[];const zy=o.tee&&ks.find(k=>k.toLowerCase()===String(o.tee).toLowerCase());st.teeName=zy||(ks.includes('Złote')?'Złote':ks[0]||null);st.len=(st.teeName&&U.tees[st.teeName].len)||Math.round(hvPolyLen(U.linia))}
-  st.curTee=st.teeName;st._pt=hvPortrait();st.G=hvPrep(U,st.len,st.teeName);hvLayout(st,true);return st}
+  st.curTee=st.teeName;st._pt=hvPortrait();st.G=hvPrep(U,st.len,st.teeName);hvLayout(st,true);if(!HUB&&st.mode==='runda'&&!st.ro&&st.h.done&&st.shots.length&&!hvPosOf(st.rid)[String(st.no)]){st.krok=1;st.gr=true}return st}
 
+/* miejsca piłek: zapisana odległość od flagi f, na linii gry, w bunkrze albo na greenie */
+function hvMiejsca(st,shots,f){const G=st.G,H=st.h,pol=(r,a)=>[f[0]+r*Math.cos(a),f[1]+r*Math.sin(a)],gr=f[0]||f[1]?hvGreenP(st):null;
+  let side=0;if(H.fir==='L')side=-1;if(H.fir==='R')side=1;const used=new Set();
+  return shots.map((s,i)=>{if(i===0)return {x:G.tee[0],y:G.tee[1]};
+    let p=hvOnLine(G.line,f,s.mm);if(s.za)p=[2*f[0]-p[0],2*f[1]-p[1]];
+    if(i===1&&side)p=hvRot(p,f,-side*24/s.mm);
+    if(s.t==='rough'||s.t==='rec')p=hvRot(p,f,-(side||1)*20/s.mm);
+    if(s.t==='fwb'||s.t==='fwbl'||s.t==='sand'){let best=null,bd=1e9;
+      G.obj.filter(o=>o.k==='bunker').forEach((o,bi)=>{const c=hvCen(o.p),r=Math.hypot(c[0]-f[0],c[1]-f[1]);const d=Math.abs(r-s.mm)+(used.has(bi)&&shots[i-1]&&shots[i-1].mm!==s.mm?30:0)+Math.hypot(c[0]-p[0],c[1]-p[1])*0.35;if(d<bd){bd=d;best={c,bi}}});
+      if(best&&bd<35){used.add(best.bi);p=pol(s.mm,Math.atan2(best.c[1]-f[1],best.c[0]-f[0]))}}
+    if(s.t==='putt'){const a=Math.PI*0.8+((i*37)%9-4)*0.18;p=pol(s.mm,a);
+      const na=(m,b)=>hvInPoly(pol(m,b),gr);if(gr)for(const z of [1.5,0]){let ok=false;for(let k=0;k<=18&&!ok;k++){const b=a+(k%2?1:-1)*Math.ceil(k/2)*.35;if(na(s.mm+z,b)&&na(s.mm,b)){p=pol(s.mm,b);ok=true}}if(ok)break}}   // putt zawsze na greenie, jeśli się da
+    return {x:p[0],y:p[1]}})}
+/* golf-v34: po ustawieniu flagi piłki nieruszone ręcznie są liczone od nowa względem niej */
+function hvRozstaw(st){const N=hvMiejsca(st,st.shots,st.flag);st.balls.forEach((b,i)=>{if(i&&!b.moved){b.x=N[i].x;b.y=N[i].y;b.auto=true}})}
+function hvFlagaGotowa(st){st.krok=2;hvRozstaw(st);st.dirty=true;st.gr=false;st.fTryb=false;st.vbA=null;st.zm={};
+  st.sel=st.shots.findIndex((s,i)=>i>0&&s.mm>=5&&!s.est);render()}
+function hvFlagaKrok(st){st.krok=1;st.gr=true;st.sel=-1;render()}
 function hvLayout(st,applySaved){
   const G=st.G;st.flag=[0,0];st.vbA=null;st.kpos={};st.sel=-1;
   if(st.mode!=='runda'){st.shots=[];st.balls=[];st.FL=[];return}
@@ -2199,16 +2221,7 @@ function hvLayout(st,applySaved){
   const shots=H.shots.map((s,i)=>({...s,i,mm:s.st!=null?s.st*HV_KROK:(s.m!=null?s.m:null),est:false}));
   shots.forEach((s,i)=>{if(s.mm==null){if(i===0){s.mm=G.len}else{const nxt=shots.slice(i+1).find(x=>x.mm!=null);
       if(s.t==='putt'){s.mm=nxt?nxt.mm+3*HV_KROK:3}else{s.mm=Math.max(nxt?nxt.mm+8:15,15)}s.est=true}}});
-  let side=0;if(H.fir==='L')side=-1;if(H.fir==='R')side=1;const used=new Set();
-  const balls=shots.map((s,i)=>{if(i===0)return {x:G.tee[0],y:G.tee[1]};
-    let p=hvOnLine(G.line,[0,0],s.mm);if(s.za)p=[-p[0],-p[1]];
-    if(i===1&&side)p=hvRot(p,[0,0],-side*24/s.mm);
-    if(s.t==='rough'||s.t==='rec')p=hvRot(p,[0,0],-(side||1)*20/s.mm);
-    if(s.t==='fwb'||s.t==='fwbl'||s.t==='sand'){let best=null,bd=1e9;
-      G.obj.filter(o=>o.k==='bunker').forEach((o,bi)=>{const c=hvCen(o.p),r=Math.hypot(c[0],c[1]);const d=Math.abs(r-s.mm)+(used.has(bi)&&shots[i-1]&&shots[i-1].mm!==s.mm?30:0)+Math.hypot(c[0]-p[0],c[1]-p[1])*0.35;if(d<bd){bd=d;best={c,bi}}});
-      if(best&&bd<35){used.add(best.bi);const a=Math.atan2(best.c[1],best.c[0]);p=[s.mm*Math.cos(a),s.mm*Math.sin(a)]}}
-    if(s.t==='putt'){const a=Math.PI*0.8+((i*37)%9-4)*0.18;p=[s.mm*Math.cos(a),s.mm*Math.sin(a)]}
-    return {x:p[0],y:p[1]}});
+  const balls=hvMiejsca(st,shots,[0,0]);
   /* kary: nowe rundy – pen przy uderzeniu; stare (tylko pen dołka) – powtórzona odległość = woda/aut po pierwszym,
      pozostałe – po uderzeniu z najgorszą oceną (drop) */
   shots.forEach((s,i)=>{s.pk=s.pen||0;s.water=!!(s.pk&&i+1<n&&shots[i+1].mm===s.mm)});
@@ -2226,13 +2239,14 @@ function hvLayoutKeep(st){st.shots.forEach((s,i)=>{const H=st.h.shots[i];if(!H)r
 function hvApply(st,P){const G=st.G;
   if(P.tee&&G.TS[P.tee]&&st.balls[0]){st.balls[0].x=G.TS[P.tee][0];st.balls[0].y=G.TS[P.tee][1];st.curTee=P.tee;st.balls[0].moved=P.tee!==st.teeName}
   if(Array.isArray(P.flaga)){const f=G.T(P.flaga),dx=f[0]-st.flag[0],dy=f[1]-st.flag[1];st.flag=f;st.balls.forEach((b,i)=>{if(i){b.x+=dx;b.y+=dy}})}
-  for(const k in P.pilki||{}){const b=st.balls[+k];if(b&&+k>0){const q=G.T(P.pilki[k]);b.x=q[0];b.y=q[1];b.moved=true}}
+  for(const k in P.pilki||{}){const b=st.balls[+k];if(b&&+k>0){const q=G.T(P.pilki[k]);b.x=q[0];b.y=q[1];if((P.auto||[]).includes(+k))b.auto=true;else b.moved=true}}
   for(const k in P.kary||{}){if(st.shots[+k])st.kpos[+k]=G.T(P.kary[k])}}
 
 function hvDane(st){const G=st.G,r2=v=>Math.round(v*10)/10,inv=p=>{const q=G.Ti(p);return [r2(q[0]),r2(q[1])]};
-  const pilki={};st.balls.forEach((b,i)=>{if(i&&b.moved)pilki[i]=inv([b.x,b.y])});
+  const pilki={};st.balls.forEach((b,i)=>{if(i&&(b.moved||b.auto))pilki[i]=inv([b.x,b.y])});
+  const auto=st.balls.map((b,i)=>i&&b.auto&&!b.moved?i:0).filter(Boolean);
   const kary={};for(const k in st.kpos)kary[k]=inv(st.kpos[k]);
-  return {format:'golf-pozycje-1',pole_id:st.courseId,wersja:st.wersja,tee:st.curTee,flaga:inv(st.flag),pilki,kary,zm:new Date().toISOString()}}
+  return {format:'golf-pozycje-1',pole_id:st.courseId,wersja:st.wersja,tee:st.curTee,flaga:inv(st.flag),pilki,...(auto.length?{auto}:{}),kary,zm:new Date().toISOString()}}
 
 /* potwierdzenie rozstawienia: dołek ma zapisane pozycje w HUB (golf_pozycje) – także „bez zmian” (potwierdzenie rozstawienia automatycznego) */
 const hvSaved=rid=>new Set(Object.keys(hvPosOf(rid)).map(Number));
@@ -2247,7 +2261,8 @@ function hvDistIssues(st){const out=[];st.shots.forEach((s,i)=>{if(!i||s.water)r
   else{const m=Math.round(d);if(H.m==null)out.push({i,pole:'m',stare:null,nowe:m,brak:true});else if(Math.abs(m-H.m)>Math.max(15,H.m*.15))out.push({i,pole:'m',stare:H.m,nowe:m})}});return out}
 function hvModal(html,onOk,onSkip){const root=document.getElementById('hvRoot');if(!root)return;const w=document.createElement('div');w.className='hv-modal';w.innerHTML=`<div class="box">${html}<div class="hv-mbtn">${onSkip?'<button class="hv-btn sec" data-m="skip">Przejdź bez zapisu</button>':''}<button class="hv-btn sec" data-m="no">Anuluj</button><button class="hv-btn" data-m="ok">Zapisz</button></div></div>`;
   root.appendChild(w);w.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;if(b.dataset.m==='ok')onOk(w);else if(b.dataset.m==='skip'&&onSkip)onSkip();w.remove()});w.querySelector('[data-m=ok]').focus()}
-function hvSave(force){const st=HV.st;if(st&&!ui.rmapPo&&wGrze(st)&&!st.dirty&&hvSaved(st.rid).has(st.no)){const p=hvProgress(st);if(p.n>=p.all){poPilkach(st,dolekWGrze(S.rounds[st.rid],st.no));return}}
+function hvSave(force){const st=HV.st;if(st&&st.krok===1){hvFlagaGotowa(st);return}
+  if(st&&!ui.rmapPo&&wGrze(st)&&!st.dirty&&hvSaved(st.rid).has(st.no)){const p=hvProgress(st);if(p.n>=p.all){poPilkach(st,dolekWGrze(S.rounds[st.rid],st.no));return}}
   if(!HUB&&ui.rmapPo&&st&&!st.dirty&&hvSaved(st.rid).has(st.no)){poPilkach(st);return}
   if(!st||st.ro||(!st.dirty&&hvSaved(st.rid).has(st.no)))return;
   const iss=force?[]:hvDistIssues(st);
@@ -2355,10 +2370,11 @@ function hvSceneTel(st,svg,id,isZoom){const K=telKadr(st,svg,isZoom),{vb,W,H,u0,
 function telUstaw(st,stage,tip){const PT=new Map();let g=null;
   const odl=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
   const napis=x=>{tip.textContent=x;tip.style.display=x?'block':'none'};
-  const koniec=()=>{st.gest=false;napis('');hvDraw();if(st.fTryb)napis('Dotknij greenu tam, gdzie stoi flaga')};
+  const koniec=()=>{st.gest=false;napis('');hvDraw();if(st.fTryb)napis('Ustaw flagę: dotknij greenu')};
   /* przycisk flagi: przechodzi na green, jedno dotknięcie stawia flagę, przeciągnięcie przesuwa ją bez zasłaniania palcem */
-  const fb=document.getElementById('tFlaga'),fTryb=v=>{st.fTryb=v;if(fb)fb.setAttribute('aria-pressed',!!v);napis(v?'Dotknij greenu tam, gdzie stoi flaga':'')};
-  if(fb)fb.onclick=()=>{if(!st.fTryb&&!st.gr)stage.querySelector('[data-tprz="1"]').click();fTryb(!st.fTryb)};
+  const fb=document.getElementById('tFlaga'),fTryb=v=>{st.fTryb=v;if(fb)fb.setAttribute('aria-pressed',!!v);napis(v?'Ustaw flagę: dotknij greenu':'')};
+  if(fb)fb.onclick=()=>hvFlagaKrok(st);
+  if(st.krok===1)fTryb(true);
   stage.querySelectorAll('[data-tprz]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tprz==='0')fTryb(false);hvDraw()}));
   const flaga=q=>{const nf=hvClampGreen(st,q),ex=nf[0]-st.flag[0],ey=nf[1]-st.flag[1];st.flag=nf;st.balls.forEach((b,i)=>{if(i&&!b.moved){b.x+=ex;b.y+=ey}});st.dirty=true};
   const zoom=(svg,k,sx,sy)=>{const K=telKadr(st,svg,svg.id==='hvZoom'),zm=K.zm,wx=zm.cx+(sx-K.W/2)*K.u,wy=zm.cy+(sy-K.H/2)*K.u;zm.k=Math.max(1,Math.min(8,k));const u=K.u0/zm.k;zm.cx=wx-(sx-K.W/2)*u;zm.cy=wy-(sy-K.H/2)*u;telZmTnij(K)};
@@ -2392,10 +2408,10 @@ function telUstaw(st,stage,tip){const PT=new Map();let g=null;
     const pusc=e=>{if(!PT.delete(e.pointerId)||!g)return;
       if(g.typ==='zoom'){if(PT.size)g={typ:'nic'};else g=null;koniec();return}
       if(PT.size)return;
-      if(!g.ruch&&e.type==='pointerup'){if(g.typ==='ball')st.sel=g.i;else if(g.typ==='tee'){const q=st.G.TS[g.i];st.balls[0].x=q[0];st.balls[0].y=q[1];st.curTee=g.i;st.dirty=true;hvHeader(st)}else if(g.typ==='flag'&&st.fTryb){flaga(doMapy(loc(e)));fTryb(false);toast('Flaga ustawiona')}else if(g.typ==='mapa')st.sel=-1}
+      if(!g.ruch&&e.type==='pointerup'){if(g.typ==='ball')st.sel=g.i;else if(g.typ==='tee'){const q=st.G.TS[g.i];st.balls[0].x=q[0];st.balls[0].y=q[1];st.curTee=g.i;st.dirty=true;hvHeader(st)}else if(g.typ==='flag'&&st.fTryb)flaga(doMapy(loc(e)));else if(g.typ==='mapa')st.sel=-1}
       else if(g.ruch&&g.typ==='ball'&&g.i===0){let best=null,bd=1e9;for(const k in st.G.TS){const q=st.G.TS[k],d=Math.hypot(q[0]-st.balls[0].x,q[1]-st.balls[0].y);if(d<bd){bd=d;best=k}}
         const q=best?st.G.TS[best]:st.G.tee;st.balls[0].x=q[0];st.balls[0].y=q[1];st.balls[0].moved=false;if(best){st.curTee=best;hvHeader(st)}}
-      if(g.ruch&&g.typ==='flag'&&st.fTryb)fTryb(false);g=null;koniec()};
+      if(g.typ==='flag'&&st.krok!==1)hvRozstaw(st);g=null;koniec()};
     svg.addEventListener('pointerup',pusc);svg.addEventListener('pointercancel',pusc)})}
 function hvScene(st,svg,id,vb,isZoom){if(!HUB&&st.mode==='runda')return hvSceneTel(st,svg,id,isZoom);svg.setAttribute('viewBox',vb.join(' '));svg.setAttribute('preserveAspectRatio',isZoom&&HUB?'xMidYMid slice':'xMidYMid meet');
   /* wydajność: teren rysowany raz (warstwa statyczna, klucz: dołek, podkład, rozmiar, kadr), piłki/tory w warstwie dynamicznej */
@@ -2476,7 +2492,7 @@ function hvWidok(st,id,vb,isZoom,root,u,O){const G=st.G;
 function hvDyn(st,svg,id,vb,isZoom,root,u){const G=st.G,flag=st.flag,shots=st.shots,balls=st.balls,showLbl=st.showLbl;
   const inVb=(x,y)=>x>vb[0]&&x<vb[0]+vb[2]&&y>vb[1]&&y<vb[1]+vb[3];
   if(!isZoom)hvMk('polyline',{points:hvPts(G.line),fill:'none',stroke:'rgba(255,255,255,.4)','stroke-width':u*1,'stroke-dasharray':`${u*5} ${u*5}`},root);
-  if(isZoom)[2,5,10,20].forEach(r=>{hvMk('circle',{cx:flag[0],cy:flag[1],r,fill:'none',stroke:'rgba(255,255,255,.4)','stroke-width':u*1,'stroke-dasharray':`${u*4} ${u*4}`},root);
+  const k1=st.krok===1;if(isZoom&&!k1)[2,5,10,20].forEach(r=>{hvMk('circle',{cx:flag[0],cy:flag[1],r,fill:'none',stroke:'rgba(255,255,255,.4)','stroke-width':u*1,'stroke-dasharray':`${u*4} ${u*4}`},root);
     const t=hvMk('text',{x:flag[0]+r*0.71+u*3,y:flag[1]-r*0.71,'font-size':u*10,fill:'rgba(255,255,255,.85)'},root);t.textContent=r+' m'});
   /* okrąg zapisanej odległości wybranej / przesuwanej piłki (pomoc przy korekcie położenia) */
   if(st.sel>0&&balls[st.sel]){const s=shots[st.sel],r=s.mm;
@@ -2485,7 +2501,7 @@ function hvDyn(st,svg,id,vb,isZoom,root,u){const G=st.G,flag=st.flag,shots=st.sh
     const lab=`${s.num} · ${hvTypeName(s.t)}: ${s.est?'~':''}${hvFmtD(s)}${s.t==='putt'||s.st!=null?' ('+(Math.round(r*10)/10).toString().replace('.',',')+' m)':''}`;
     const ly=isZoom?flag[1]+r+u*14:flag[1]-r-u*12;if((HUB||!isZoom)&&inVb(flag[0],ly))hvPill(root,flag[0],ly,lab,u*10.5,'#fde047','#0f172a')}
   const tr=hvMk('g',{class:'hv-tracers'},root),labs=hvMk('g',{},root);
-  for(let i=0;i<shots.length;i++){const s=shots[i],a=balls[i];let b=i+1<balls.length?balls[i+1]:{x:flag[0],y:flag[1]};
+  for(let i=0;i<shots.length&&!k1;i++){const s=shots[i],a=balls[i];let b=i+1<balls.length?balls[i+1]:{x:flag[0],y:flag[1]};
     if(i===shots.length-1&&s.t!=='putt'&&!st.h.done)break;
     const near=s.mm<40;if(!isZoom&&s.mm<5)continue;
     if(s.water){const q=hvPenPos(st,i);b={x:q[0],y:q[1]}}
@@ -2496,7 +2512,7 @@ function hvDyn(st,svg,id,vb,isZoom,root,u){const G=st.G,flag=st.flag,shots=st.sh
     if(showLbl&&(isZoom?near:!near)&&A.len>u*(HUB||isZoom?40:85)&&!s.water){const fl=st.FL[i];const L=s.t==='putt'?(i===shots.length-1?'trafiony':'≈'+Math.round(fl/HV_KROK)+' kr.'):'≈'+Math.round(fl)+' m';
       hvPill(labs,A.mid[0],A.mid[1]-u*12,L,u*10.5,'rgba(255,255,255,.92)','#0f172a')}}
   // znaczniki kar (przeciągane)
-  shots.forEach((s,i)=>{if(!s.pk)return;const nb=balls[i+1];if(!s.water&&!nb)return;
+  shots.forEach((s,i)=>{if(!s.pk||k1)return;const nb=balls[i+1];if(!s.water&&!nb)return;
     if(isZoom&&s.mm>=60)return;if(!isZoom&&!s.water&&nb&&shots[i+1].mm<5)return;
     const q=hvPenPos(st,i),k=hvMk('g',{class:'hv-pen','data-i':i,style:st.ro?'':'cursor:grab'},labs);const r=u*9;
     if(!s.water&&nb)hvMk('line',{x1:nb.x,y1:nb.y,x2:q[0],y2:q[1],stroke:'#fff','stroke-width':u*1.2},k);
@@ -2505,7 +2521,7 @@ function hvDyn(st,svg,id,vb,isZoom,root,u){const G=st.G,flag=st.flag,shots=st.sh
     hvMk('circle',{cx:q[0],cy:q[1],r:r*1.7,fill:'transparent'},k);
     if(showLbl)hvPill(k,q[0],q[1]+u*18,(s.num+1)+' · kara +'+s.pk,u*10,'#BF3F33')});
   // flaga
-  const fg=hvMk('g',{class:'hv-flag',style:isZoom&&!st.ro?'cursor:grab':''},root);const fs=isZoom?u*34:u*30;
+  const fg=hvMk('g',{class:'hv-flag',style:isZoom&&!st.ro?'cursor:grab':''},root);const fs=isZoom?u*(k1?46:34):u*30;
   hvMk('ellipse',{cx:flag[0]+fs*.12,cy:flag[1]+fs*.04,rx:fs*.2,ry:fs*.06,fill:'rgba(0,0,0,.3)'},fg);
   hvMk('circle',{cx:flag[0],cy:flag[1],r:fs*.06,fill:'#0f172a'},fg);
   hvMk('line',{x1:flag[0],y1:flag[1],x2:flag[0],y2:flag[1]-fs,stroke:'#fff','stroke-width':fs*.05},fg);
@@ -2518,7 +2534,7 @@ function hvDyn(st,svg,id,vb,isZoom,root,u){const G=st.G,flag=st.flag,shots=st.sh
     if(st.mode!=='runda'&&showLbl&&!(st.pom&&!HUB)){const op=k+(G.U.tees[k].len?' '+G.U.tees[k].len+' m':'');if(pion)hvPill(g,q[0]+(nrT++%2?-1:1)*u*(16+op.length*3.4),q[1],op,u*11);else hvPill(g,q[0],q[1]-u*16,op,u*10)}}
   if(!HUB){telDyn(st,root,u);root.appendChild(fg)}
   // piłki
-  balls.forEach((b,i)=>{const s=shots[i];if(!isZoom&&i>0&&s.mm<5)return;
+  balls.forEach((b,i)=>{const s=shots[i];if(k1||(!isZoom&&i>0&&s.mm<5))return;
     if(i>0&&shots[i-1].mm===s.mm&&Math.hypot(balls[i-1].x-b.x,balls[i-1].y-b.y)<0.5&&!isZoom)return;
     const g=hvMk('g',{class:'hv-ball','data-i':i,style:st.ro?'':'cursor:grab'},root);const R=u*(isZoom?(s.mm<5?8.5:10):9.5);
     hvMk('circle',{cx:b.x+R*.25,cy:b.y+R*.35,r:R*1.05,fill:'rgba(0,0,0,.28)'},g);
@@ -2529,7 +2545,7 @@ function hvDyn(st,svg,id,vb,isZoom,root,u){const G=st.G,flag=st.flag,shots=st.sh
     if(showLbl&&i===0&&!isZoom)hvPill(g,b.x,b.y-R*2.15,'Tee '+(st.curTee||''),u*10.5);
     if(showLbl&&i>0&&!isZoom&&(HUB||s.mm>=90))hvPill(g,b.x,b.y-R*2.15,(s.est?'~':'')+hvFmtD(s),u*10.5)});
   if(isZoom)root.appendChild(fg);   // flaga nad piłkami – łatwo ją chwycić
-  if(isZoom&&showLbl&&(HUB||!st.gest))hvZoomLabels(st,svg,vb,u,root);
+  if(isZoom&&showLbl&&!k1&&(HUB||!st.gest))hvZoomLabels(st,svg,vb,u,root);
   if(!isZoom){const z=hvZoomVB(st);hvMk('rect',{x:z[0],y:z[1],width:z[2],height:z[3],fill:'none',stroke:'#fff','stroke-width':u*1.5,'stroke-dasharray':`${u*5} ${u*3}`,rx:u*4},root)}}
 
 /* ---------- części HTML ---------- */
@@ -2561,7 +2577,7 @@ function hvWhy(st){const el=document.getElementById('hvWhy');if(!el)return;const
   if(bad.length)t+='<div class="small" style="font-weight:600">Co kosztowało</div><ul>'+bad.map(item).join('')+'</ul>';
   if(good.length)t+='<div class="small" style="font-weight:600;margin-top:6px">Co pomogło</div><ul>'+good.map(item).join('')+'</ul>';
   el.innerHTML=t}
-function hvBar(){const st=HV.st,b=document.getElementById('hvSave');if(!b||!st)return;
+function hvBar(){const st=HV.st,b=document.getElementById('hvSave');if(!b||!st)return;if(st.krok===1){b.disabled=false;b.textContent='Flaga ustawiona →';return}
   if(!HUB&&ui.rmapPo){const H=S.rounds[st.rid].holes,n=H[H.findIndex(x=>x.no===st.no)+1];b.disabled=false;b.textContent=n?`Potwierdź i przejdź do dołka ${n.no} →`:'Potwierdź ustawienie →';return}
   const sv=hvSaved(st.rid).has(st.no),pr=hvProgress(st);
   if(sv&&!st.dirty&&wGrze(st)&&pr.n>=pr.all){const n=dolekWGrze(S.rounds[st.rid],st.no);b.disabled=false;b.textContent=n?`Przejdź do dołka ${n.no} →`:'Wróć do rundy →';return}
@@ -2655,7 +2671,7 @@ function renderHoleView(r){if(!hvHasLayouts(r))return '';
 /* ---- golf-v28: jedna mapa na ekran (cały dołek / green), pomiar dotknięciem, uwagi do dołka ---- */
 function telShell(st,holesHtml){const r=st.mode==='runda',w=st.wpis;HV.view='widok';st.showLbl=!mapSt().bezOdl;
   return `${holesHtml}
-  <div class="hv-stage${st.gr?' gr':''}" id="hvStage">
+  <div class="hv-stage${st.gr?' gr':''}${st.krok===1?' k1':''}" id="hvStage">
     <div class="hv-pane" id="hvPaneA"><svg id="hvMap"></svg></div>
     <div class="hv-pane" id="hvPaneB"><svg id="hvZoom"></svg></div>
     <div class="tinf"><span class="no" id="hvNo"></span><div><div class="dl" id="hvLen"></div><div>Par <b id="hvPar"></b> · SI <b id="hvSi"></b><span id="hvTee" hidden></span></div></div>${r?'<span class="hv-sym" id="hvSym"></span><span id="hvLbl" hidden></span>':''}</div>
@@ -2775,7 +2791,7 @@ function hvMount(){const root=document.getElementById('hvRoot'),st=HV.st;if(!roo
     root.innerHTML=hvShell(HV.st,hvHolesRound(r,no));hvMount()});
   root.querySelectorAll('[data-hvview]').forEach(b=>b.onclick=()=>{HV.view=b.dataset.hvview;root.querySelectorAll('[data-hvview]').forEach(x=>x.setAttribute('aria-pressed',x===b));hvDraw()});
   const chk=document.getElementById('hvLblChk');if(chk)chk.onchange=e=>{st.showLbl=e.target.checked;hvDraw()};
-  const rs=document.getElementById('hvReset');if(rs)rs.onclick=()=>{hvLayout(st,false);st.dirty=true;hvDraw();toast('Przywrócono rozstawienie – zapisz, aby zastąpić pozycje w HUB')};
+  const rs=document.getElementById('hvReset');if(rs)rs.onclick=()=>{if(!HUB&&st.krok!==1){st.balls.forEach(b=>{b.moved=false});st.kpos={};st.sel=-1;hvRozstaw(st);st.dirty=true;hvDraw();toast('Piłki rozstawione od nowa według zapisu');return}hvLayout(st,false);st.dirty=true;hvDraw();toast('Przywrócono rozstawienie – zapisz, aby zastąpić pozycje w HUB')};
   const sv=document.getElementById('hvSave');if(sv)sv.onclick=()=>hvSave();
   const pl=document.getElementById('hvPlay');if(pl)pl.onclick=()=>{const all=[...root.querySelectorAll('.hv-tracers path')];
     all.forEach(p=>{const L=p.getTotalLength();p.style.transition='none';p.style.strokeDasharray=L;p.style.strokeDashoffset=L});root.getBoundingClientRect();
