@@ -286,7 +286,7 @@ function przeglad(D, rodzaj, kotwica, dzis) {
   const okr = okres(rodzaj, kotwica, dzis);
   const s = statystykiOkresu(D, okr.od, okr.do, dzis);
   return { okres: okr, stat: s, odniesienia: porownanie(D, s.g_dzien), tygodnie: tygodnieDo(D, min(okr.do, dzis), 12),
-    dzis: sumaDnia(D, dzis), tydzien: sumaTygodnia(D, dzis) };
+    dzis: sumaDnia(D, dzis), tydzien: sumaTygodnia(D, dzis), pop: okresSasiedni(okr, -1, dzis), nast: okresSasiedni(okr, 1, dzis) };
 }
 
 root.ALKOL = { GESTOSC, PORY, ETYKIETY_PORY, MIESIACE, SKROTY_MIESIECY, DNI_SK, OKRESY,
