@@ -487,7 +487,7 @@ const SYM=['!','+','0','−','−−'];
 const GCOL=['var(--g0)','var(--g1)','var(--g2)','var(--g3)','var(--g4)'];
 const LS='golf-shotlog-v1';
 const $=s=>document.querySelector(s);
-const APP_VER='golf-v28'; // = WERSJA w sw.js – podbijać razem
+const APP_VER='golf-v29'; // = WERSJA w sw.js – podbijać razem
 const HUB=(()=>{try{return window.self!==window.top}catch(e){return true}})();document.documentElement.classList.add(HUB?'hub':'tel');
 // HUB: h3 + treść do następnego h3 → biała karta (wygląd jak MÓJ MAJĄTEK); filtry analizy → pasek
 function hubKarty(app){if(!HUB)return;const k=[...app.children];let sec=null;k.forEach(el=>{if(el.tagName==='H3'){sec=document.createElement('section');sec.className='hcard';app.insertBefore(sec,el)}if(sec&&el!==sec)sec.appendChild(el);else if(!sec&&el.classList&&el.classList.contains('row')&&el.querySelector('select')){const w=document.createElement('div');w.className='hfilters';app.insertBefore(w,el);w.appendChild(el)}})}
@@ -1854,6 +1854,7 @@ function act(e){
   switch(a){
     case 'view':ui.view=el.dataset.v;if(ui.view!=='settings')draftS=null;render();window.scrollTo(0,0);break;
     case 'mapCourse':break;
+    case 'mapJeszcze':MAPD.proby=0;mapWczytaj();break;
     case 'mapOn':ui.mapOn=!ui.mapOn;HV.st=null;render();break;
     case 'rmap':ui.view='rmap';ui.rmap=el.dataset.id;ui.rmapNo=+el.dataset.no||0;ui.rmapCard=ui.card;HV.st=null;render();window.scrollTo(0,0);break;
     case 'rmapBack':if(HV.st&&HV.st.dirty&&!ask(el,'rmapb','Pozycje na tym dołku nie są zapisane. Wyjść bez zapisu?',{ok:'Wyjdź bez zapisu',danger:true,onOk:()=>{HV.st=null;ui.view='round';ui.rid=ui.rmap;ui.card=!!ui.rmapCard;render()}}))break;HV.st=null;ui.view='round';ui.rid=ui.rmap;ui.card=!!ui.rmapCard;render();window.scrollTo(0,0);break;
@@ -2068,12 +2069,26 @@ function hvPosOf(rid){const base=((hvG().positions||{})[rid])||{};if(window.__GO
   const r=S.rounds[rid],loc=(r&&r.pos)||{},out={...base};
   const tz=v=>typeof v==='number'?v:(Date.parse(v)||0);
   for(const k in loc){const a=out[k],b=loc[k];if(!a||tz(b.zm)>=tz(a.zm))out[k]=b}return out}
+/* golf-v29: układy pól – najpierw pamięć telefonu, potem sieć; przy błędzie ponawianie i drugi adres (GitHub raw), widoczny powód */
+const MAPD={stan:'',blad:'',kb:0,trwa:false,proby:0,t:null},MAPU='./dane/uklady.json',MAPZ='https://raw.githubusercontent.com/arkadiuszpichur-maker/golf/HEAD/dane/uklady.json';
+function mapPokaz(){const e=document.getElementById('mapLad');if(e)e.textContent=MAPD.stan}
+async function mapTekst(url){const ac=new AbortController();let t=setTimeout(()=>ac.abort(),25000);const licz=()=>{clearTimeout(t);t=setTimeout(()=>ac.abort(),25000)};
+  try{const r=await fetch(url,{cache:'no-cache',signal:ac.signal});if(!r.ok)throw new Error('serwer odpowiedział '+r.status);const tag=r.headers.get('etag')||r.headers.get('last-modified')||'';
+    if(HVPH.layouts&&tag&&tag===HVPH.tag){ac.abort();return null}
+    let tx='';if(r.body&&r.body.getReader){const rd=r.body.getReader(),de=new TextDecoder();let n=0;for(;;){const {done,value}=await rd.read();if(done)break;licz();n+=value.length;tx+=de.decode(value,{stream:true});MAPD.stan='Pobieram układy pól: '+(n/1048576).toFixed(1).replace('.',',')+' MB…';mapPokaz()}tx+=de.decode()}else tx=await r.text();
+    return {tx,tag}}finally{clearTimeout(t)}}
+function mapUstaw(tx,tag){const j=JSON.parse(tx);if(!j||!j.layouts||!Object.keys(j.layouts).length)throw new Error('plik map jest niepełny');HVPH.layouts=j.layouts;HVPH.sat=j.sat||{};HVPH.tag=tag;HV.st=null}
+async function mapWczytaj(){if(MAPD.trwa||window.__GOLF__)return;MAPD.trwa=true;MAPD.blad='';clearTimeout(MAPD.t);
+  if(!HVPH.layouts)try{const c=await caches.open('golf-sat'),m=await c.match(MAPU);if(m){mapUstaw(await m.text(),m.headers.get('x-tag')||m.headers.get('etag')||'');render()}}catch(e){}
+  let ok=false;if(!HVPH.layouts){MAPD.stan='Łączę się…';if(ui.view==='maps')render()}
+  for(const u of [MAPU,MAPZ]){try{const w=await mapTekst(u);if(w){mapUstaw(w.tx,w.tag);try{const c=await caches.open('golf-sat');await c.put(MAPU,new Response(w.tx,{headers:{'content-type':'application/json','x-tag':w.tag}}))}catch(e){}render()}ok=true;break}
+    catch(e){MAPD.blad=e&&e.name==='AbortError'?'połączenie za wolne':navigator.onLine?String(e&&e.message||e):'brak internetu'}}
+  MAPD.trwa=false;HVPH.gotowe=true;
+  if(ok)MAPD.proby=0;else if(!HVPH.layouts){MAPD.proby++;if(MAPD.proby<=6)MAPD.t=setTimeout(mapWczytaj,Math.min(60000,4000*MAPD.proby));if(ui.view==='maps')render()}}
+window.addEventListener('online',()=>{if(!HVPH.layouts)mapWczytaj()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!HVPH.layouts&&!MAPD.trwa){MAPD.proby=0;mapWczytaj()}});
 async function hvPhoneLoad(){if(window.__GOLF__)return;let zm=false;
-  const U0='./dane/uklady.json';let tag=null;
-  const wez=async r=>{const j=await r.json();if(!j||!j.layouts)throw 0;HVPH.layouts=j.layouts;HVPH.sat=j.sat||{}};
-  try{const c=await caches.open('golf-sat'),m=await c.match(U0);if(m){tag=m.headers.get('etag')||m.headers.get('last-modified');await wez(m);HV.st=null;render()}}catch(e){}
-  try{const r=await fetch(U0,{cache:'no-cache'});if(r.ok){const t=r.headers.get('etag')||r.headers.get('last-modified');if(!HVPH.layouts||!t||t!==tag){const k=r.clone();await wez(r);zm=true;try{const c=await caches.open('golf-sat');await c.put(U0,k)}catch(e){}}}}catch(e){}
-  HVPH.gotowe=true;if(ui.view==='maps')zm=true;
+  await mapWczytaj();if(HV.st===null)zm=true;
   try{const c=ghCfg();if(c.token&&c.repo&&navigator.onLine){
     const r=await fetch('https://api.github.com/repos/'+c.repo+'/contents/hub.json',{headers:{'Authorization':'Bearer '+c.token,'Accept':'application/vnd.github.raw+json','X-GitHub-Api-Version':'2022-11-28'},cache:'no-store'});
     if(r.ok){const j=await r.json();HVPH.positions=j.positions||{};HVPH.blokady=j.blokady||{};
@@ -2590,7 +2605,7 @@ function renderRoundMap(){const r=S.rounds[ui.rmap];const back='<div class="row"
 function mapSt(){if(!ui.map){try{ui.map=JSON.parse(localStorage.getItem('golf-map-v1')||'null')}catch(e){}ui.map=ui.map||{}}return ui.map}
 function mapSave(m){try{localStorage.setItem('golf-map-v1',JSON.stringify(m))}catch(e){}}
 function renderMaps(){const L=hvG().layouts||{},ids=S.settings.courses.map(c=>c.id).filter(id=>L[id]).concat(Object.keys(L).filter(id=>!courseById(id)));
-  if(!ids.length)return `<h2>Mapy pól</h2><div class="empty">${HVPH.gotowe?'Nie udało się pobrać map. Sprawdź internet, zamknij aplikację i otwórz ją ponownie.':'Wczytuję mapy…'}</div>`;
+  if(!ids.length)return `<h2>Mapy pól</h2><div class="empty">${HVPH.gotowe&&!MAPD.trwa?`<b>Nie udało się pobrać map</b><br><span class="small">Powód: ${esc(MAPD.blad||'nieznany')}. ${MAPD.proby<=6?'Za chwilę spróbuję ponownie.':''}</span><br><button class="btn primary" style="margin-top:12px" data-act="mapJeszcze">Spróbuj teraz</button>`:`<span id="mapLad">${esc(MAPD.stan||'Wczytuję mapy…')}</span>`}</div>`;
   const m=mapSt();if(!ids.includes(m.id))m.id=ids[0];
   const nos=Object.keys(L[m.id].dolki).map(Number).sort((a,b)=>a-b);if(!nos.includes(m.no))m.no=nos[0];
   const tees=Object.keys((L[m.id].dolki[m.no].uklad.tees)||{});const tee=[m.tee,'Żółte','Złote'].map(w=>w&&tees.find(k=>k.toLowerCase()===w.toLowerCase())).find(Boolean)||tees[0]||null;
