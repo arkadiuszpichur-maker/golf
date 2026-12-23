@@ -43,15 +43,69 @@ button{font:inherit}
 details{margin-top:6px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:#0f7a6d}
 .mala{font-size:13px;color:#64748b}
 .sumy{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.kafel{background:#f1f5f9;border-radius:12px;padding:10px}.kafel b{display:block;font-size:26px}.kafel span{font-size:13px;color:#475569}
-table{width:100%;border-collapse:collapse;font-size:15px}td{padding:8px 4px;border-top:1px solid #eef2f7;vertical-align:top}td.g{text-align:right;white-space:nowrap;font-weight:700}
+.kafel{background:#f1f5f9;border-radius:12px;padding:10px;min-width:0}.kafel b{display:block;font-size:24px;overflow-wrap:anywhere}.kafel span{font-size:12.5px;color:#475569;display:block;overflow-wrap:anywhere}
+.kafel .et{font-size:12px;font-weight:700;color:#475569;letter-spacing:.03em;text-transform:uppercase;margin-bottom:2px}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid #cbd5e1;padding-bottom:env(safe-area-inset-bottom);z-index:6}
-nav button{flex:1;min-height:62px;border:0;background:#fff;font-size:12px;font-weight:700;color:#64748b;letter-spacing:.04em}
+nav button{flex:1 1 0;min-width:0;min-height:62px;border:0;background:#fff;font-size:11.5px;font-weight:700;color:#64748b;letter-spacing:.02em;padding:0 2px;white-space:nowrap}
 nav button.on{color:#0f7a6d;box-shadow:inset 0 3px 0 #0f7a6d}
 #toast{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));background:#0f172a;color:#fff;border-radius:12px;padding:12px 14px;z-index:9;display:none;text-align:center}
 .ost{background:#fef3c7;border-radius:10px;padding:10px;margin-bottom:10px;font-size:14px}
 .zaktual{background:#fee2e2;color:#7f1d1d;border-radius:10px;padding:12px;margin-bottom:12px;font-weight:600;display:none}
 .pods{margin:8px 0 0;font-size:14px;color:#0f172a;background:#f1f5f9;border-radius:10px;padding:8px 10px}
+.wroc{background:none;border:0;color:#0f7a6d;font-weight:700;min-height:44px;padding:0 4px;font-size:15px}
+.menu{display:flex;flex-direction:column;gap:10px}
+.menu button{min-height:56px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;text-align:left;padding:8px 14px;font-size:16px;font-weight:600;color:#0f172a}
+.menu button small{display:block;font-weight:400;font-size:13px;color:#64748b}
+/* KALENDARZ */
+#e-kal{margin:0 -6px}
+.kalnag{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.kalnag .str{min-width:44px;min-height:44px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;font-size:22px;line-height:1;color:#0f172a}
+.kalnag .dzis{min-height:44px;border:1px solid #0f7a6d;border-radius:12px;background:#fff;color:#0f7a6d;font-weight:700;padding:0 12px;font-size:14px}
+#kTytul{flex:1;text-align:center;font-weight:800;font-size:17px;min-width:0}
+#kSuma{font-size:13px;color:#334155;margin:0 0 6px;text-align:center}
+.nazwy{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;font-size:11px;color:#64748b;font-weight:700;margin-bottom:2px}
+.tyg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-bottom:2px}
+.dz{position:relative;grid-row:1;min-height:48px;border:1px solid #e2e8f0;border-radius:6px;padding:2px 3px;background:#fff;color:#0f172a;text-align:left;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.dz .nr{font-size:11px;font-weight:600;line-height:14px;white-space:nowrap}
+.dz .gr{font-size:12px;font-weight:800;margin-top:auto;text-align:right;line-height:14px;white-space:nowrap}
+.dz .zn{display:flex;gap:2px;margin-top:2px}.dz .zn i{flex:1;height:5px;border-radius:3px;background:#7c3aed}
+.dz.inny{opacity:.55}
+.dz.dzis{box-shadow:inset 0 0 0 2px #2563eb}
+.dz.dzis .nr{color:#2563eb;font-weight:800}
+.dz.kol.dzis .nr{color:#fff}
+.dz.wyb{outline:3px solid #0f172a;outline-offset:-1px;z-index:1}
+.pasek{height:16px;line-height:16px;font-size:10.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;min-width:0;padding:0 5px;margin-top:1px}
+.pasek.p1{border-top-left-radius:9px;border-bottom-left-radius:9px}
+.pasek.p2{border-top-right-radius:9px;border-bottom-right-radius:9px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:#475569;margin:8px 4px}
+.leg span{display:inline-flex;align-items:center;gap:4px}
+.leg i{display:inline-block;width:13px;height:13px;border:1px solid #cbd5e1;border-radius:3px}
+.blok{border-top:1px solid #e2e8f0;padding:6px 0}
+.blok:first-of-type{border-top:0}
+.blok .bn{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:13px;letter-spacing:.02em}
+.blok .bl{font-size:15px;overflow-wrap:anywhere}
+.wyd{display:inline-block;background:#ede9fe;color:#5b21b6;border-radius:8px;padding:3px 9px;font-weight:600;font-size:14px;margin:2px 4px 2px 0;overflow-wrap:anywhere}
+.suma-dnia{font-weight:800;font-size:16px;margin-top:6px}
+/* STATYSTYKI */
+.okresy{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.okresy .chip{min-height:44px;padding:6px 8px}
+.okrnag{display:flex;align-items:center;gap:8px;margin-top:8px}
+.okrnag .str{min-width:48px;min-height:44px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;font-size:22px;color:#0f172a}
+.okrnag .str:disabled{opacity:.35}
+#sEtyk{flex:1;text-align:center;font-weight:800;font-size:16px;min-width:0}
+.kafle4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kafle4 .kafel{background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.08);border-radius:14px}
+.plak{display:inline-block;border-radius:8px;padding:2px 10px;font-weight:800;font-size:16px}
+.plak.zysk{background:#dcfce7;color:#166534}.plak.uzup{background:#fef9c3;color:#854d0e}.plak.strata{background:#fee2e2;color:#991b1b}.plak.brak{background:#e2e8f0;color:#334155}
+.ostrz{background:#fef3c7;border-radius:10px;padding:10px;margin-bottom:12px;font-size:14px;color:#78350f}
+#wykTyg svg{width:100%;height:auto;display:block}
+.odn{border-top:1px solid #e2e8f0;padding:8px 0}
+.odn:first-of-type{border-top:0}
+.odn b{display:block;overflow-wrap:anywhere}
+.odn .sieci{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px;font-size:13px;color:#334155}
+.odn .sieci span b{display:inline;font-size:15px;color:#0f172a}
+.odn.ty{background:#eff6ff;border-radius:10px;padding:8px 10px;border-top:0;margin-bottom:6px}
+.vs{font-weight:800}
 </style>
 </head>
 <body>
@@ -92,7 +146,56 @@ nav button.on{color:#0f7a6d;box-shadow:inset 0 3px 0 #0f7a6d}
     <button type="button" class="btn" id="bZapisz" style="margin-top:12px">ZAPISZ</button>
   </section>
 
+  <section id="e-kal" class="ekran">
+    <div class="kalnag">
+      <button type="button" class="str" id="kPop" aria-label="poprzedni miesiąc">‹</button>
+      <div id="kTytul"></div>
+      <button type="button" class="str" id="kNast" aria-label="następny miesiąc">›</button>
+      <button type="button" class="dzis" id="kDzis">dziś</button>
+    </div>
+    <p id="kSuma"></p>
+    <div class="nazwy"><span>Pn</span><span>Wt</span><span>Śr</span><span>Cz</span><span>Pt</span><span>Sb</span><span>Nd</span></div>
+    <div id="kSiatka"></div>
+    <div class="leg" id="kLegenda"></div>
+    <div class="karta" id="kSzczegoly" style="margin:0 6px 12px"></div>
+  </section>
+
+  <section id="e-stat" class="ekran">
+    <div class="sumy" style="margin-bottom:12px">
+      <div class="kafel" style="background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.08);border-radius:14px"><b id="pDzis">0</b><span>dziś (g czystego alkoholu)</span></div>
+      <div class="kafel" style="background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.08);border-radius:14px"><b id="pTydz">0</b><span>ten tydzień pon-niedz (g czystego alkoholu)</span></div>
+    </div>
+    <div class="karta">
+      <h2>Okres</h2>
+      <div class="okresy" id="sOkresy"></div>
+      <div class="okrnag"><button type="button" class="str" id="sPop" aria-label="poprzedni okres">‹</button><div id="sEtyk"></div><button type="button" class="str" id="sNast" aria-label="następny okres">›</button></div>
+      <p class="mala" id="sSred" style="margin:8px 0 0"></p>
+    </div>
+    <div id="sBrak" class="ostrz" style="display:none"></div>
+    <div id="sMalo" class="ostrz" style="display:none"></div>
+    <div class="kafle4" id="sKafle"></div>
+    <div class="karta"><h2>Tygodnie (pon-niedz), g czystego alkoholu</h2>
+      <div id="wykTyg"></div>
+      <p class="pods" id="wTyg">Dotknij słupka, aby zobaczyć tydzień.</p>
+      <div class="leg" id="wLeg"></div>
+    </div>
+    <div class="karta"><h2>Ty na tle odniesień</h2>
+      <p class="mala" id="oMalo" style="display:none"></p>
+      <div id="oLista"></div>
+      <p class="mala">Odniesienia to średnie na głowę, orientacyjne. Informacja porównawcza, nie diagnoza.</p>
+    </div>
+  </section>
+
+  <section id="e-wiecej" class="ekran">
+    <div class="menu">
+      <button type="button" data-do="wyd">Dodaj wydarzenie<small>wyjazd, wyjście, impreza (także bez alkoholu)</small></button>
+      <button type="button" data-do="cof">Cofnij ostatni wpis<small>tylko wpis dodany na tym telefonie</small></button>
+      <button type="button" data-do="ust">Ustawienia<small>token, repozytorium, nazwa urządzenia</small></button>
+    </div>
+  </section>
+
   <section id="e-wyd" class="ekran">
+    <button type="button" class="wroc" data-do="wiecej">‹ WIĘCEJ</button>
     <div class="karta">
       <h2>Wydarzenie lub wyjazd</h2>
       <label for="eNazwa">Nazwa</label><input id="eNazwa" placeholder="np. wyjazd narciarski">
@@ -115,18 +218,16 @@ nav button.on{color:#0f7a6d;box-shadow:inset 0 3px 0 #0f7a6d}
     </div>
   </section>
 
-  <section id="e-pod" class="ekran">
-    <div class="karta"><h2>Podsumowanie</h2>
-      <div class="sumy"><div class="kafel"><b id="pDzis">0</b><span>dziś (g czystego alkoholu)</span></div>
-      <div class="kafel"><b id="pTydz">0</b><span>ten tydzień pon-niedz (g)</span></div></div></div>
-    <div class="karta"><h2>Ostatnie 7 dni</h2><table id="pLista"></table></div>
-    <div class="karta"><h2>Cofnij</h2>
+  <section id="e-cof" class="ekran">
+    <button type="button" class="wroc" data-do="wiecej">‹ WIĘCEJ</button>
+    <div class="karta"><h2>Cofnij ostatni wpis</h2>
       <p class="mala" id="cInfo"></p>
       <button type="button" class="btn red" id="bCofnij">COFNIJ OSTATNI WPIS</button>
       <p class="mala">Dotyczy tylko ostatniego wpisu dodanego na tym telefonie. Starsze wpisy edytujesz na komputerze.</p></div>
   </section>
 
   <section id="e-ust" class="ekran">
+    <button type="button" class="wroc" data-do="wiecej">‹ WIĘCEJ</button>
     <div class="karta"><h2>Synchronizacja</h2>
       <label for="uToken">Token GitHub (zostaje tylko w tym telefonie)</label>
       <input id="uToken" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_...">
@@ -141,22 +242,25 @@ nav button.on{color:#0f7a6d;box-shadow:inset 0 3px 0 #0f7a6d}
 <div id="toast"></div>
 <nav>
   <button type="button" data-e="wpis" class="on">WPIS</button>
-  <button type="button" data-e="wyd">WYDARZENIE</button>
-  <button type="button" data-e="pod">PODSUMOWANIE</button>
-  <button type="button" data-e="ust">USTAWIENIA</button>
+  <button type="button" data-e="kal">KALENDARZ</button>
+  <button type="button" data-e="stat">STATYSTYKI</button>
+  <button type="button" data-e="wiecej">WIĘCEJ</button>
 </nav>
+<script src="logika.js"></script>
 <script>
 (function () {
 'use strict';
+if (!self.ALKOL) { document.body.insertAdjacentHTML('afterbegin', '<p style="padding:16px;color:#7f1d1d">Brakuje pliku logika.js. Otwórz aplikację przy włączonej sieci.</p>'); return; }
+const L = self.ALKOL;
 // ====== stałe ======
 const SCHEMAT = 1;                        // wersja_schematu zdarzeń i plików; nowsza w slowniki.json => „Zaktualizuj aplikację”
-const GESTOSC = 0.789;
+const WERSJA_APLIKACJI = 3;
 const PORY = ['dopołudnie', 'popołudnie', 'wieczór'];
 const PORY_ET = { 'dopołudnie': 'Rano', 'popołudnie': 'Popołudnie', 'wieczór': 'Wieczór' };
-const KAT_DOM = 'Dom na co dzień';
-const KLUCZ = 'alko-v1', API = 'https://api.github.com';
+const KLUCZ = 'alko-v1', API = 'https://api.github.com';        // klucz pamięci bez zmian: token, kolejka i niewysłane wpisy przetrwają aktualizację
 const REPO_DOMYSLNE = 'arkadiuszpichur-maker/alko-dane';
-const DNI_SK = ['pn', 'wt', 'śr', 'cz', 'pt', 'sb', 'nd'];
+const ODSTEP_POBRANIA_MS = 60000;                              // minimalny odstęp automatycznego pobrania stanu z komputera
+const { gramy, pl, plDzien, plKrotka, plPelna, plus, roznica } = L;
 
 // ====== stan lokalny (localStorage; token tylko tutaj) ======
 function nowyStan() {
@@ -166,31 +270,23 @@ function nowyStan() {
 let S = nowyStan();
 try { const j = localStorage.getItem(KLUCZ); if (j) S = Object.assign(nowyStan(), JSON.parse(j)); } catch (e) { /* pusty stan */ }
 S.konfig = Object.assign(nowyStan().konfig, S.konfig || {});
-function zapisz() { try { localStorage.setItem(KLUCZ, JSON.stringify(S)); } catch (e) { /* brak miejsca */ } }
-
-// ====== daty i obliczenia ======
-const dwa = n => String(n).padStart(2, '0');
-const iso = d => `${d.getFullYear()}-${dwa(d.getMonth() + 1)}-${dwa(d.getDate())}`;
-const zIso = s => { const [r, m, d] = s.split('-').map(Number); return new Date(r, m - 1, d); };
-const dzisIso = () => iso(new Date());
-const plus = (s, n) => { const d = zIso(s); d.setDate(d.getDate() + n); return iso(d); };
-const roznica = (a, b) => Math.round((zIso(b) - zIso(a)) / 86400000);
-const pn = s => { const d = zIso(s); return plus(s, -((d.getDay() + 6) % 7)); };          // poniedziałek tygodnia (pon-niedz)
-const plPelna = s => { const d = zIso(s); return `${dwa(d.getDate())}.${dwa(d.getMonth() + 1)}.${d.getFullYear()} (${DNI_SK[(d.getDay() + 6) % 7]})`; };
-const plKrotka = s => { const d = zIso(s); return `${dwa(d.getDate())}.${dwa(d.getMonth() + 1)}`; };
-function gramy(ilosc, ml, proc) { return Math.round(Number(ilosc) * Number(ml) * Number(proc) / 100 * GESTOSC * 100) / 100; }
-const pl = (x, n = 1) => (Math.round(x * 10 ** n) / 10 ** n).toFixed(n).replace('.', ',');
+let cacheDane = null;
+function zapisz() { cacheDane = null; try { localStorage.setItem(KLUCZ, JSON.stringify(S)); } catch (e) { /* brak miejsca */ } }
+let dzisTest = null;
+const dzis = () => dzisTest || L.dzisLokalnie();
 function uuid() {
   if (self.crypto && crypto.randomUUID) return crypto.randomUUID();
   return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
 }
+const $ = id => document.getElementById(id);
+const esc = s => String(s === null || s === undefined ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // ====== zakres dat wydarzenia: wzorzec z ALKO-PC6 (Od, Do, liczba dni, przyciski do przodu) ======
 function zakresZDo(od, do_) { if (!do_ || do_ < od) do_ = od; return { od, do: do_, n: roznica(od, do_) + 1 }; }
 function zakresOdDni(od, n) { n = Math.max(1, parseInt(n) || 1); return { od, do: plus(od, n - 1), n }; }
 function zakresSzybki(od, rodzaj) {
   if (rodzaj === 'Weekend') {
-    const w = (zIso(od).getDay() + 6) % 7;
+    const w = L.dow(od);
     if (w === 6) return { od, do: od, n: 1 };
     const o = w === 5 ? od : plus(od, 5 - w);
     return { od: o, do: plus(o, 1), n: 2 };
@@ -199,59 +295,36 @@ function zakresSzybki(od, rodzaj) {
   return zakresOdDni(od, przod + 1);
 }
 function przesunDo(od, do_, rodzaj) {
-  const d = zIso(do_);
+  const y = Number(do_.slice(0, 4)), m = Number(do_.slice(5, 7)), d = Number(do_.slice(8, 10));
   if (rodzaj === '−7 d') do_ = plus(do_, -7);
   else if (rodzaj === '+7 d') do_ = plus(do_, 7);
   else if (rodzaj === '+1 mies.') {
-    const r = d.getFullYear() + (d.getMonth() === 11 ? 1 : 0), m = (d.getMonth() + 1) % 12;
-    const dl = new Date(r, m + 1, 0).getDate();
-    do_ = iso(new Date(r, m, Math.min(d.getDate(), dl)));
+    const r = y + (m === 12 ? 1 : 0), mm = m % 12 + 1;
+    do_ = `${r}-${String(mm).padStart(2, '0')}-${String(Math.min(d, L.dniMiesiaca(r, mm))).padStart(2, '0')}`;
   }
   return zakresZDo(od, do_);
 }
 function opisZakresu(od, do_) { const z = zakresZDo(od, do_); return `${plPelna(z.od)} - ${plPelna(z.do)}, ${z.n} ${z.n === 1 ? 'dzień' : 'dni'}`; }
 
-// ====== dane: słowniki + snapshot + lokalne zdarzenia ======
+// ====== dane: jedna wspólna funkcja dla WPISU, kalendarza, statystyk i podsumowania ======
 const slow = () => S.slowniki || { napoje: [], miejsca: [], kategorie: [], wydarzenia: [], ustawienia: {} };
-function kategoriaDom(id) { const k = slow().kategorie.find(x => x.id === id); return !!k && (k.nazwa || '').toLowerCase() === KAT_DOM.toLowerCase(); }
-// UUID zdarzeń z telefonu, które PC już rozpatrzył (snapshot.przetworzone): dla nich liczy się wyłącznie stan z PC.
-const przetw = () => new Set((S.snapshot && S.snapshot.przetworzone) || []);
-// Cofnięcia wysłane, ale jeszcze nieprzetworzone przez PC (+ stare, sprzed wersji alko-v2, do pierwszego snapshotu z PC).
-function cofnieteIds() {
-  const p = przetw(), c = new Set(S.cofniete || []);
-  for (const zd of Object.keys(S.cofnieteEv || {})) if (!p.has(zd)) for (const i of S.cofnieteEv[zd]) c.add(i);
-  return c;
-}
-function wydarzenia() {
-  const w = slow().wydarzenia.slice(), p = przetw();
-  for (const e of S.lokalne) if (e.typ === 'wydarzenie_dodane' && !p.has(e.id) && !w.some(x => x.id === e.id)) {
-    w.push({ id: e.id, nazwa: e.nazwa, kategoria_id: e.kategoria_id, miejsce_id: e.miejsce_id, data_od: e.data_od, data_do: e.data_do, pora: e.pora || null });
-  }
-  return w;
-}
+function dane() { return cacheDane || (cacheDane = L.zlozDane(S)); }
+const wydarzenia = () => dane().wydarzenia;
+const wpisy = () => dane().wpisy;
 const jednodn = e => !e.data_do || e.data_do === e.data_od;
 function pasujace(d, pora) {                              // jak alko._pasujace: wielodniowe zawsze, jednodniowe gdy pora pasuje
   const wyn = [];
   for (const e of wydarzenia()) {
-    if (!e.data_od || e.data_od > d || (e.data_do || e.data_od) < d || kategoriaDom(e.kategoria_id)) continue;
+    if (!e.data_od || e.data_od > d || (e.data_do || e.data_od) < d || e.domowa) continue;
     if (jednodn(e) && e.pora && pora && e.pora !== pora) continue;
     wyn.push([roznica(e.data_od, e.data_do || e.data_od), e.data_od, e.nazwa, e]);
   }
   return wyn.sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0) || (a[2] < b[2] ? -1 : 1)).map(x => x[3]);
 }
-function wpisy() {                                        // snapshot ∪ lokalne (po UUID), bez cofniętych
-  const m = new Map();
-  for (const w of ((S.snapshot && S.snapshot.wpisy) || [])) m.set(w.id, { id: w.id, data: w.data, pora: w.pora, napoj_id: w.napoj_id, nazwa: w.nazwa, ilosc: w.ilosc, ml: w.ml, procent: w.procent, okazja_id: w.okazja_id, gramy: gramy(w.ilosc, w.ml, w.procent) });
-  const p = przetw();
-  for (const e of S.lokalne) if (e.typ === 'wpis_dodany' && !p.has(e.id)) for (const l of e.linie) if (!m.has(l.id)) m.set(l.id, { id: l.id, data: e.data, pora: e.pora, napoj_id: l.napoj_id, nazwa: l.opis, ilosc: l.ilosc, ml: l.ml, procent: l.procent, okazja_id: e.kontekst === 'dom' ? null : e.kontekst, gramy: gramy(l.ilosc, l.ml, l.procent) });
-  const c = cofnieteIds();
-  return [...m.values()].filter(w => !c.has(w.id));
-}
-const sumaDnia = d => wpisy().filter(w => w.data === d).reduce((a, w) => a + w.gramy, 0);
+const sumaDnia = d => L.sumaDnia(dane(), d);
 
 // ====== ekran WPIS ======
 const W = { pora: 'wieczór', kontekst: null, ilosci: {}, inne: [] };       // kontekst: null = automat (pierwsze pasujące), 'dom' albo id wydarzenia
-const $ = id => document.getElementById(id);
 
 function ostatnioUzyte() {
   const wyn = []; const widz = new Set();
@@ -272,37 +345,37 @@ function rysujNapoje() {
   const N = slow().napoje, ost = ostatnioUzyte();
   const ul = N.filter(n => n.ulubiony), os = ost.map(id => N.find(n => n.id === id)).filter(n => n && !n.ulubiony);
   const gl = new Set([...ul, ...os].map(n => n.id));
-  const L = $('wLista'); L.innerHTML = '';
-  [...ul, ...os].forEach(n => L.appendChild(napojWiersz(n)));
-  if (!gl.size) L.innerHTML = '<p class="mala">Brak ulubionych napojów. Wybierz z katalogu albo dodaj inny napój.</p>';
+  const Lst = $('wLista'); Lst.innerHTML = '';
+  [...ul, ...os].forEach(n => Lst.appendChild(napojWiersz(n)));
+  if (!gl.size) Lst.innerHTML = '<p class="mala">Brak ulubionych napojów. Wybierz z katalogu albo dodaj inny napój.</p>';
   const K = $('wKatLista'); K.innerHTML = '';
   N.filter(n => !gl.has(n.id)).forEach(n => K.appendChild(napojWiersz(n)));
   $('wKatalog').style.display = K.children.length ? '' : 'none';
   rysujInne();
 }
 function rysujInne() {
-  const E = $('wInneLinie'); E.innerHTML = '';
+  const E_ = $('wInneLinie'); E_.innerHTML = '';
   W.inne.forEach((l, i) => {
     const el = document.createElement('div'); el.className = 'nap';
     el.innerHTML = '<div class="nz"><b></b><small></small></div><button type="button" class="chip" style="flex:0 0 auto">Usuń</button>';
     el.querySelector('b').textContent = `${pl(l.ilosc, 0)} × ${l.opis}`;
     el.querySelector('small').textContent = `${pl(l.ml, 0)} ml · ${pl(l.procent, 1)}% · ${pl(gramy(l.ilosc, l.ml, l.procent))} g`;
     el.querySelector('button').onclick = () => { W.inne.splice(i, 1); rysujInne(); przelicz(); };
-    E.appendChild(el);
+    E_.appendChild(el);
   });
 }
 function linieWpisu() {
-  const L = [];
-  for (const n of slow().napoje) { const q = W.ilosci[n.id] || 0; if (q > 0) L.push({ id: uuid(), napoj_id: n.id, opis: n.nazwa, ilosc: q, ml: n.ml, procent: n.procent }); }
-  for (const l of W.inne) L.push({ id: uuid(), napoj_id: null, opis: l.opis, ilosc: l.ilosc, ml: l.ml, procent: l.procent });
-  return L;
+  const Ln = [];
+  for (const n of slow().napoje) { const q = W.ilosci[n.id] || 0; if (q > 0) Ln.push({ id: uuid(), napoj_id: n.id, opis: n.nazwa, ilosc: q, ml: n.ml, procent: n.procent }); }
+  for (const l of W.inne) Ln.push({ id: uuid(), napoj_id: null, opis: l.opis, ilosc: l.ilosc, ml: l.ml, procent: l.procent });
+  return Ln;
 }
 function przelicz() {
   const g = linieWpisu().reduce((a, l) => a + gramy(l.ilosc, l.ml, l.procent), 0);
   $('wRazem').textContent = `Razem: ${pl(g)} g czystego alkoholu`;
 }
 function rysujKontekst(zmienData) {
-  const d = $('wData').value || dzisIso();
+  const d = $('wData').value || dzis();
   const P = pasujace(d, W.pora);
   if (zmienData || (W.kontekst && W.kontekst !== 'dom' && !P.some(e => e.id === W.kontekst) && !wydarzenia().some(e => e.id === W.kontekst))) W.kontekst = null;
   if (W.kontekst === null) W.kontekst = P.length ? P[0].id : 'dom';
@@ -311,7 +384,7 @@ function rysujKontekst(zmienData) {
   P.forEach(e => dodaj(e.id, e.nazwa));
   dodaj('dom', 'W domu');
   const S2 = $('wInne'); S2.innerHTML = '<option value="">(wybierz)</option>';
-  for (const e of wydarzenia().filter(e => !kategoriaDom(e.kategoria_id) && !P.some(p => p.id === e.id)).sort((a, b) => (a.data_od < b.data_od ? 1 : -1)).slice(0, 40)) {
+  for (const e of wydarzenia().filter(e => !e.domowa && !P.some(p => p.id === e.id)).sort((a, b) => (a.data_od < b.data_od ? 1 : -1)).slice(0, 40)) {
     const o = document.createElement('option'); o.value = e.id; o.textContent = `${e.nazwa} (${plKrotka(e.data_od)}${jednodn(e) ? '' : '-' + plKrotka(e.data_do)})`; S2.appendChild(o);
   }
   if (W.kontekst !== 'dom' && !P.some(e => e.id === W.kontekst)) S2.value = W.kontekst;
@@ -321,7 +394,7 @@ function rysujPory() {
   PORY.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (W.pora === p ? ' wyb' : ''); b.textContent = PORY_ET[p]; b.onclick = () => { W.pora = p; W.kontekst = null; rysujPory(); rysujKontekst(false); }; B.appendChild(b); });
 }
 function jakOstatnio() {
-  const d = $('wData').value || dzisIso();
+  const d = $('wData').value || dzis();
   const W2 = wpisy().filter(w => w.pora === W.pora && w.data < d);
   if (!W2.length) { toast('Brak wcześniejszego wpisu z tej pory.'); return; }
   const dm = W2.reduce((a, w) => (w.data > a ? w.data : a), '');
@@ -337,29 +410,31 @@ function zdarzenie(typ, reszta) { return Object.assign({ wersja_schematu: SCHEMA
 function dodajZdarzenie(e) { S.kolejka.push(e); if (e.typ !== 'wpis_cofniety') S.lokalne.push(e); zapisz(); odswiezStan(); planujWysylke(); }
 function zapiszWpis() {
   if (zablokowany()) { toast('Zaktualizuj aplikację.'); return null; }
-  const L = linieWpisu();
-  if (!L.length) { toast('Dodaj co najmniej jeden napój.'); return null; }
-  const d = $('wData').value || dzisIso();
-  const e = zdarzenie('wpis_dodany', { data: d, pora: W.pora, kontekst: W.kontekst || 'dom', linie: L });
+  const Ln = linieWpisu();
+  if (!Ln.length) { toast('Dodaj co najmniej jeden napój.'); return null; }
+  const d = $('wData').value || dzis();
+  const e = zdarzenie('wpis_dodany', { data: d, pora: W.pora, kontekst: W.kontekst || 'dom', linie: Ln });
   dodajZdarzenie(e);
-  const g = L.reduce((a, l) => a + gramy(l.ilosc, l.ml, l.procent), 0);
+  const g = Ln.reduce((a, l) => a + gramy(l.ilosc, l.ml, l.procent), 0);
   W.ilosci = {}; W.inne = [];
-  rysujNapoje(); przelicz(); rysujPodsumowanie();
+  rysujNapoje(); przelicz(); odswiezDane();
   toast(`Zapisano: ${pl(g)} g czystego alkoholu`);
   return e;
 }
 
-// ====== ekran WYDARZENIE ======
-const E = { od: dzisIso(), do: dzisIso() };
+// ====== ekran WYDARZENIE (w menu WIĘCEJ) ======
+const E = { od: dzis(), do: dzis() };
 const SZYBKIE = ['1 dzień', 'Weekend', '7 dni', '14 dni'], PRZESUN = ['−7 d', '+7 d', '+1 mies.'];
 function ustawZakres(z) { E.od = z.od; E.do = z.do; $('eOd').value = z.od; $('eDo').value = z.do; $('eN').value = z.n; $('eOpis').textContent = opisZakresu(z.od, z.do); $('ePoraBlok').style.display = z.n === 1 ? '' : 'none'; }
 function przyciski(id, lista, fun) { const B = $(id); B.innerHTML = ''; lista.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = t; b.onclick = () => fun(t); B.appendChild(b); }); }
 function rysujWydarzenie() {
   const s = slow();
-  const kat = $('eKat'); kat.innerHTML = '';
+  const kat = $('eKat'), kw = kat.value; kat.innerHTML = '';
   s.kategorie.forEach(k => { const o = document.createElement('option'); o.value = k.id; o.textContent = k.nazwa; kat.appendChild(o); });
-  const m = $('eMiejsce'); m.innerHTML = '<option value="">(domyślne dla kategorii)</option>';
+  if (kw) kat.value = kw;
+  const m = $('eMiejsce'), mw = m.value; m.innerHTML = '<option value="">(domyślne dla kategorii)</option>';
   s.miejsca.forEach(x => { const o = document.createElement('option'); o.value = x.id; o.textContent = x.nazwa; m.appendChild(o); });
+  if (mw) m.value = mw;
   const p = $('ePora'); p.innerHTML = '';
   [['wieczór', 'Wieczór'], ['dopołudnie', 'Rano'], ['popołudnie', 'Popołudnie'], ['', 'Cały dzień']].forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; p.appendChild(o); });
   przyciski('eSzybkie', SZYBKIE, t => ustawZakres(zakresSzybki(E.od, t)));
@@ -375,25 +450,202 @@ function dodajWydarzenie() {
   dodajZdarzenie(e);
   $('eNazwa').value = '';
   toast(`Dodano: ${nazwa}, ${opisZakresu(z.od, z.do)}`);
-  rysujKontekst(false); rysujPodsumowanie();
+  rysujKontekst(false); odswiezDane();
   return e;
 }
 
-// ====== PODSUMOWANIE i cofanie ======
-function rysujPodsumowanie() {
-  const d = dzisIso(), pon = pn(d);
-  const W7 = wpisy();
-  $('pDzis').textContent = pl(sumaDnia(d));
-  $('pTydz').textContent = pl(W7.filter(w => w.data >= pon && w.data <= d).reduce((a, w) => a + w.gramy, 0));
-  const T = $('pLista'); T.innerHTML = '';
-  for (let i = 0; i < 7; i++) {
-    const x = plus(d, -i), nz = wydarzenia().filter(e => e.data_od <= x && (e.data_do || e.data_od) >= x && !kategoriaDom(e.kategoria_id)).map(e => e.nazwa);
-    const tr = document.createElement('tr');
-    tr.innerHTML = '<td></td><td class="g"></td>';
-    tr.children[0].textContent = plPelna(x) + (nz.length ? ' · ' + nz.join(', ') : '');
-    tr.children[1].textContent = pl(sumaDnia(x)) + ' g';
-    T.appendChild(tr);
+// ====== KALENDARZ ======
+const K = { rok: 0, mies: 0, wyb: '' };
+const nazwaMiesiaca = m => L.MIESIACE[m - 1][0].toUpperCase() + L.MIESIACE[m - 1].slice(1);
+function ustawMiesiac(rok, mies, wyb) {
+  K.rok = rok; K.mies = mies;
+  const d = dzis(), dm = L.miesiacOd(d);
+  K.wyb = wyb || ((dm.rok === rok && dm.mies === mies) ? d : L.pierwszyMiesiaca(rok, mies));
+}
+function przesunMiesiac(n) {
+  let m = K.mies + n, r = K.rok;
+  while (m < 1) { m += 12; r--; }
+  while (m > 12) { m -= 12; r++; }
+  ustawMiesiac(r, m); rysujKalendarz();
+}
+function kolorDnia(g, skala) {
+  if (!g || g <= 0) return { tlo: '#ffffff', tekst: '#0f172a', kol: false };
+  if (!skala) return { tlo: '#64748b', tekst: '#ffffff', kol: true };       // bez skali z komputera: neutralnie
+  const s = Math.min(L.stopien(g, skala.progi_g), skala.kolory.length - 1);
+  return { tlo: skala.kolory[s], tekst: '#ffffff', kol: s > 0 };
+}
+function etykietaDnia(d, pierwszySiatki) {
+  const dm = Number(d.slice(8, 10));
+  const wMies = Number(d.slice(5, 7));
+  if (dm === 1 || (d === pierwszySiatki && (Number(d.slice(0, 4)) !== K.rok || wMies !== K.mies))) return `${dm} ${L.SKROTY_MIESIECY[wMies - 1]}`;
+  return String(dm);
+}
+function rysujKalendarz() {
+  const D = dane(), skala = (D.ustawienia || {}).kalendarz || null, dz = dzis();
+  const kal = L.kalendarz(D, K.rok, K.mies);
+  $('kTytul').textContent = `${nazwaMiesiaca(K.mies)} ${K.rok}`;
+  const sm = L.sumaMiesiaca(D, K.rok, K.mies);
+  $('kSuma').textContent = `Suma miesiąca: ${pl(sm.gramy, 0)} g czystego alkoholu, dni z piciem: ${sm.dni_z_piciem}`;
+  const cont = $('kSiatka'); cont.innerHTML = '';
+  const pierwszy = kal.tygodnie[0][0];
+  const jedn = D.wydarzenia.filter(e => !e.domowa && e.data_od && jednodn(e));
+  for (const tyg of kal.tygodnie) {
+    const w = document.createElement('div'); w.className = 'tyg';
+    const paskiT = kal.paski.filter(p => p.od <= tyg[6] && p.do >= tyg[0]);
+    const pasy = paskiT.length ? Math.max(...paskiT.map(p => p.pas)) + 1 : 0;
+    if (pasy) w.style.gridTemplateRows = `auto repeat(${pasy}, 17px)`;
+    tyg.forEach((d, i) => {
+      const dd = kal.dni[d], g = dd ? dd.gramy : 0, kl = kolorDnia(g, skala);
+      const ev = jedn.filter(e => e.data_od === d);
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.d = d;
+      b.className = 'dz' + (kl.kol ? ' kol' : '') + (d === dz ? ' dzis' : '') + (d === K.wyb ? ' wyb' : '') + ((Number(d.slice(5, 7)) !== K.mies || Number(d.slice(0, 4)) !== K.rok) ? ' inny' : '');
+      b.style.gridColumn = String(i + 1); b.style.background = kl.tlo; b.style.color = kl.tekst;
+      b.setAttribute('aria-label', plPelna(d) + (g > 0 ? `, ${pl(g, 0)} g czystego alkoholu` : '') + (ev.length ? ', wydarzenie: ' + ev.map(e => e.nazwa).join(', ') : ''));
+      b.innerHTML = `<span class="nr">${esc(etykietaDnia(d, pierwszy))}</span>` + (g > 0 ? `<span class="gr">${pl(g, 0)} g</span>` : '<span class="gr"></span>')
+        + (ev.length ? `<span class="zn">${ev.slice(0, 3).map(() => '<i></i>').join('')}</span>` : '');
+      b.onclick = () => { K.wyb = d; rysujKalendarz(); const s = $('kSzczegoly'); if (s.scrollIntoView) s.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+      w.appendChild(b);
+    });
+    for (const p of paskiT) {
+      const a = p.od > tyg[0] ? p.od : tyg[0], z = p.do < tyg[6] ? p.do : tyg[6];
+      const c1 = roznica(tyg[0], a) + 1, c2 = roznica(tyg[0], z) + 2;
+      const el = document.createElement('div');
+      el.className = 'pasek' + (a === p.od_pelne ? ' p1' : '') + (z === p.do_pelne ? ' p2' : '');
+      el.style.gridColumn = `${c1} / ${c2}`; el.style.gridRow = String(p.pas + 2); el.style.background = p.kolor;
+      el.title = p.nazwa; el.setAttribute('aria-label', `${p.nazwa}, ${plDzien(p.od_pelne)} - ${plDzien(p.do_pelne)}`);
+      const sp = document.createElement('span'); sp.textContent = (a === p.od_pelne || a === tyg[0]) ? p.nazwa : '';
+      el.appendChild(sp); w.appendChild(el);
+    }
+    cont.appendChild(w);
   }
+  dopasujPaski();
+  const leg = $('kLegenda');
+  leg.innerHTML = (skala ? skala.kolory.map((k, i) => `<span><i style="background:${esc(k)}"></i>${esc(skala.etykiety[i] || '')}</span>`).join('')
+    : '<span>Kolory dni pojawią się po zsynchronizowaniu danych z komputerem.</span>')
+    + '<span><i style="background:#0f7a6d"></i>pasek: wydarzenie wielodniowe</span><span><i style="background:#7c3aed"></i>fioletowy znacznik: wydarzenie jednodniowe</span>';
+  rysujSzczegoly(D, kal);
+}
+function dopasujPaski() {                                          // nazwa, która się nie mieści, znika (zostaje sam pasek)
+  document.querySelectorAll('#kSiatka .pasek').forEach(el => {
+    const sp = el.firstChild;
+    sp.style.visibility = 'visible';
+    if (el.clientWidth && sp.scrollWidth > el.clientWidth - 8) sp.style.visibility = 'hidden';
+  });
+}
+function rysujSzczegoly(D, kal) {
+  const d = K.wyb, sz = L.szczegolyDnia(D, d, kal), card = $('kSzczegoly'), u = D.ustawienia || {}, dz = dzis();
+  let h = `<h2>${esc(plPelna(d))}</h2>`;
+  if (sz.wydarzenia.length) {
+    h += '<div>' + sz.wydarzenia.map(e => `<span class="wyd">${esc(e.nazwa)} <small>${e.jednodniowe ? esc(plDzien(e.od) + (e.pora ? ', ' + (PORY_ET[e.pora] || '').toLowerCase() : '')) : esc(plDzien(e.od) + ' - ' + plDzien(e.do))}</small></span>`).join('') + '</div>';
+  }
+  if (sz.bloki.length) {
+    h += sz.bloki.map(b => `<div class="blok"><div class="bn"><span>${esc(b.etykieta)}${b.miejsce ? ' · ' + esc(b.miejsce) : ''}</span><span>${pl(b.gramy, 0)} g</span></div>`
+      + b.napoje.map(n => `<div class="bl">${esc(L.iloscTxt(n[1]))} × ${esc(n[0])} (${pl(n[2], 0)} ml)</div>`).join('') + '</div>').join('');
+    h += `<div class="suma-dnia">${pl(sz.gramy, 0)} g czystego alkoholu</div>`;
+  } else if (u.data_startu && d < u.data_startu) {
+    h += `<p class="mala">Ten dzień jest przed rozpoczęciem śledzenia (${esc(plDzien(u.data_startu))}).</p>`;
+  } else if (d > dz) {
+    h += '<p class="mala">Ten dzień jeszcze się nie odbył.</p>';
+  } else {
+    h += '<p class="mala">Dzień bez alkoholu.</p>';
+  }
+  h += d > dz ? '<button type="button" class="btn sec" id="kDodaj" style="margin-top:10px">DODAJ WYDARZENIE</button>'
+              : '<button type="button" class="btn" id="kDodaj" style="margin-top:10px">DODAJ WPIS W TYM DNIU</button>';
+  card.innerHTML = h;
+  $('kDodaj').onclick = () => (d > dz ? otworzWydarzenie(d) : otworzWpis(d));
+}
+function otworzWpis(d) {
+  $('wData').value = d; W.kontekst = null; rysujKontekst(true); ekran('wpis');
+}
+function otworzWydarzenie(d) { ustawZakres(zakresZDo(d, d)); ekran('wyd'); }
+
+// ====== STATYSTYKI (odpowiednik PRZEGLĄDU z komputera) ======
+const ST = { rodzaj: 'Ostatnie 4 tygodnie', kotwica: null };
+const KOL_POZIOMU = { 'bez alkoholu': 'zysk', 'niskie ryzyko': 'zysk', 'ryzykowne': 'uzup', 'wysokie': 'strata', 'bardzo wysokie': 'strata', 'brak danych': 'brak' };
+const procZnak = x => (x === null || x === undefined || Number.isNaN(x)) ? '-' : (x > 0 ? '+' : '') + pl(x * 100, 0) + '%';
+const dniTxt = n => (n === 1 ? 'dniu' : 'dniach');
+function rysujStatystyki() {
+  const D = dane(), dz = dzis(), u = D.ustawienia || {};
+  $('pDzis').textContent = pl(L.sumaDnia(D, dz));
+  $('pTydz').textContent = pl(L.sumaTygodnia(D, dz));
+  const OK = $('sOkresy'); OK.innerHTML = '';
+  L.OKRESY.forEach(r => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (ST.rodzaj === r ? ' wyb' : ''); b.textContent = r; b.dataset.r = r; b.onclick = () => { ST.rodzaj = r; ST.kotwica = null; rysujStatystyki(); }; OK.appendChild(b); });
+  const brak = L.brakUstawien(u);
+  $('sBrak').style.display = brak ? 'block' : 'none';
+  if (brak) {
+    $('sBrak').textContent = 'Komputer nie przekazał jeszcze progów i odniesień. Włącz sieć i zsynchronizuj po tym, jak komputer opublikuje dane (Publikuj na telefon).';
+    for (const id of ['sMalo']) $(id).style.display = 'none';
+    $('sKafle').innerHTML = ''; $('wykTyg').innerHTML = ''; $('oLista').innerHTML = ''; $('wLeg').innerHTML = ''; $('sEtyk').textContent = '';
+    $('sSred').textContent = ''; $('sPop').disabled = $('sNast').disabled = true;
+    return;
+  }
+  const P = L.przeglad(D, ST.rodzaj, ST.kotwica, dz), s = P.stat, okr = P.okres;
+  $('sEtyk').textContent = okr.etykieta;
+  const pop = L.okresSasiedni(okr, -1, dz), nast = L.okresSasiedni(okr, 1, dz), bez = ST.rodzaj === 'Ostatnie 4 tygodnie';
+  $('sPop').style.visibility = $('sNast').style.visibility = bez ? 'hidden' : 'visible';
+  $('sPop').disabled = false; $('sNast').disabled = !nast;
+  $('sPop').onclick = () => { ST.kotwica = pop; rysujStatystyki(); };
+  $('sNast').onclick = () => { if (nast) { ST.kotwica = nast; rysujStatystyki(); } };
+  $('sSred').textContent = `Średnia: dni kalendarzowe ${plDzien(s.od)} - ${plDzien(s.do)} (${s.dni} ${s.dni === 1 ? 'dzień' : 'dni'}, razem z dniami bez alkoholu).`;
+  const malo = `Za mało danych do porównania (${s.dni} ${s.dni === 1 ? 'dzień' : 'dni'}). Pełne porównanie od ${u.min_dni_porownania} dni.`;
+  $('sMalo').style.display = s.za_malo_danych ? 'block' : 'none'; $('sMalo').textContent = malo;
+  const p = u.progi, pozTxt = s.poziom.charAt(0).toUpperCase() + s.poziom.slice(1);
+  $('sKafle').innerHTML =
+    `<div class="kafel"><div class="et">Średnio dziennie</div><b>${s.g_dzien === null ? '-' : pl(s.g_dzien, 1) + ' g'}</b>`
+    + `<span>${s.g_tydzien === null ? '-' : pl(s.g_tydzien, 0)} g na tydzień, ${s.g_miesiac === null ? '-' : pl(s.g_miesiac, 0)} g na miesiąc (g czystego alkoholu)</span>`
+    + `<span style="margin-top:4px">Faktycznie w okresie: ${pl(s.gramy, 1)} g w ${s.dni} ${dniTxt(s.dni)}</span></div>`
+    + `<div class="kafel"><div class="et">Poziom wg WHO</div><b><span class="plak ${KOL_POZIOMU[s.poziom] || 'brak'}">${esc(pozTxt)}</span></b>`
+    + `<span>średnio dziennie; niskie do ${pl(p.niskie_g, 0)} g, ryzykowne do ${pl(p.ryzykowne_g, 0)} g, wysokie do ${pl(p.wysokie_g, 0)} g</span></div>`
+    + `<div class="kafel"><div class="et">Dni bez alkoholu</div><b>${s.dni_bez} z ${s.dni_okres}</b><span>zalecenie: co najmniej 2 dni w tygodniu</span></div>`
+    + `<div class="kafel"><div class="et">Dni z dużą dawką</div><b>${s.dni_ge_epizod} · ${s.dni_ge_niskie}</b>`
+    + `<span>dni z co najmniej ${pl(s.prog_epizod, 0)} g · z co najmniej ${pl(s.prog_niskie, 0)} g czystego alkoholu</span></div>`;
+  rysujWykresTygodni(P, D);
+  rysujOdniesienia(P, s);
+}
+function rysujWykresTygodni(P, D) {
+  const u = D.ustawienia, tyg = P.tygodnie, okr = P.okres, refs = D.referencje.filter(r => r.g_tydzien !== null && r.g_tydzien !== undefined);
+  const [p1, p2, p3] = u.pasma_tygodniowe;
+  const ymax = Math.max(u.skala_tygodniowa_max || 450, Math.max(0, ...tyg.map(t => t.gramy)) * 1.08);
+  const Wd = 340, Ht = 210, ml = 34, mr = 6, mt = 8, mb = 24, pw = Wd - ml - mr, ph = Ht - mt - mb;
+  const y = v => mt + ph * (1 - Math.min(v, ymax) / ymax);
+  const slot = pw / tyg.length, bw = slot * 0.62;
+  let svg = `<svg viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="Wykres 12 tygodni, g czystego alkoholu na tydzień">`;
+  [[0, p1, '#dcfce7'], [p1, p2, '#fef9c3'], [p2, p3, '#fee2e2']].forEach(([a, b, k]) => { if (a < ymax) svg += `<rect x="${ml}" y="${y(Math.min(b, ymax))}" width="${pw}" height="${y(a) - y(Math.min(b, ymax))}" fill="${k}"/>`; });
+  for (let t = 0; t <= ymax; t += 140) svg += `<line x1="${ml}" x2="${ml + pw}" y1="${y(t)}" y2="${y(t)}" stroke="#cbd5e1" stroke-width=".6"/><text x="${ml - 4}" y="${y(t) + 3}" font-size="9" text-anchor="end" fill="#475569">${t}</text>`;
+  tyg.forEach((t, i) => {
+    const x = ml + i * slot + (slot - bw) / 2, w = t.od <= okr.do && t.do >= okr.od, h = y(0) - y(t.gramy);
+    svg += `<rect class="slupek" data-i="${i}" x="${x}" y="${y(t.gramy)}" width="${bw}" height="${Math.max(h, 0)}" fill="${w ? '#1e40af' : '#93c5fd'}"/>`;
+    if (i % 2 === 0 || tyg.length < 7) svg += `<text x="${ml + i * slot + slot / 2}" y="${Ht - 8}" font-size="8.5" text-anchor="middle" fill="#475569">${plKrotka(t.od)}</text>`;
+  });
+  refs.forEach(r => {
+    const ostr = r.klucz === 'ostroznie_20g';
+    svg += `<line x1="${ml}" x2="${ml + pw}" y1="${y(r.g_tydzien)}" y2="${y(r.g_tydzien)}" stroke="${ostr ? '#2563eb' : '#94a3b8'}" stroke-width="${ostr ? 1.8 : 1}"${ostr ? ' stroke-dasharray="6 4"' : ''}/>`;
+  });
+  tyg.forEach((t, i) => { svg += `<rect class="hit" data-i="${i}" x="${ml + i * slot}" y="${mt}" width="${slot}" height="${ph}" fill="transparent"/>`; });
+  svg += '</svg>';
+  $('wykTyg').innerHTML = svg;
+  $('wTyg').textContent = 'Dotknij słupka, aby zobaczyć tydzień.';
+  $('wykTyg').querySelectorAll('.hit').forEach(el => el.onclick = () => {
+    const t = tyg[Number(el.dataset.i)];
+    $('wTyg').textContent = `Tydzień ${plKrotka(t.od)}-${plDzien(t.do)}: ${pl(t.gramy, 0)} g czystego alkoholu`;
+  });
+  const et = u.etykiety_odniesien || {};
+  $('wLeg').innerHTML = [['#dcfce7', `niskie ryzyko (do ${p1} g)`], ['#fef9c3', `ryzykowne (${p1 + 1}-${p2} g)`], ['#fee2e2', `wysokie (${p2 + 1}-${p3} g)`]]
+    .map(([k, n]) => `<span><i style="background:${k}"></i>${esc(n)}</span>`).join('')
+    + '<span><i style="background:#1e40af"></i>ciemne: wybrany okres</span>'
+    + refs.map(r => { const ostr = r.klucz === 'ostroznie_20g'; return `<span><i style="background:none;border:0;border-top:2px ${ostr ? 'dashed #2563eb' : 'solid #94a3b8'};height:0;margin-top:2px"></i>${esc(et[r.klucz] || r.nazwa)} ${pl(r.g_tydzien, 0)} g na tydzień</span>`; }).join('');
+}
+function rysujOdniesienia(P, s) {
+  $('oMalo').style.display = s.za_malo_danych ? 'block' : 'none';
+  $('oMalo').textContent = `Za mało danych do porównania (${s.dni} ${s.dni === 1 ? 'dzień' : 'dni'}), wartości orientacyjne.`;
+  $('oLista').innerHTML = P.odniesienia.map(w => `<div class="odn${w.ty ? ' ty' : ''}"><b>${esc(w.nazwa)}</b>`
+    + `<div class="sieci"><span><b>${w.g_dzien === null ? '-' : pl(w.g_dzien, 1)}</b> g/dzień</span><span><b>${w.g_tydzien === null ? '-' : pl(w.g_tydzien, 0)}</b> g/tydzień</span><span><b>${w.g_miesiac === null ? '-' : pl(w.g_miesiac, 0)}</b> g/miesiąc</span></div>`
+    + (w.ty ? '' : `<div style="margin-top:4px;font-size:13px">Ty vs: <span class="vs">${esc(procZnak(w.ty_vs))}</span></div>`) + '</div>').join('');
+}
+
+// ====== cofanie ======
+function rysujCofanie() {
   const o = ostatniWpisTelefonu();
   $('cInfo').textContent = o ? `Ostatni wpis z tego telefonu: ${plPelna(o.data)}, ${o.linie.map(l => `${pl(l.ilosc, 0)} × ${l.opis}`).join(', ')}.` : 'Na tym telefonie nie ma wpisu do cofnięcia.';
   $('bCofnij').disabled = !o;
@@ -401,8 +653,8 @@ function rysujPodsumowanie() {
 function ostatniWpisTelefonu() {
   // tylko wpis, którego któraś linia jest jeszcze widoczna (nie cofnięta i – dla przetworzonych – istniejąca na PC)
   const widoczne = new Set(wpisy().map(w => w.id));
-  const L = S.lokalne.filter(e => e.typ === 'wpis_dodany' && e.linie.some(l => widoczne.has(l.id)));
-  return L.length ? L[L.length - 1] : null;
+  const Lc = S.lokalne.filter(e => e.typ === 'wpis_dodany' && e.linie.some(l => widoczne.has(l.id)));
+  return Lc.length ? Lc[Lc.length - 1] : null;
 }
 function cofnij(bezPotwierdzenia) {
   const o = ostatniWpisTelefonu();
@@ -419,7 +671,7 @@ function cofnij(bezPotwierdzenia) {
     S.cofnieteEv[zc.id] = ids;
     S.kolejka.push(zc);
   }
-  zapisz(); odswiezStan(); rysujPodsumowanie(); planujWysylke();
+  zapisz(); odswiezStan(); odswiezDane(); planujWysylke();
   toast('Cofnięto wpis.');
   return true;
 }
@@ -437,7 +689,7 @@ function bladHttp(r, repo) {
 }
 const b64 = s => { const b = new TextEncoder().encode(s); let t = ''; for (let i = 0; i < b.length; i += 0x8000) t += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(t); };
 const nazwaPliku = e => `${e.czas.slice(0, 10)}_${e.czas.slice(11, 19).replace(/:/g, '')}_${e.id}.json`;
-let trwa = false, tWys = null, biezaca = null, ponow = false;
+let trwa = false, tWys = null, biezaca = null, ponow = false, wymuszone = false, ostPobranie = 0;     // ostPobranie tylko w pamięci: start aplikacji zawsze pobiera
 async function wyslijKolejke(k) {
   while (S.kolejka.length) {
     const e = S.kolejka[0];
@@ -454,19 +706,25 @@ async function pobierzPlik(k, nazwa) {
   return JSON.parse(await r.text());
 }
 // Jedna synchronizacja naraz; prośba w trakcie trwającej powtarza cykl po jej zakończeniu (nic nie ginie).
-function synchronizuj() {
+// wymus = true (przycisk SYNCHRONIZUJ, zapis ustawień): zawsze wysyła i pobiera. wymus = false (start, powrót do aplikacji,
+// zapis, powrót sieci, timer): zawsze wysyła kolejkę, a pobiera stan z komputera najwyżej raz na 60 s.
+function synchronizuj(wymus = true) {
+  if (wymus) wymuszone = true;
   if (biezaca) { ponow = true; return biezaca; }
-  biezaca = (async () => { let ok; do { ponow = false; ok = await cykl(); } while (ponow); return ok; })().finally(() => { biezaca = null; });
+  biezaca = (async () => { let ok; do { ponow = false; const w = wymuszone; wymuszone = false; ok = await cykl(w); } while (ponow); return ok; })().finally(() => { biezaca = null; });
   return biezaca;
 }
-async function cykl() {
+const auto = () => synchronizuj(false);
+async function cykl(wymus) {
   const k = S.konfig;
   if (!k.token) { S.blad = 'brak tokenu'; odswiezStan(); return false; }
   if (typeof navigator !== 'undefined' && navigator.onLine === false) { S.blad = 'offline'; odswiezStan('offline'); return false; }
   trwa = true; odswiezStan('trwa');
   try {
     await wyslijKolejke(k);
+    if (!wymus && Date.now() - ostPobranie < ODSTEP_POBRANIA_MS) { S.blad = ''; zapisz(); return true; }
     const sl = await pobierzPlik(k, 'slowniki.json'), sn = await pobierzPlik(k, 'snapshot.json');
+    ostPobranie = Date.now();
     if (sl) S.slowniki = sl;
     if (sn) {
       S.snapshot = sn;
@@ -486,10 +744,10 @@ async function cykl() {
     return false;
   } finally { trwa = false; odswiezStan(); }
 }
-function planujWysylke() { clearTimeout(tWys); tWys = setTimeout(() => { synchronizuj(); }, 1500); }
+function planujWysylke() { clearTimeout(tWys); tWys = setTimeout(() => { auto(); }, 1500); }
 
 // ====== pasek stanu ======
-const hhmm = s => { const d = new Date(s); return `${dwa(d.getDate())}.${dwa(d.getMonth() + 1)} ${dwa(d.getHours())}:${dwa(d.getMinutes())}`; };
+const hhmm = s => { const d = new Date(s); return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 function stanTekst(tryb) {
   const n = S.kolejka.length, el = $('stan');
   const lic = n === 1 ? '1 wpis czeka na wysłanie' : n < 5 ? `${n} wpisy czekają na wysłanie` : `${n} wpisów czeka na wysłanie`;
@@ -506,18 +764,30 @@ function stanTekst(tryb) {
   return { tekst: t, klasa: kl };
 }
 function odswiezStan(tryb) { $('zaktual').style.display = zablokowany() ? 'block' : 'none'; $('bZapisz').disabled = zablokowany(); $('bWyd').disabled = zablokowany(); return stanTekst(tryb); }
-function odswiezWidoki() { rysujNapoje(); rysujKontekst(false); rysujWydarzenie(); rysujPodsumowanie(); przelicz(); odswiezStan(); }
+// odświeża tylko widoczny ekran (pozostałe rysują się przy wejściu)
+let aktywny = 'wpis';
+function odswiezDane() {
+  if (aktywny === 'kal') rysujKalendarz();
+  else if (aktywny === 'stat') rysujStatystyki();
+  rysujCofanie();
+}
+function odswiezWidoki() { rysujNapoje(); rysujKontekst(false); rysujWydarzenie(); odswiezDane(); przelicz(); odswiezStan(); }
 
 // ====== interfejs ======
 let tT = null;
 function toast(t) { const el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(tT); tT = setTimeout(() => { el.style.display = 'none'; }, 3200); }
-function ekran(nazwa) {
+const PODEKRANY = { wyd: 'wiecej', cof: 'wiecej', ust: 'wiecej' };
+function ekran(nazwa, bezPrzewijania) {
+  aktywny = nazwa;
   document.querySelectorAll('.ekran').forEach(x => x.classList.toggle('on', x.id === 'e-' + nazwa));
-  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.e === nazwa));
-  if (nazwa === 'pod') rysujPodsumowanie();
-  window.scrollTo(0, 0);
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.e === (PODEKRANY[nazwa] || nazwa)));
+  if (nazwa === 'kal') rysujKalendarz();
+  if (nazwa === 'stat') rysujStatystyki();
+  if (nazwa === 'cof') rysujCofanie();
+  if (!bezPrzewijania) window.scrollTo(0, 0);
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => ekran(b.dataset.e));
+document.querySelectorAll('[data-do]').forEach(b => b.onclick = () => ekran(b.dataset.do));
 $('bSync').onclick = () => synchronizuj();
 $('bZapisz').onclick = zapiszWpis;
 $('bWyd').onclick = dodajWydarzenie;
@@ -525,12 +795,15 @@ $('bOstatnio').onclick = jakOstatnio;
 $('bCofnij').onclick = () => cofnij(false);
 $('wData').onchange = () => rysujKontekst(true);
 $('wInne').onchange = () => { if ($('wInne').value) { W.kontekst = $('wInne').value; rysujKontekst(false); } };
+$('kPop').onclick = () => przesunMiesiac(-1);
+$('kNast').onclick = () => przesunMiesiac(1);
+$('kDzis').onclick = () => { const m = L.miesiacOd(dzis()); ustawMiesiac(m.rok, m.mies, dzis()); rysujKalendarz(); };
 $('bInny').onclick = () => {
   const il = parseFloat($('iIl').value), ml = parseFloat($('iMl').value), pr = parseFloat($('iPr').value), nz = $('iNazwa').value.trim();
   if (!nz || !(ml > 0) || !(pr >= 0 && pr <= 100) || !(il > 0)) { toast('Podaj nazwę, objętość, moc i ilość.'); return; }
   W.inne.push({ opis: nz, ml, procent: pr, ilosc: il }); $('iNazwa').value = ''; rysujInne(); przelicz();
 };
-$('eOd').onchange = () => ustawZakres(zakresZDo($('eOd').value || dzisIso(), E.do));
+$('eOd').onchange = () => ustawZakres(zakresZDo($('eOd').value || dzis(), E.do));
 $('eDo').onchange = () => ustawZakres(zakresZDo(E.od, $('eDo').value));
 $('eN').onchange = () => ustawZakres(zakresOdDni(E.od, $('eN').value));
 $('eNm').onclick = () => ustawZakres(zakresOdDni(E.od, zakresZDo(E.od, E.do).n - 1));
@@ -542,25 +815,32 @@ $('bUst').onclick = () => {
 
 // ====== start ======
 function start() {
-  $('wData').value = dzisIso();
+  $('wData').value = dzis();
+  const m = L.miesiacOd(dzis()); ustawMiesiac(m.rok, m.mies, dzis());
   $('uToken').value = S.konfig.token; $('uRepo').value = S.konfig.repo; $('uDev').value = S.konfig.dev;
-  $('uWersja').textContent = `Wersja aplikacji ${SCHEMAT}.0, schemat danych ${SCHEMAT}. Dane i token zostają tylko w tym telefonie.`;
-  rysujPory(); rysujNapoje(); rysujKontekst(true); rysujWydarzenie(); rysujPodsumowanie(); przelicz(); odswiezStan();
+  $('uWersja').textContent = `Wersja aplikacji ${WERSJA_APLIKACJI}, schemat danych ${SCHEMAT}. Dane i token zostają tylko w tym telefonie.`;
+  rysujPory(); rysujNapoje(); rysujKontekst(true); rysujWydarzenie(); rysujCofanie(); przelicz(); odswiezStan();
   if (!S.konfig.token) ekran('ust');
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
-  window.addEventListener('online', () => synchronizuj());
+  window.addEventListener('online', () => auto());
   window.addEventListener('offline', () => { S.blad = 'offline'; odswiezStan('offline'); });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) synchronizuj(); });
-  setInterval(() => synchronizuj(), 120000);
-  if (S.konfig.token && !/[?&]bezsync=1/.test(location.search)) synchronizuj();
+  window.addEventListener('resize', () => { if (aktywny === 'kal') dopasujPaski(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) auto(); });
+  setInterval(() => auto(), 120000);
+  if (S.konfig.token && !/[?&]bezsync=1/.test(location.search)) auto();
   document.documentElement.dataset.gotowe = '1';
 }
 // hak testowy (przeglądarka bez okna): te same funkcje, które wywołują przyciski
 window.ALKO = {
-  gramy, zakresSzybki, przesunDo, opisZakresu, zakresZDo, zakresOdDni, pasujace, wpisy, sumaDnia,
+  gramy, zakresSzybki, przesunDo, opisZakresu, zakresZDo, zakresOdDni, pasujace, wpisy, sumaDnia, dane,
   ustawSync: o => { Object.assign(S.konfig, o); zapisz(); },
-  synchronizuj, cofnij: () => cofnij(true), kolejka: () => S.kolejka.slice(), stan: () => stanTekst(), pamiec: () => S,
-  zapiszWpis: (o) => { W.pora = o.pora || 'wieczór'; $('wData').value = o.data || dzisIso(); W.kontekst = o.kontekst === undefined ? null : o.kontekst; rysujKontekst(false); W.ilosci = o.ilosci || {}; W.inne = o.inne || []; return zapiszWpis(); },
+  synchronizuj, auto, cofnij: () => cofnij(true), kolejka: () => S.kolejka.slice(), stan: () => stanTekst(), pamiec: () => S,
+  ustawDzis: d => { dzisTest = d || null; },
+  ustawDane: (slowniki, snapshot) => { S.slowniki = slowniki; S.snapshot = snapshot; zapisz(); odswiezWidoki(); },
+  ekran, otworzWpis, otworzMiesiac: (r, mm, wyb) => { ustawMiesiac(r, mm, wyb); if (aktywny === 'kal') rysujKalendarz(); },
+  wybierzDzien: d => { K.wyb = d; rysujKalendarz(); },
+  ustawOkres: (rodzaj, kotwica) => { ST.rodzaj = rodzaj; ST.kotwica = kotwica || null; if (aktywny === 'stat') rysujStatystyki(); },
+  zapiszWpis: (o) => { W.pora = o.pora || 'wieczór'; $('wData').value = o.data || dzis(); W.kontekst = o.kontekst === undefined ? null : o.kontekst; rysujKontekst(false); W.ilosci = o.ilosci || {}; W.inne = o.inne || []; return zapiszWpis(); },
   dodajWydarzenie: o => { $('eNazwa').value = o.nazwa; if (o.kat) $('eKat').value = o.kat; ustawZakres(zakresZDo(o.od, o.do)); return dodajWydarzenie(); },
 };
 start();
