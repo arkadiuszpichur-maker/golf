@@ -95,7 +95,7 @@ function tick() {
     if (!r.on) continue;
     const occ = wystapienia(r, r.utw, plus(t, 800));
     for (const o of occ) { if (o > t) break; if (!S.gen[r.id + '|' + o]) { S.gen[r.id + '|' + o] = 1; if (generuj(r, o)) n++; } }
-    if (!S.items.some(x => x.cyk === r.id && !x.done && x.due > t)) { const o = occ.find(o => o > t && !S.gen[r.id + '|' + o]); if (o && generuj(r, o)) n++; }
+    if (KL.czyPotrzebneNastepne(S.items, r.id, t)) { const o = occ.find(o => o > t && !S.gen[r.id + '|' + o]); if (o && generuj(r, o)) n++; }
   }
   if (n) save();
   return n;
@@ -479,7 +479,7 @@ $('stos').addEventListener('pointerdown', e => {
 // ---------- menu mojej karteczki ----------
 function pozycja(p, x, y) { p.style.display = 'block'; p.style.left = Math.max(8, Math.min(innerWidth - p.offsetWidth - 8, x)) + 'px'; p.style.top = Math.max(8, Math.min(innerHeight - p.offsetHeight - 8, y)) + 'px'; }
 function otworzMenu(id, btn) { mCard = id; delArm = false; rysujMenu(); const r = btn.getBoundingClientRect(); pozycja(menu, r.left - 260, r.bottom + 6); }
-function zamknij() { menu.style.display = 'none'; im.style.display = 'none'; $('stos').style.display = 'none'; $('pomoc').style.display = 'none'; mCard = null; if (zdalneCzekaja) setTimeout(() => { if (zdalneCzekaja) render(); }, 0); }
+function zamknij() { terminBezZmian(); menu.style.display = 'none'; im.style.display = 'none'; $('stos').style.display = 'none'; $('pomoc').style.display = 'none'; mCard = null; if (zdalneCzekaja) setTimeout(() => { if (zdalneCzekaja) render(); }, 0); }
 function rysujMenu() {
   const c = wolna(mCard); if (!c) return zamknij();
   const b = (m, v, txt, on, cls = '', st = '') => `<button data-m="${m}" data-v="${v}" class="${cls} ${on ? 'on' : ''}" style="${st}">${txt}</button>`;
@@ -519,7 +519,7 @@ function rysujOkno() {
       <button data-a="b" class="${wszystkieB ? 'bon' : ''}" title="Wyróżnij (Ctrl+B)" aria-label="Wyróżnij"><span class="mk">A</span></button><button data-a="x" title="Zamknij (Esc)" aria-label="Zamknij">✕</button>${one ? `<p>${opis}</p>` : ''}</div>
     <div class="big"><button class="ok" data-a="end" data-v="w">✓ Wykonane</button><button class="del" data-a="end" data-v="u">Usuń</button></div>
     <div class="sec"><h2>Termin</h2><div class="five">${SYS.map(k => `<button data-a="w" data-v="${k}" class="${one && okno(one) === k && !one.rem ? 'sel' : ''}" style="--c:${KOLOR_OKNA[k][0]};--fg:${KOLOR_OKNA[k][1]};border-color:${KOLOR_OKNA[k][0]}">${KR_OKNA[k]}</button>`).join('')}</div>
-      <div class="wrap"><input type="date" data-a="dueD" value="${one?.due || ''}" aria-label="Data terminu">${q('due', 'x', 'Bez terminu', one && !one.due && !one.rem ? 'sel' : '')}</div></div>
+      <div class="wrap"><input type="date" data-a="dueD" value="${one?.due || ''}" aria-label="Data terminu" min="2020-01-01" max="2099-12-31">${q('due', 'x', 'Bez terminu', one && !one.due && !one.rem ? 'sel' : '')}</div><div id="duePot" class="pot"></div>${one && one.cyk ? cykWiersz(one) : ''}</div>
     <div class="sec"><h2>Kategoria</h2><div class="wrap" style="margin:0">${S.groups.map(g => q('g', g.id, esc(g.name), one && one.grp === g.id ? 'sel' : '')).join('')}${q('ngt', 0, '+ nowa')}</div>
       ${nGgrupa ? `<div class="wrap"><input type="text" id="nG" placeholder="nazwa nowej kategorii, np. KOWALSKI" aria-label="Nazwa nowej kategorii">${q('ng', 0, 'Utwórz i przypisz', 'sel')}</div>` : ''}</div>
     <div class="sec"><details><summary>Przypomnienie: ukryj do dnia</summary><div class="wrap"><input type="date" id="remD" value="${one?.rem?.d || ''}" aria-label="Dzień przypomnienia"><select id="remW" aria-label="Pokaż jako">${SYS.map(k => `<option value="${k}" ${one?.rem?.w === k ? 'selected' : ''}>${W[k].n}</option>`).join('')}</select>${q('rem', 0, 'Ustaw')}</div></details>
@@ -584,8 +584,35 @@ function wykonaj(a, v) {
   if (a === 'rem' && its.some(ukryta)) { wyczyscSel(); zamknij(); } else oknoOdswiez(true);
   if (info) toast(info);
 }
-im.addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (b) wykonaj(b.dataset.a, b.dataset.v); });
-im.addEventListener('change', e => { if (e.target.dataset.a === 'dueD' && e.target.value) wykonaj('due', e.target.value); });
+im.addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (!b) return; if (b.dataset.a === 'dueOk') zatwierdzTermin(); else wykonaj(b.dataset.a, b.dataset.v); });
+// S4.4: data wpisywana z klawiatury niczego nie zapisuje (Chrome zgłasza „change” już po pierwszej cyfrze roku); zapis dopiero po „ZATWIERDŹ ZMIANĘ” albo Enter.
+const dluga = d => DTYG[dt(d).getDay()] + ' ' + d.slice(8) + '.' + d.slice(5, 7) + '.' + d.slice(0, 4);
+function podgladTerminu() {
+  const f = im.querySelector('[data-a="dueD"]'), p = $('duePot'), x = oknoZaznaczone()[0]; if (!f || !p) return;
+  const v = f.value, stary = oknoZaznaczone().length === 1 ? (x?.due || '') : '';
+  if (!v || v === stary) { p.innerHTML = ''; return; }
+  if (!KL.rokOk(v)) { p.innerHTML = '<span class="blad">Sprawdź rok (2020-2099)</span>'; return; }
+  const k = okno({ due: v }), nazwa = k === 'F' ? 'DALSZE' : KR_OKNA[k];
+  p.innerHTML = `<button type="button" class="zatw" data-a="dueOk">ZATWIERDŹ ZMIANĘ</button><span>${dluga(v)}, karteczka ${nazwa}</span>`;
+}
+function zatwierdzTermin() {
+  const f = im.querySelector('[data-a="dueD"]'); if (!f || !f.value) return;
+  if (!KL.rokOk(f.value)) { toast('Sprawdź rok'); f.focus(); return; }
+  wykonaj('due', f.value);
+}
+// Zamknięcie okna bez zatwierdzenia: termin bez zmian.
+function terminBezZmian() {
+  if (im.style.display !== 'block') return;
+  const f = im.querySelector('[data-a="dueD"]'), its = oknoZaznaczone(); if (!f || its.length !== 1) return;
+  if (f.value && f.value !== (its[0].due || '')) toast('Termin bez zmian: ' + (its[0].due ? fmt(its[0].due) : 'brak'));
+}
+im.addEventListener('input', e => { if (e.target.dataset.a === 'dueD') podgladTerminu(); });
+im.addEventListener('change', e => { if (e.target.dataset.a === 'dueD') podgladTerminu(); });
+function cykWiersz(x) {
+  const r = S.rules.find(y => y.id === x.cyk); if (!r) return '';
+  const o = KL.dataWystapienia(x), nast = wystapienia(r, plus(o, 1), plus(o, 800))[0];
+  return `<p class="cykinfo"><span class="cy">↻</span> Cykliczne: ${opisCyklu(r)}. Zmiana terminu dotyczy tylko tego wystąpienia.${nast ? ' Następne: ' + nast.slice(8) + '.' + nast.slice(5, 7) + '.' + nast.slice(0, 4) : ''}</p>`;
+}
 // treść w oknie: zmiana na żywo na karteczce; zatwierdzenie (Enter / wyjście z pola) – składnia „do pt”, kategoria ze słownika
 im.addEventListener('input', e => {
   if (e.target.id !== 'oT') return;
@@ -603,10 +630,11 @@ function zatwierdzOkno() {
 im.addEventListener('focusout', e => { if (e.target.id === 'oT') zatwierdzOkno(); });
 im.addEventListener('keydown', e => {
   if (e.target.id === 'oT' && e.key === 'Enter') { e.preventDefault(); zatwierdzOkno(); }
+  if (e.target.dataset && e.target.dataset.a === 'dueD' && e.key === 'Enter') { e.preventDefault(); zatwierdzTermin(); }
   if (e.target.id === 'nG' && e.key === 'Enter') { e.preventDefault(); wykonaj('ng'); }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') { e.preventDefault(); wykonaj('b'); }
 });
-document.addEventListener('pointerdown', e => { if (!e.target.closest('.pop') && !e.target.closest('.mb') && !e.target.closest('#bNew') && !e.target.closest('#bHelp') && !e.target.closest('.stos') && !e.target.closest('.wiecej')) { const otwarte = [menu, im, $('stos'), $('pomoc')].some(p => p.style.display === 'block'); menu.style.display = 'none'; im.style.display = 'none'; $('stos').style.display = 'none'; $('pomoc').style.display = 'none'; mCard = null; if (otwarte && zdalneCzekaja) setTimeout(render, 0); } });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.pop') && !e.target.closest('.mb') && !e.target.closest('#bNew') && !e.target.closest('#bHelp') && !e.target.closest('.stos') && !e.target.closest('.wiecej')) { const otwarte = [menu, im, $('stos'), $('pomoc')].some(p => p.style.display === 'block'); terminBezZmian(); menu.style.display = 'none'; im.style.display = 'none'; $('stos').style.display = 'none'; $('pomoc').style.display = 'none'; mCard = null; if (otwarte && zdalneCzekaja) setTimeout(render, 0); } });
 
 // ---------- DODAJ WPIS (S4) ----------
 // Okno w prawym dolnym rogu (telefon: u góry). Pole treści, zaraz pod nim „Dodaj i następny” (Enter) i „Dodaj i zamknij” (Ctrl+Enter).
@@ -621,8 +649,8 @@ function wynikDodaj() {
   const grp = p.gm ? p.grp : (DS.g || znana || 'inne');
   let due = null, rem = null, z = 'przyciski';
   if (p.due) { due = p.due; z = 'tresc'; } else if (p.rem) { rem = p.rem; z = 'tresc'; }
-  else if (DS.dd) due = DS.dd; else if (DS.w !== 'X') due = termin(DS.w);
-  if (DS.dr && DS.dr > dzis() && !rem) { rem = { d: DS.dr, w: DS.w === 'X' ? 'D' : DS.w }; due = null; }
+  else if (KL.rokOk(DS.dd)) due = DS.dd; else if (DS.w !== 'X') due = termin(DS.w);
+  if (KL.rokOk(DS.dr) && DS.dr > dzis() && !rem) { rem = { d: DS.dr, w: DS.w === 'X' ? 'D' : DS.w }; due = null; }
   return { t, p, slowo, zapisNazwa, znana, grp, due, rem, z, jawna: !!p.gm };
 }
 function celTerminu(w) { return w.rem ? null : w.due ? (okno({ due: w.due }) === 'F' ? null : okno({ due: w.due })) : 'BZ'; }
@@ -647,25 +675,26 @@ function rysujDodaj() {
 function abody() {
   const w = wynikDodaj(), e = $('ab'); if (!e) return;
   const nazwaK = w.z === 'tresc' && w.due ? `termin z treści: ${dzienOpis(w.due)}` : w.rem ? `przypomnienie ${fmt(w.rem.d)}` : w.due ? dzienOpis(w.due) : 'bez terminu, karteczka ' + (pierwszaWolna()?.title || 'BIEŻĄCE');
-  const aktywna = w.z === 'tresc' || w.rem ? null : (w.due ? (DS.dd ? null : DS.w) : 'X');
+  const aktywna = w.z === 'tresc' || w.rem ? null : (w.due ? (KL.rokOk(DS.dd) ? null : DS.w) : 'X');
   const kat = w.jawna ? ': z #kategoria' : DS.g ? '' : w.znana ? ': rozpoznana po słowie ' + esc(w.slowo) : w.slowo && w.t ? `: nie znam słowa ${esc(w.slowo)}, więc INNE` : '';
   const oferta = !!(DS.g && !w.jawna && w.slowo && !w.znana && w.grp !== 'inne');
   const mem = DS.mem ?? w.zapisNazwa;
   e.innerHTML = `${DS.last ? `<div class="last">✓ Dodano: <b>${esc(DS.last.t)}</b>, ${esc(DS.last.gdzie)}, ${esc(DS.last.kat)} <button data-d="cofnij" type="button">Cofnij</button></div>` : ''}
-   <div class="sec"><h2>Termin: ${esc(nazwaK)}</h2><div class="five">${SYS.map((k, i) => `<button data-d="w" data-v="${k}" title="Alt+${i + 1}" class="${aktywna === k ? 'sel' : ''}" style="--c:${KOLOR_OKNA[k][0]};--fg:${KOLOR_OKNA[k][1]};border-color:${KOLOR_OKNA[k][0]}">${KR_OKNA[k]}</button>`).join('')}</div>
-     <div class="wrap"><input type="date" id="dD" aria-label="Dokładny termin" value="${DS.dd}"><button data-d="w" data-v="X" class="${aktywna === 'X' ? 'sel' : ''}">Bez terminu</button></div></div>
+   <div class="sec"><h2 id="abT">Termin: ${esc(nazwaK)}</h2><div class="five" id="abF">${SYS.map((k, i) => `<button data-d="w" data-v="${k}" title="Alt+${i + 1}" class="${aktywna === k ? 'sel' : ''}" style="--c:${KOLOR_OKNA[k][0]};--fg:${KOLOR_OKNA[k][1]};border-color:${KOLOR_OKNA[k][0]}">${KR_OKNA[k]}</button>`).join('')}</div>
+     <div class="wrap" id="abW"><input type="date" id="dD" aria-label="Dokładny termin" value="${DS.dd}" min="2020-01-01" max="2099-12-31"><button data-d="w" data-v="X" class="${aktywna === 'X' ? 'sel' : ''}">Bez terminu</button></div></div>
    <div class="sec"><h2>Kategoria${kat}</h2><div class="wrap" style="margin:0">${S.groups.map(g => `<button data-d="g" data-v="${g.id}" class="${w.grp === g.id && (DS.g || w.jawna || w.znana || w.t) ? 'sel' : ''}">${esc(g.name)}</button>`).join('')}</div>
      ${oferta ? `<label class="mem"><input type="checkbox" id="dM" ${mem ? 'checked' : ''}> <span>Zapamiętaj: ${esc(w.slowo)} to zawsze ${esc(grupa(w.grp).name)}</span></label>` : ''}</div>
-   <div class="sec"><details><summary>Przypomnienie: ukryj do dnia</summary><div class="wrap"><input type="date" id="dR" aria-label="Dzień przypomnienia" value="${DS.dr}"><span>potem pokaże się na wybranej karteczce</span></div></details></div>`;
+   <div class="sec"><details><summary>Przypomnienie: ukryj do dnia</summary><div class="wrap"><input type="date" id="dR" aria-label="Dzień przypomnienia" value="${DS.dr}" min="2020-01-01" max="2099-12-31"><span>potem pokaże się na wybranej karteczce</span></div></details></div>`;
 }
 function dodajWpis(dalej) {
   const f = $('dT'), t = f.value.trim(); if (!t) { f.focus(); return; }
+  for (const id of ['dD', 'dR']) { const p = $(id); if (p && p.value && !KL.rokOk(p.value)) { toast('Sprawdź rok'); p.focus(); return; } }
   DS.t = t; const w = wynikDodaj();
   snap(); const x = { id: uid(), t, done: false, grp: null };
   parsuj(x);
   if (!x.gm && DS.g) { x.grp = DS.g; x.gm = true; }
-  if (!x.due && !x.rem) { if (DS.dd) x.due = DS.dd; else if (DS.w !== 'X') x.due = termin(DS.w); else { const c = pierwszaWolna(); if (c) { x.card = c.id; x.cell = 0; } else x.due = dzis(); } }
-  if (DS.dr && DS.dr > dzis() && !x.rem) { x.rem = { d: DS.dr, w: DS.w === 'X' ? 'D' : DS.w }; x.due = null; x.card = null; }
+  if (!x.due && !x.rem) { if (KL.rokOk(DS.dd)) x.due = DS.dd; else if (DS.w !== 'X') x.due = termin(DS.w); else { const c = pierwszaWolna(); if (c) { x.card = c.id; x.cell = 0; } else x.due = dzis(); } }
+  if (KL.rokOk(DS.dr) && DS.dr > dzis() && !x.rem) { x.rem = { d: DS.dr, w: DS.w === 'X' ? 'D' : DS.w }; x.due = null; x.card = null; }
   // zapamiętanie nazwy: tylko nieznana nazwa i ręcznie wybrana kategoria; słowa zajętego przez inną kategorię nie przenosimy
   let alias = null;
   if (DS.g && !w.jawna && w.slowo && !w.znana && (DS.mem ?? w.zapisNazwa)) { if (KL.zapamietajSlowo(S.groups, w.slowo, DS.g)) alias = { g: DS.g, slowo: w.slowo }; }
@@ -684,9 +713,21 @@ function cofnijDodanie() {
   save(); render(); rysujDodaj(); abody(); $('dT').focus(); pokazCel();
 }
 $('dodaj').addEventListener('input', e => { if (e.target.id === 'dT') { DS.t = e.target.value; abody(); pokazCel(); } });
+// S4.4: pola dat nie są przerysowywane w trakcie pisania – odświeża się tylko nagłówek terminu i przyciski obok.
+function odswiezTermin() {
+  const w = wynikDodaj(), h = $('abT'), pole = $('dD'); if (!h) return;
+  const zly = pole && pole.value && !KL.rokOk(pole.value);
+  h.textContent = zly ? 'Termin: Sprawdź rok (2020-2099)' : 'Termin: ' + (w.z === 'tresc' && w.due ? `termin z treści: ${dzienOpis(w.due)}` : w.rem ? `przypomnienie ${fmt(w.rem.d)}` : w.due ? dzienOpis(w.due) : 'bez terminu, karteczka ' + (pierwszaWolna()?.title || 'BIEŻĄCE'));
+  const aktywna = w.z === 'tresc' || w.rem ? null : (w.due ? (KL.rokOk(DS.dd) ? null : DS.w) : 'X');
+  $('abF').querySelectorAll('button').forEach(b => b.classList.toggle('sel', b.dataset.v === aktywna));
+  const bz = $('abW').querySelector('button'); if (bz) bz.classList.toggle('sel', aktywna === 'X');
+  pokazCel();
+}
+$('dodaj').addEventListener('input', e => {
+  if (e.target.id === 'dD') { DS.dd = e.target.value; odswiezTermin(); }
+  if (e.target.id === 'dR') { DS.dr = e.target.value; pokazCel(); }
+});
 $('dodaj').addEventListener('change', e => {
-  if (e.target.id === 'dD') { DS.dd = e.target.value; abody(); pokazCel(); }
-  if (e.target.id === 'dR') { DS.dr = e.target.value; abody(); }
   if (e.target.id === 'dM') DS.mem = e.target.checked;
 });
 $('dodaj').addEventListener('click', e => {
@@ -760,7 +801,8 @@ function renderC() {
   const opt = (v, txt, s) => `<option value="${v}" ${s ? 'selected' : ''}>${txt}</option>`;
   const wiersze = S.rules.map(x => {
     const nast = wystapienia(x, t, plus(t, 800))[0];
-    return `<tr class="${x.on ? '' : 'off'}"><td><b>${esc(x.t)}</b></td><td>${esc(grupa(x.grp).name)}</td><td>${opisCyklu(x)}${x.wolne !== 'brak' ? ', dzień wolny: ' + (x.wolne === 'wczesniej' ? 'wcześniej' : 'później') : ''}</td><td>${nast ? fmt(nast) : '–'}</td><td><button class="btn" data-r="ed" data-id="${x.id}">Edytuj</button><button class="btn" data-r="on" data-id="${x.id}">${x.on ? 'Wstrzymaj' : 'Wznów'}</button><button class="btn" data-r="del" data-id="${x.id}">Usuń</button></td></tr>`;
+    const prz = S.items.filter(y => y.cyk === x.id && !y.done && y.due && y.due !== KL.dataWystapienia(y)).map(y => { const o = KL.dataWystapienia(y); return `<br><small>wystąpienie z ${o.slice(8)}.${o.slice(5, 7)} przesunięte na ${y.due.slice(8)}.${y.due.slice(5, 7)}</small>`; }).join('');
+    return `<tr class="${x.on ? '' : 'off'}"><td><b>${esc(x.t)}</b></td><td>${esc(grupa(x.grp).name)}</td><td>${opisCyklu(x)}${x.wolne !== 'brak' ? ', dzień wolny: ' + (x.wolne === 'wczesniej' ? 'wcześniej' : 'później') : ''}</td><td>${nast ? fmt(nast) : '–'}${prz}</td><td><button class="btn" data-r="ed" data-id="${x.id}">Edytuj</button><button class="btn" data-r="on" data-id="${x.id}">${x.on ? 'Wstrzymaj' : 'Wznów'}</button><button class="btn" data-r="del" data-id="${x.id}">Usuń</button></td></tr>`;
   }).join('');
   $('vC').innerHTML = `<h2>Zadania cykliczne</h2>
   ${S.rules.length ? `<table class="lista stack"><thead><tr><th>Sprawa</th><th>Kategoria</th><th>Powtarzanie</th><th>Najbliżej</th><th></th></tr></thead><tbody>${wiersze}</tbody></table>` : '<p class="pusta">Brak zadań cyklicznych.</p>'}
@@ -768,7 +810,7 @@ function renderC() {
   <div class="cform"><h3>${r ? 'Edycja zadania' : 'Nowe zadanie cykliczne'}</h3>
     <label class="wide">Treść sprawy<input type="text" id="cT" value="${esc(r?.t || '')}" placeholder="np. WYSTAWIENIE FV KANCELARIA AREK"></label>
     <label>Kategoria<select id="cG">${S.groups.map(g => opt(g.id, esc(g.name), (r?.grp || 'inne') === g.id)).join('')}</select></label>
-    <label>Pierwszy raz (wyznacza dzień)<input type="date" id="cS" value="${r?.start || plus(t, 1)}"></label>
+    <label>Pierwszy raz (wyznacza dzień)<input type="date" id="cS" value="${r?.start || plus(t, 1)}" min="2020-01-01" max="2099-12-31"></label>
     <label>Powtarzaj<select id="cCo">${[['T','co tydzień'],['2T','co 2 tygodnie'],['M','co miesiąc'],['Q','co kwartał'],['H','co pół roku'],['Y','co rok']].map(([v, s]) => opt(v, s, (r?.co || 'M') === v)).join('')}</select></label>
     <label class="chk"><input type="checkbox" id="cOst" ${r?.ost ? 'checked' : ''}> ostatni dzień miesiąca</label>
     <label>Gdy dzień wolny<select id="cWol">${opt('wczesniej', 'poprzedni dzień roboczy', (r?.wolne || 'wczesniej') === 'wczesniej')}${opt('pozniej', 'następny dzień roboczy', r?.wolne === 'pozniej')}${opt('brak', 'bez zmian', r?.wolne === 'brak')}</select></label>
@@ -779,6 +821,7 @@ $('vC').addEventListener('click', e => {
   if (e.target.id === 'cAnul') { edRule = null; renderC(); return; }
   if (e.target.id === 'cZap') {
     const t = $('cT').value.trim(); if (!t) { $('cT').focus(); return; }
+    if (!KL.rokOk($('cS').value || dzis())) { toast('Sprawdź rok'); $('cS').focus(); return; }
     snap();
     const d = { t, grp: $('cG').value, start: $('cS').value || dzis(), co: $('cCo').value, ost: $('cOst').checked, wolne: $('cWol').value };
     if (edRule) Object.assign(S.rules.find(x => x.id === edRule), d); else S.rules.push({ id: uid(), on: true, utw: dzis(), ...d });
