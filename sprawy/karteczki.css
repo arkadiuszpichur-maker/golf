@@ -347,3 +347,13 @@ header .sync .ik{display:none}
 .apusta{background:var(--bar);padding:22px}
 @media (max-width:1000px){.arow{grid-template-columns:22px minmax(0,1fr) 112px}.arow .c,.arow .z{grid-column:2}.arow button{opacity:1;grid-column:3;grid-row:1/span 3}}
 @media (pointer:coarse){.arow button{opacity:1}}
+
+/* --- S4.4: znacznik zadania cyklicznego, zatwierdzanie terminu --- */
+li .cy{flex:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:calc(4.6*var(--mm));height:calc(4.6*var(--mm));min-width:16px;min-height:16px;margin:calc(.15*var(--mm)) 0 0 calc(.6*var(--mm));padding:0;border-radius:50%;background:#1a3a7a;color:#fff;opacity:1;font:900 calc(3.4*var(--mm))/1 "Segoe UI Symbol","Segoe UI",system-ui,sans-serif;font-stretch:100%;cursor:pointer;-webkit-text-stroke:.4px #fff}
+li.po .cy,li.wr .cy,li.sel .cy{background:#1a3a7a;color:#fff;box-shadow:0 0 0 1px #fff}
+.cykinfo{margin:8px 0 0;font-size:12.5px;line-height:1.4}
+.cykinfo .cy{opacity:1;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:#1a3a7a;color:#fff;font:900 12px/1 "Segoe UI Symbol","Segoe UI",system-ui,sans-serif;vertical-align:-3px;margin-right:3px}
+#imenu .pot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px;font-size:13px}
+#imenu .pot .zatw{background:var(--acc);border:1px solid var(--acc);color:#fff;font-weight:700;border-radius:8px;padding:5px 12px;min-height:30px;cursor:pointer}
+#imenu .pot .blad{color:var(--red);font-weight:600}
+@media print{.cy{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
