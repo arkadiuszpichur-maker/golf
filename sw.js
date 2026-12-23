@@ -1,6 +1,6 @@
 // Service worker aplikacji Golf – tryb offline.
 // Po każdej zmianie index.html podbij numer wersji, żeby telefon pobrał nową wersję.
-const WERSJA = 'golf-v26';
+const WERSJA = 'golf-v27';
 // golf-v18: wycinki zdjęć dołków (sat/…) w osobnej, trwałej pamięci – nie kasowane przy zmianie wersji
 const SAT_CACHE = 'golf-sat';
 const PLIKI = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
@@ -34,26 +34,28 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Zdjęcia dołków: najpierw pamięć (działa offline na polu), brak – sieć i zapis
+  // Zdjęcia dołków: najpierw pamięć (działa offline na polu), w tle odświeżenie po zmianie zdjęcia; brak – sieć i zapis
   if (url.origin === self.location.origin && url.pathname.includes('/sat/')) {
     e.respondWith(
       caches.open(SAT_CACHE).then(async c => {
         const zapis = await c.match(req);
-        if (zapis) return zapis;
-        const r = await fetch(req);
-        if (r.ok) c.put(req, r.clone());
-        return r;
+        const siec = fetch(req.url, { cache: 'no-cache' }).then(r => { if (r.ok) c.put(req, r.clone()); return r; });
+        if (zapis) { e.waitUntil(siec.catch(() => {})); return zapis; }
+        return siec;
       })
     );
     return;
   }
+
+  // Układy dołków: aplikacja sama trzyma kopię w pamięci golf-sat; tutaj tylko sieć
+  if (url.origin === self.location.origin && url.pathname.endsWith('/dane/uklady.json')) return;
 
   // Pliki aplikacji: najpierw sieć (świeża wersja), bez zasięgu – kopia z pamięci
   if (url.origin === self.location.origin) {
     e.respondWith(
       fetch(req)
         .then(r => { const kopia = r.clone(); caches.open(WERSJA).then(c => c.put(req, kopia)); return r; })
-        .catch(() => caches.match(req).then(r => r || caches.match('./index.html')))
+        .catch(() => caches.match(req).then(r => r || (req.mode === 'navigate' ? caches.match('./index.html') : Response.error())))
     );
   }
 });
