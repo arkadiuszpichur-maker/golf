@@ -125,7 +125,13 @@ const ZM_GEN = '1970-01-01T00:00:00.000Z';
 function sprawaCykliczna(r, o) {
   return { id: idCyklu(r.id, o), t: r.t, done: false, due: o, grp: r.grp || 'inne', cyk: r.id, ord: 1e12 + roznica(o, '2000-01-01'), zm: ZM_GEN, dev: 'gen', del: null };
 }
-Object.assign(KL, { wystapienia, idCyklu, sprawaCykliczna, ZM_GEN });
+// S4.4: pierwotna data wystąpienia (z id c_<reguła>_<data>), niezależnie od ręcznie przesuniętego terminu x.due.
+const dataWystapienia = x => { const m = /^c_.+_(\d{4}-\d{2}-\d{2})$/.exec(x.id || ''); return m ? m[1] : x.due; };
+// Następne wystąpienie powstaje, gdy żadne niewykonane wystąpienie reguły nie ma pierwotnej daty w przyszłości.
+const czyPotrzebneNastepne = (items, rid, t) => !items.some(x => x.cyk === rid && !x.done && dataWystapienia(x) > t);
+// Rok daty z pola: tylko 2020-2099 (S4.4 – wpisywanie roku cyfra po cyfrze nie może zapisać roku 0002).
+const rokOk = v => { const m = /^(\d{4})-\d{2}-\d{2}$/.exec(v || ''); return !!m && +m[1] >= 2020 && +m[1] <= 2099; };
+Object.assign(KL, { wystapienia, idCyklu, sprawaCykliczna, ZM_GEN, dataWystapienia, czyPotrzebneNastepne, rokOk });
 
 // ---------- podział karteczki terminowej na kwadraty (bez DOM) ----------
 // o: { CAP – wysokość kolumny w liniach, HDR – wysokość nagłówka kategorii, linie(x) – wysokość sprawy, far, idx(x) }
