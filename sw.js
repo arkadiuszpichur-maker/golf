@@ -1,6 +1,6 @@
 // Service worker aplikacji Golf – tryb offline.
 // Po każdej zmianie index.html podbij numer wersji, żeby telefon pobrał nową wersję.
-const WERSJA = 'golf-v29';
+const WERSJA = 'golf-v33';
 // golf-v18: wycinki zdjęć dołków (sat/…) w osobnej, trwałej pamięci – nie kasowane przy zmianie wersji
 const SAT_CACHE = 'golf-sat';
 const PLIKI = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
