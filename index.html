@@ -511,7 +511,7 @@ const SYM=['!','+','0','−','−−'];
 const GCOL=['var(--g0)','var(--g1)','var(--g2)','var(--g3)','var(--g4)'];
 const LS='golf-shotlog-v1';
 const $=s=>document.querySelector(s);
-const APP_VER='golf-v35'; // = WERSJA w sw.js – podbijać razem
+const APP_VER='golf-v36'; // = WERSJA w sw.js – podbijać razem
 const HUB=(()=>{try{return window.self!==window.top}catch(e){return true}})();document.documentElement.classList.add(HUB?'hub':'tel');
 /* golf-v30: na telefonie okno się nie przewija. Przewija się tylko #scr, a pasek zakładek leży pod nim jako część układu */
 if(!HUB){const s=document.createElement('div');s.id='scr';document.body.insertBefore(s,document.body.firstChild);
@@ -1067,11 +1067,23 @@ function pilkiTeraz(r,h){return dolekGotowy(r,h)&&!hvSaved(r.id).has(h.no)}
 /* golf-v33: dołek, na którym trwa gra: najbliższy bez wyniku po wskazanym, potem pierwszy bez wyniku */
 function dolekWGrze(r,no){const i=r.holes.findIndex(x=>x.no===no),L=r.holes.slice(i+1).concat(r.holes.slice(0,i+1));return L.find(x=>!holeStats(x))||null}
 const wGrze=st=>!HUB&&st.mode==='runda'&&!st.ro&&!!S.rounds[st.rid]&&rStatus(S.rounds[st.rid])==='open';
-function poPilkach(st,cel){const r=S.rounds[st.rid],i=cel?r.holes.indexOf(cel)-1:r.holes.findIndex(x=>x.no===st.no),n=r.holes[i+1];saveCourse(r);
+/* golf-v36: wyjście z dołka, gdy jego dziewiątka jest kompletna i niepotwierdzona: pytanie, potem kolejny dołek */
+function pytajDziewiatke(r,h,dalej){const half=HALVES.find(x=>x.test(h)),kl=r.id+half.k;
+  if(!isFull18(r)||rStatus(r)!=='open'||halfDone(r,half.k)||missingNos(halfHoles(r,half.k)).length||!missingNos(r.holes).length||ui.pozniej===kl){dalej();return}
+  const s=halfHoles(r,half.k).reduce((a,x)=>{const q=holeStats(x);return [a[0]+q.strokes,a[1]+x.par]},[0,0]);
+  const bg=document.createElement('div');bg.className='modal-back';bg.setAttribute('role','dialog');bg.setAttribute('aria-modal','true');
+  bg.innerHTML=`<div class="modal"><p style="font-size:1.15rem"><b>Potwierdzić ${half.name}?</b></p><p>Dołki ${half.lab}: <b>${s[0]}</b> uderzeń, ${fmtPar(s[0]-s[1])} do par.</p><p class="small muted">Po potwierdzeniu zapisze się jako runda 9‑dołkowa. Po całej rundzie zostanie jedna runda 18‑dołkowa.</p>
+    <div style="display:grid;gap:10px"><button class="btn primary" style="min-height:52px" data-m="ok">Potwierdź i graj dalej →</button><button class="btn" style="min-height:48px" data-m="no">Później, graj dalej</button></div></div>`;
+  modalOpen=true;document.body.appendChild(bg);bg.querySelector('[data-m=ok]').focus();
+  bg.addEventListener('click',ev=>{ev.stopPropagation();const b=ev.target.closest('[data-m]');if(!b)return;bg.remove();modalOpen=false;
+    if(b.dataset.m==='ok'){r.halves={...(r.halves||{}),[half.k]:today()};touchRound(r)}else ui.pozniej=kl;
+    dalej();if(b.dataset.m==='ok')toast('Dziewiątka '+half.lab+' potwierdzona')})}
+function poPilkach(st,cel){const r=S.rounds[st.rid];pytajDziewiatke(r,r.holes.find(x=>x.no===st.no),()=>poPilkachIdz(st,cel))}
+function poPilkachIdz(st,cel){const r=S.rounds[st.rid],i=cel?r.holes.indexOf(cel)-1:r.holes.findIndex(x=>x.no===st.no),n=r.holes[i+1];saveCourse(r);
   HV.st=null;ui.rmapPo=0;ui.mapOn=false;ui.view='round';ui.rid=r.id;ui.card=false;ui.hole=n?i+1:i;ui.sel=null;ui.over25=false;ui.draft={t:null,c:null};lsSave();render();goTop();
   toast('Dołek '+st.no+': piłki ustawione')}
 function roundFlowPanel(r,h){const st=rStatus(r);let out='';
-  if(isFull18(r)&&st!=='done'){const half=HALVES.find(x=>x.test(h));const hs=halfHoles(r,half.k);const miss=missingNos(hs);
+  if(isFull18(r)&&st!=='done'&&!pilkiTeraz(r,h)){const half=HALVES.find(x=>x.test(h));const hs=halfHoles(r,half.k);const miss=missingNos(hs);
     const atEnd=hs[hs.length-1]===h;
     if(halfDone(r,half.k))out+=`<div class="panel flowp"><b>✓ Dziewiątka ${half.lab} zapisana</b><p class="small muted" style="margin:4px 0 8px">W statystykach jako runda 9-dołkowa „${esc(viewCourse(r,hs))}”.</p>${st==='open'?`<button class="btn" data-act="closeAfterHalf">Zakończ grę po tej dziewiątce</button> `:''}<button class="btn ghost small" data-act="unconfirmHalf" data-k="${half.k}">Cofnij potwierdzenie</button></div>`;
     else if(!miss.length||atEnd){const oth=HALVES.find(x=>x.k!==half.k);const fin=halfDone(r,oth.k)&&!missingNos(halfHoles(r,oth.k)).length;
@@ -1940,7 +1952,7 @@ function act(e){
     case 'delRound':{const id=el.dataset.id;const rr=S.rounds[id];ui.delArm=null;if(!rr)return;const ns=rr.holes.reduce((a,x)=>a+x.shots.length,0);
       if(!ask(el,'del:'+id,`Ostateczne potwierdzenie: usunąć rundę ${rr.date} ${rr.course||''} (${ns} ${plU(ns)})? Tego nie da się cofnąć.`,{ok:'Usuń rundę',danger:true}))return;
       delete S.rounds[id];S.tomb[id]=Date.now();markDirty('r-'+id);if(ui.rid===id)ui.rid=null;render();break;}
-    case 'goHole':{const i=+el.dataset.i;if(i<0||i>=r.holes.length)return;saveCourse(r);ui.hole=i;ui.sel=null;ui.over25=false;ui.draft={t:null,c:null};lsSave();render();goTop();break;}
+    case 'goHole':{const i=+el.dataset.i;if(i<0||i>=r.holes.length)return;const idz=()=>{saveCourse(r);ui.hole=i;ui.sel=null;ui.over25=false;ui.draft={t:null,c:null};lsSave();render();goTop()};if(i===ui.hole+1&&!ui.card)pytajDziewiatke(r,r.holes[ui.hole],idz);else idz();break;}
     case 'finish':saveCourse(r);ui.card=true;lsSave();render();goTop();break;
     case 'confirmHalf':{const k=el.dataset.k;if(missingNos(halfHoles(r,k)).length)return;r.halves={...(r.halves||{}),[k]:today()};
       const both=isFull18(r)&&r.halves.f&&r.halves.b&&!missingNos(r.holes).length;
