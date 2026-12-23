@@ -365,10 +365,10 @@ html.hub .div .track::after{background:#cbd5e1}
 #hvRoot .hv-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;color:#0f172a}
 #hvRoot .hv-holes{display:flex;gap:4px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid #e2e8f0;align-items:center}
 #hvRoot .hv-holes .lb{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#475569;margin-right:6px}
-#hvRoot .hv-hb{width:38px;height:38px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:700;font-size:.9rem;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:0;color:#0f172a}
-#hvRoot .hv-hb small{font-size:.62rem;font-weight:600;margin-top:2px}
-#hvRoot .hv-hb[aria-pressed=true]{border:2px solid var(--hvacc);background:var(--hvacc-bg);color:var(--hvacc)}
-#hvRoot .hv-hb.ok{box-shadow:inset 0 -4px 0 #16a34a}#hvRoot .hv-hb.ok::after{content:'✓';position:absolute;top:-6px;right:-5px;background:#16a34a;color:#fff;border-radius:50%;width:15px;height:15px;font-size:.6rem;line-height:15px;text-align:center}#hvRoot .hv-hb{position:relative}
+html.hub #hvRoot .hv-hb{width:38px;height:38px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:700;font-size:.9rem;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:0;color:#0f172a}
+html.hub #hvRoot .hv-hb small{font-size:.62rem;font-weight:600;margin-top:2px}
+html.hub #hvRoot .hv-hb[aria-pressed=true]{border:2px solid var(--hvacc);background:var(--hvacc-bg);color:var(--hvacc)}
+html.hub #hvRoot .hv-hb.ok{box-shadow:inset 0 -4px 0 #16a34a}html.hub #hvRoot .hv-hb.ok::after{content:'✓';position:absolute;top:-6px;right:-5px;background:#16a34a;color:#fff;border-radius:50%;width:15px;height:15px;font-size:.6rem;line-height:15px;text-align:center}#hvRoot .hv-hb{position:relative}
 #hvRoot .hv-hb:disabled{opacity:.35;cursor:default}
 #hvRoot .hv-tv{display:flex;align-items:stretch;background:#0f172a;color:#fff;flex-wrap:wrap}
 #hvRoot .hv-tv .no{background:#1e3a8a;font-size:2.2rem;font-weight:800;padding:8px 22px;display:flex;align-items:center;min-width:84px;justify-content:center}
@@ -414,11 +414,11 @@ html.hub .div .track::after{background:#cbd5e1}
 #hvRoot .hv-est{color:#b45309;font-size:.72rem;font-weight:600}
 #hvRoot .hv-why{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px}
 #hvRoot .hv-why ul{margin:0;padding-left:18px}#hvRoot .hv-why li{margin:4px 0}#hvRoot .hv-sum{font-weight:700;margin-bottom:6px}
-@media (max-width:900px) and (orientation:portrait){#hvRoot #hvMap{height:66vh}}
+
 @media (max-width:900px){#hvRoot .hv-stage{grid-template-columns:1fr}#hvRoot .hv-pane+.hv-pane{border-left:0;border-top:3px solid #fff}#hvRoot #hvPaneB{height:360px}#hvRoot .hv-cols{grid-template-columns:1fr}}
 #hvRoot .hv-card.ro svg{touch-action:pan-y pinch-zoom}
 #hvRoot.hvmini .hv-bar,#hvRoot.hvmini .hv-pills{display:none}#hvRoot.hvmini{margin:10px 0}
-@media (max-width:760px){#hvRoot .hv-tv .no{font-size:1.7rem;padding:6px 14px;min-width:60px}#hvRoot .hv-tv .meta{gap:14px;padding:6px 12px;font-size:.68rem}#hvRoot .hv-tv .meta b{font-size:1.05rem}#hvRoot .hv-hb{width:40px;height:40px}#hvRoot .hv-seg{margin-left:0;flex-wrap:wrap}nav.tabs button{font-size:.88rem;padding:10px 2px}}
+@media (max-width:760px){#hvRoot .hv-tv .no{font-size:1.7rem;padding:6px 14px;min-width:60px}#hvRoot .hv-tv .meta{gap:14px;padding:6px 12px;font-size:.68rem}#hvRoot .hv-tv .meta b{font-size:1.05rem}#hvRoot .hv-seg{margin-left:0;flex-wrap:wrap}nav.tabs button{font-size:.88rem;padding:10px 2px}}
 .mpobr{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0}.mpobr i{display:block;height:100%;background:var(--green);width:0}
 .settabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:12px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px}.settabs button{border:0;background:transparent;border-radius:8px;padding:10px 2px;font-weight:600;color:var(--muted)}.settabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 @media (max-width:420px){.settabs button{font-size:.86rem}}
@@ -428,6 +428,41 @@ html.hub .div .track::after{background:#cbd5e1}
 #app .hv-th svg{display:block;width:100%;aspect-ratio:4/3;background:#5e8a48}
 #app .hv-th figcaption{font-size:.78rem;padding:5px 8px;display:flex;gap:4px 8px;align-items:center;flex-wrap:wrap}#app .hv-ths{display:inline-flex;gap:3px;align-items:center;white-space:nowrap}#app .hv-thumbs{margin-bottom:12px}
 #app .hv-thmore{grid-column:1/-1;justify-self:start}
+nav.tabs svg{display:none}
+@media (max-width:760px){
+html.tel header.top{background:#1d4d38;border:0;color:#fff}html.tel body::before{background:#1d4d38}html.tel header.top .in{padding:9px 16px;flex-wrap:nowrap}html.tel header.top h1{font-size:1.2rem}html.tel header.top select{color:#fff;background:rgba(255,255,255,.14);border-color:transparent}html.tel header.top select option{color:#111}
+html.tel nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:8;border:0;border-top:1px solid var(--line);border-radius:0;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));background:var(--surface);color:var(--ink);gap:0}
+html.tel nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.74rem;font-weight:600;padding:6px 0 4px;border-radius:12px;color:var(--muted);min-width:0}
+html.tel nav.tabs svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}
+html.tel nav.tabs button[aria-current=page]{background:transparent;color:var(--green)}html.tel nav.tabs button[aria-current=page] svg{stroke-width:2.500}
+html.tel .wrap{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}html.tel .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+html.tel.wpis nav.tabs{display:none}html.tel.wpis .wrap{padding-bottom:40px}
+html.tel .panel{border-radius:16px;border-color:transparent;box-shadow:0 1px 3px rgba(20,40,30,.10)}html.tel .btn{border-radius:12px}
+html.tel [style*="position:sticky"]{bottom:calc(58px + env(safe-area-inset-bottom,0px))!important;padding-bottom:18px!important}
+}
+/* golf-v28: mapa na telefonie */
+.tm{margin:0 -14px;color:var(--ink)}
+.tm .tgora{display:flex;gap:10px;align-items:center;padding:10px 14px 8px}.tm .tgora select{flex:1;min-width:0;border:0;background:transparent;font-family:"Barlow Condensed","Arial Narrow",Barlow,sans-serif;font-weight:700;font-size:1.35rem;padding:4px 0;text-overflow:ellipsis}
+.tm .ttee{display:flex;gap:2px}.tm .ttee button{width:40px;height:44px;border:0;background:transparent;display:grid;place-items:center;padding:0}.tm .ttee i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.35);box-shadow:0 0 0 0 transparent}.tm .ttee button[aria-pressed=true] i{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--green)}
+.tm .tdol{display:flex;gap:6px;overflow-x:auto;padding:2px 14px 10px;scrollbar-width:none;scroll-snap-type:x proximity}.tm .tdol::-webkit-scrollbar{display:none}
+.tm .tdol button{flex:0 0 44px;height:44px;border-radius:13px;border:0;background:var(--surface);font-weight:700;font-size:1.05rem;position:relative;padding:0;line-height:1.05;scroll-snap-align:center;color:var(--ink)}.tm .tdol button small{display:block;font-size:.68rem;font-weight:600}
+.tm .tdol button[aria-pressed=true]{background:var(--green);color:#fff}.tm .tdol button[aria-pressed=true] small{color:#fff!important}.tm .tdol button:disabled{opacity:.35}
+.tm .tdol .ok::after,.tm .tdol .nt::after{content:"";position:absolute;right:5px;top:5px;width:8px;height:8px;border-radius:50%;background:#22a35a}.tm .tdol .nt::after{background:#e2a11b}
+#hvRoot.tm .hv-stage{display:block;position:relative;height:clamp(380px,calc(100dvh - 262px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),760px);background:#15261b;overflow:hidden}
+#hvRoot.tm.w .hv-stage{height:clamp(320px,52dvh,560px);border-radius:16px}
+#hvRoot.tm .hv-pane{position:absolute;inset:0;border:0!important;height:auto!important}#hvRoot.tm .hv-pane svg{position:absolute;inset:0;width:100%!important;height:100%!important}
+#hvRoot.tm .hv-stage:not(.gr) #hvPaneB,#hvRoot.tm .hv-stage.gr #hvPaneA{visibility:hidden}
+#hvRoot.tm.ro svg{touch-action:pan-y}
+.tm .tinf{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:10px;background:rgba(12,26,18,.78);color:#fff;border-radius:14px;padding:6px 14px 6px 12px;pointer-events:none;z-index:2}.tm .tinf .no{font-family:"Barlow Condensed","Arial Narrow",Barlow,sans-serif;font-size:2.1rem;font-weight:700;line-height:1}.tm .tinf div div{font-size:.84rem;line-height:1.25}.tm .tinf b{font-weight:700}.tm .tinf .dl{font-size:1.02rem!important;font-weight:700}
+.tm .tprz{position:absolute;right:10px;top:10px;display:flex;background:rgba(12,26,18,.78);border-radius:14px;padding:4px;z-index:2}.tm .tprz button{border:0;background:transparent;color:#fff;font-weight:600;font-size:.92rem;padding:9px 13px;border-radius:11px}.tm .tprz button[aria-pressed=true]{background:#fff;color:#16201b}
+.tm .tstr{position:absolute;bottom:14px;width:50px;height:50px;border-radius:50%;border:0;background:rgba(12,26,18,.72);color:#fff;font-size:1.5rem;line-height:1;z-index:2}.tm .tstr.l{left:12px}.tm .tstr.p{right:12px}.tm .tstr:disabled{opacity:.3}
+.tm .tpom{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(12,26,18,.78);color:#fff;border-radius:12px;padding:8px 13px;font-size:.88rem;z-index:2;white-space:nowrap;pointer-events:none}.tm .attr{left:50%;right:auto!important;bottom:2px!important;transform:translateX(-50%);font-size:.52rem!important;background:none!important;opacity:.75;white-space:nowrap}
+#hvRoot.tm .tinf .hv-sym{width:30px;height:30px;font-size:1.1rem;margin-left:4px;transform:scale(.92)}
+.tm .tpod{padding:12px 14px 0}.tm .hv-pills{border:0;padding:12px 14px 0;gap:6px}.tm .takc{display:flex;gap:8px;padding:12px 14px 4px}.tm .takc .hv-btn{border-radius:12px;padding:12px 14px;font-size:.95rem}.tm .takc #hvSave{flex:1;background:var(--green);border-color:var(--green);color:#fff}.tm .takc #hvSave:disabled{background:#dcefe3;border-color:#dcefe3;color:#1d6b43;opacity:1}
+.tm details.wiecej{margin:10px 14px 0;background:var(--surface);border-radius:14px;padding:2px 14px}.tm details.wiecej summary{padding:12px 0;font-weight:600;cursor:pointer}.tm .hv-cols{padding:4px 0 14px!important}
+.nota{background:var(--surface);border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 1px 3px rgba(20,40,30,.10)}.nota .chips{margin:10px 0}.nota textarea{width:100%;min-height:76px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.nota .nl{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.nota .nl:first-of-type{border-top:0}.nota .nl .ix{flex:0 0 26px;height:26px;border-radius:50%;background:#e2a11b;color:#16201b;font-weight:700;display:grid;place-items:center;font-size:.85rem}.nota .nl .ix.b{background:var(--surface2)}
+@media (prefers-color-scheme:dark){.tm .takc #hvSave:disabled{background:#25402f;border-color:#25402f;color:#9fd9b6}}
 </style>
 </head>
 <body>
@@ -436,11 +471,11 @@ html.hub .div .track::after{background:#cbd5e1}
   <select id="playerSel" class="inp" aria-label="Gracz" style="max-width:170px;padding:5px 8px;font-size:.92rem"></select>
   <span class="sync" id="sync"><span class="dot"></span><span>lokalnie</span></span>
   <nav class="tabs" id="tabs">
-    <button data-act="view" data-v="round">Runda</button>
-    <button data-act="view" data-v="analysis">Analiza</button>
-    <button data-act="view" data-v="compare">Porównanie</button>
-    <button data-act="view" data-v="maps">Mapy</button>
-    <button data-act="view" data-v="settings">Ustawienia</button>
+    <button data-act="view" data-v="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4l11 4-11 4"/><path d="M3 21h8"/></svg><span>Runda</span></button>
+    <button data-act="view" data-v="analysis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg><span>Analiza</span></button>
+    <button data-act="view" data-v="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13M7 17l-3-3M7 17l3-3M17 20V7M17 7l-3 3M17 7l3 3"/></svg><span>Porównanie</span></button>
+    <button data-act="view" data-v="maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13.5L9 17.500l6 2.500 6-2.500V4l-6 2.500z"/><path d="M9 4v13.500M15 6.500V20"/></svg><span>Mapy</span></button>
+    <button data-act="view" data-v="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/></svg><span>Ustawienia</span></button>
   </nav>
 </div></header>
 <main class="wrap" id="app"></main>
@@ -452,8 +487,8 @@ const SYM=['!','+','0','−','−−'];
 const GCOL=['var(--g0)','var(--g1)','var(--g2)','var(--g3)','var(--g4)'];
 const LS='golf-shotlog-v1';
 const $=s=>document.querySelector(s);
-const APP_VER='golf-v27'; // = WERSJA w sw.js – podbijać razem
-const HUB=(()=>{try{return window.self!==window.top}catch(e){return true}})();if(HUB)document.documentElement.classList.add('hub');
+const APP_VER='golf-v28'; // = WERSJA w sw.js – podbijać razem
+const HUB=(()=>{try{return window.self!==window.top}catch(e){return true}})();document.documentElement.classList.add(HUB?'hub':'tel');
 // HUB: h3 + treść do następnego h3 → biała karta (wygląd jak MÓJ MAJĄTEK); filtry analizy → pasek
 function hubKarty(app){if(!HUB)return;const k=[...app.children];let sec=null;k.forEach(el=>{if(el.tagName==='H3'){sec=document.createElement('section');sec.className='hcard';app.insertBefore(sec,el)}if(sec&&el!==sec)sec.appendChild(el);else if(!sec&&el.classList&&el.classList.contains('row')&&el.querySelector('select')){const w=document.createElement('div');w.className='hfilters';app.insertBefore(w,el);w.appendChild(el)}})}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1822,7 +1857,14 @@ function act(e){
     case 'mapOn':ui.mapOn=!ui.mapOn;HV.st=null;render();break;
     case 'rmap':ui.view='rmap';ui.rmap=el.dataset.id;ui.rmapNo=+el.dataset.no||0;ui.rmapCard=ui.card;HV.st=null;render();window.scrollTo(0,0);break;
     case 'rmapBack':if(HV.st&&HV.st.dirty&&!ask(el,'rmapb','Pozycje na tym dołku nie są zapisane. Wyjść bez zapisu?',{ok:'Wyjdź bez zapisu',danger:true,onOk:()=>{HV.st=null;ui.view='round';ui.rid=ui.rmap;ui.card=!!ui.rmapCard;render()}}))break;HV.st=null;ui.view='round';ui.rid=ui.rmap;ui.card=!!ui.rmapCard;render();window.scrollTo(0,0);break;
-    case 'mapNo':{const m=mapSt();m.no=+el.dataset.no;mapSave(m);HV.st=null;render();break;}
+    case 'mapTee':{const m=mapSt();m.tee=el.dataset.k;mapSave(m);HV.st=null;render();break;}
+    case 'notaNowa':ui.nota={pole:el.dataset.c,dolek:+el.dataset.n,temat:'Fairway',txt:'',xy:null,cel:false};render();break;
+    case 'notaTemat':notaTxt();ui.nota.temat=el.dataset.k;render();break;
+    case 'notaCel':notaTxt();ui.nota.cel=true;render();document.getElementById('hvStage')?.scrollIntoView({behavior:'smooth',block:'center'});break;
+    case 'notaNie':ui.nota=null;render();break;
+    case 'notaZapisz':{notaTxt();const N=ui.nota;if(!N.txt&&!N.xy){toast('Wpisz uwagę albo zaznacz miejsce');break}S.settings.uwagiMap=notyW().concat([{id:'u'+Date.now().toString(36),pole:N.pole,dolek:N.dolek,temat:N.temat,txt:(N.txt||'').trim(),xy:N.xy||null,data:today()}]);ui.nota=null;touchSettings();toast('Uwaga zapisana');render();break;}
+    case 'notaUsun':S.settings.uwagiMap=notyW().filter(x=>x.id!==el.dataset.id);touchSettings();render();break;
+    case 'mapNo':{ui.nota=null;const m=mapSt();m.no=+el.dataset.no;mapSave(m);HV.st=null;render();break;}
     case 'mapGet':mapPobierz(el.dataset.id||null);break;
     case 'setTab':ui.setTab=el.dataset.k;setSub($('#app'));window.scrollTo(0,0);break;
     case 'toggleNew':ui.newOpen=!ui.newOpen;render();break;
@@ -2183,6 +2225,7 @@ function hvSend(st,zm){if(!HUB)return hvSendPhone(st,zm);const dane=hvDane(st);c
 function hvBounds(st){const G=st.G,xs=[G.tee[0],0],ys=G.line.map(p=>p[1]).concat([0]);for(const k in G.TS){xs.push(G.TS[k][0]);ys.push(G.TS[k][1])}
   st.balls.forEach(b=>{xs.push(b.x);ys.push(b.y)});
   const z=hvZoomVB(st),x0=Math.min(...xs)-28,x1=Math.max(Math.max(...xs)+40,z[0]+z[2]+8),w=x1-x0,Y0=Math.min(Math.min(...ys)-45,z[1]-6),Y1=Math.max(Math.max(...ys)+45,z[1]+z[3]+6),h=Math.max(w/2.05,Y1-Y0),cy=(Y0+Y1)/2;
+  if(!HUB){const H=Y1-Y0,g=H*(st.mode==='runda'?.09:.05),d=st.mode==='runda'?0:H*(st.wpis?.13:.10);return [x0,Y0-g,w,H+g+d]}
   return [x0,cy-h/2,w,h]}
 /* okienko greenu: kadr stały (wokół środka greenu, nie flagi) – przy przesuwaniu flagi obraz się nie przesuwa */
 function hvZoomVB(st){const G=st.G;if(G._zvb)return G._zvb;const L=G.line,q=L[Math.max(0,L.length-2)],d=Math.hypot(q[0],q[1])||1;const c=[q[0]/d*4,q[1]/d*4];
@@ -2226,16 +2269,16 @@ function hvPenPos(st,i){if(st.kpos[i])return st.kpos[i];const s=st.shots[i],a=st
   const b=st.balls[i+1]||a;const R=st._u||1;return [b.x-R*22,b.y+R*16]}
 function hvZoomLabels(st,svg,vb,u,par){const items=[];st.balls.forEach((b,i)=>{const s=st.shots[i];if(i>0&&s.mm<40)items.push({b,i,s})});if(!items.length)return;
   const g=hvMk('g',{style:'pointer-events:none'},par||svg);const fs=u*13,h=fs*1.9;
-  const R0=svg.getBoundingClientRect();const visW=R0.width*u,visH=R0.height*u,cx=vb[0]+vb[2]/2,cy=vb[1]+vb[3]/2;const right=cx+visW/2-u*12,top=cy-visH/2+u*44;
+  const R0=svg.getBoundingClientRect();const visW=R0.width*u,visH=R0.height*u,cx=vb[0]+vb[2]/2,cy=vb[1]+vb[3]/2;const right=cx+visW/2-u*12,top=cy-visH/2+u*(HUB?44:84);
   items.forEach((it,k)=>{const y=top+k*h,s=it.s;
     const txt=`${s.num} · ${hvTypeName(s.t)} ${s.est?'~':''}${hvFmtD(s)}${s.t==='putt'&&it.i===st.shots.length-1&&st.h.done?' – trafiony':''}`;
     const w=txt.length*fs*0.56+fs*1.2,x=right-w;
     hvMk('line',{x1:it.b.x,y1:it.b.y,x2:x,y2:y,stroke:'rgba(255,255,255,.75)','stroke-width':u*1.2,'stroke-dasharray':`${u*3} ${u*2}`},g);
     hvMk('rect',{x,y:y-h*.42,width:w,height:h*.84,rx:h*.42,fill:'rgba(15,23,42,.88)',stroke:HV_GC[s.g],'stroke-width':u*2.2},g);
     const t=hvMk('text',{x:x+fs*.6,y,'dominant-baseline':'central','font-size':fs,'font-weight':700,fill:'#fff'},g);t.textContent=txt})}
-function hvScene(st,svg,id,vb,isZoom){svg.setAttribute('viewBox',vb.join(' '));svg.setAttribute('preserveAspectRatio',isZoom?'xMidYMid slice':'xMidYMid meet');
+function hvScene(st,svg,id,vb,isZoom){svg.setAttribute('viewBox',vb.join(' '));svg.setAttribute('preserveAspectRatio',isZoom&&HUB?'xMidYMid slice':'xMidYMid meet');
   /* wydajność: teren rysowany raz (warstwa statyczna, klucz: dołek, podkład, rozmiar, kadr), piłki/tory w warstwie dynamicznej */
-  const R0=svg.getBoundingClientRect(),u=1/(isZoom||HUB?Math.max:Math.min)((R0.width||800)/vb[2],(R0.height||1)/vb[3]);if(!isZoom)st._u=u;
+  const R0=svg.getBoundingClientRect(),u=1/(HUB?Math.max:Math.min)((R0.width||800)/vb[2],(R0.height||1)/vb[3]);if(!isZoom)st._u=u;
   const SAT=hvSat(st),view=SAT?HV.view:'mapa';
   const tkey=[st.mode,st.courseId,st.no,view,Math.round(R0.width),Math.round(R0.height),isZoom?'z':vb.map(v=>v.toFixed(1)).join(',')].join('|');
   let T=svg.querySelector('g.hv-terr');const rebuild=!T||svg.dataset.tkey!==tkey;
@@ -2248,7 +2291,7 @@ function hvTerrain(st,svg,id,vb,isZoom,root,u,SAT,view){
   if(!SAT&&view!=='mapa')view='mapa';
   const G=st.G,O=G.obj;
   const inV=(x,y,m)=>x>vb[0]-m&&x<vb[0]+vb[2]+m&&y>vb[1]-m&&y<vb[1]+vb[3]+m;
-  hvMk('rect',{x:vb[0]-400,y:vb[1]-400,width:vb[2]+800,height:vb[3]+800,fill:'#5e8a48'},root);
+  hvMk('rect',{x:vb[0]-400,y:vb[1]-400,width:vb[2]+800,height:vb[3]+800,fill:HUB||view==='mapa'?'#5e8a48':'#1b3323'},root);
   /* korony drzew: jedna ścieżka zamiast tysięcy kółek */
   const circ=(x,y,r)=>`M${(x-r).toFixed(1)},${y.toFixed(1)}a${r.toFixed(1)},${r.toFixed(1)} 0 1,0 ${(2*r).toFixed(1)},0a${r.toFixed(1)},${r.toFixed(1)} 0 1,0 ${(-2*r).toFixed(1)},0`;
   const CR=G.crowns.filter(t=>inV(t.x,t.y,8));
@@ -2329,7 +2372,7 @@ function hvDyn(st,svg,id,vb,isZoom,root,u){const G=st.G,flag=st.flag,shots=st.sh
     const A=hvArc(a,b,s.t==='tee'||s.t==='tee3'?0.08:(s.mm>40?0.05:0)),w=u*(isZoom?(s.mm<5?2.2:3):3.2);
     hvMk('path',{d:A.d,fill:'none',stroke:'#fff','stroke-width':w*2.3,opacity:.35,'stroke-linecap':'round','data-i':i},tr);
     hvMk('path',{d:A.d,fill:'none',stroke:HV_GC[s.g],'stroke-width':w,'stroke-linecap':'round','data-i':i,'stroke-dasharray':s.water?`${u*8} ${u*5}`:''},tr);
-    if(showLbl&&(isZoom?near:!near)&&A.len>u*40&&!s.water){const fl=st.FL[i];const L=s.t==='putt'?(i===shots.length-1?'trafiony':'≈'+Math.round(fl/HV_KROK)+' kr.'):'≈'+Math.round(fl)+' m';
+    if(showLbl&&(isZoom?near:!near)&&A.len>u*(HUB||isZoom?40:85)&&!s.water){const fl=st.FL[i];const L=s.t==='putt'?(i===shots.length-1?'trafiony':'≈'+Math.round(fl/HV_KROK)+' kr.'):'≈'+Math.round(fl)+' m';
       hvPill(labs,A.mid[0],A.mid[1]-u*12,L,u*10.5,'rgba(255,255,255,.92)','#0f172a')}}
   // znaczniki kar (przeciągane)
   shots.forEach((s,i)=>{if(!s.pk)return;const nb=balls[i+1];if(!s.water&&!nb)return;
@@ -2351,7 +2394,8 @@ function hvDyn(st,svg,id,vb,isZoom,root,u){const G=st.G,flag=st.flag,shots=st.sh
   const pion=hvPortrait();let nrT=0;if(!isZoom)for(const k in G.TS){const q=G.TS[k],z=u*7;const g=hvMk('g',{class:'hv-teeMk','data-t':k,style:st.mode==='runda'?'cursor:pointer':''},root);
     hvMk('rect',{x:q[0]-z,y:q[1]-z,width:2*z,height:2*z,rx:z*.3,fill:HV_TEECOL[k]||'#94a3b8',stroke:k===st.curTee?'#2563eb':'#fff','stroke-width':k===st.curTee?u*2.5:u*1.2},g);
     hvMk('title',{},g).textContent='Tee '+k+(G.U.tees[k].len?' ('+G.U.tees[k].len+' m)':'')+(st.mode==='runda'&&!st.ro?' – kliknij, aby zacząć stąd':'');
-    if(st.mode!=='runda'&&showLbl){const op=k+(G.U.tees[k].len?' '+G.U.tees[k].len+' m':'');if(pion)hvPill(g,q[0]+(nrT++%2?-1:1)*u*(16+op.length*3.4),q[1],op,u*11);else hvPill(g,q[0],q[1]-u*16,op,u*10)}}
+    if(st.mode!=='runda'&&showLbl&&!(st.pom&&!HUB)){const op=k+(G.U.tees[k].len?' '+G.U.tees[k].len+' m':'');if(pion)hvPill(g,q[0]+(nrT++%2?-1:1)*u*(16+op.length*3.4),q[1],op,u*11);else hvPill(g,q[0],q[1]-u*16,op,u*10)}}
+  if(!HUB){telDyn(st,root,u);root.appendChild(fg)}
   // piłki
   balls.forEach((b,i)=>{const s=shots[i];if(!isZoom&&i>0&&s.mm<5)return;
     if(i>0&&shots[i-1].mm===s.mm&&Math.hypot(balls[i-1].x-b.x,balls[i-1].y-b.y)<0.5&&!isZoom)return;
@@ -2362,7 +2406,7 @@ function hvDyn(st,svg,id,vb,isZoom,root,u){const G=st.G,flag=st.flag,shots=st.sh
     const t=hvMk('text',{x:b.x,y:b.y,'text-anchor':'middle','dominant-baseline':'central','font-size':R*.95,'font-weight':800,fill:'#0f172a'},g);t.textContent=s.num;
     hvMk('circle',{cx:b.x,cy:b.y,r:R*1.6,fill:'transparent'},g);
     if(showLbl&&i===0&&!isZoom)hvPill(g,b.x,b.y-R*2.15,'Tee '+(st.curTee||''),u*10.5);
-    if(showLbl&&i>0&&!isZoom)hvPill(g,b.x,b.y-R*2.15,(s.est?'~':'')+hvFmtD(s),u*10.5)});
+    if(showLbl&&i>0&&!isZoom&&(HUB||s.mm>=90))hvPill(g,b.x,b.y-R*2.15,(s.est?'~':'')+hvFmtD(s),u*10.5)});
   if(isZoom)root.appendChild(fg);   // flaga nad piłkami – łatwo ją chwycić
   if(isZoom&&showLbl)hvZoomLabels(st,svg,vb,u,root);
   if(!isZoom){const z=hvZoomVB(st);hvMk('rect',{x:z[0],y:z[1],width:z[2],height:z[3],fill:'none',stroke:'#fff','stroke-width':u*1.5,'stroke-dasharray':`${u*5} ${u*3}`,rx:u*4},root)}}
@@ -2378,7 +2422,7 @@ function hvHeader(st){const $q=id=>document.getElementById(id);
       lb.textContent=names[d]?names[d]+' · '+(d>0?'+':'')+d:(d>0?'+':'')+d+' do par';lb.style.color=d<0?'#93c5fd':d===0?'#cbd5e1':'#fca5a5'}else{sym.textContent='–';lb.textContent=''}
     let p='';if(h.par>=4)p+=`<span class="hv-pill ${h.fir==='hit'?'ok':'no'}">FIR: ${h.fir==='hit'?'tak':h.fir==='L'?'lewo':h.fir==='R'?'prawo':h.fir==='S'?'krótko':'–'}</span>`;
     if(s)p+=`<span class="hv-pill ${s.gir?'ok':'no'}">GIR: ${s.gir?'tak':'nie'}</span><span class="hv-pill">Putty: ${s.putts}</span><span class="hv-pill ${s.pen?'no':''}">Kara: ${s.pen}</span>`;
-    p+=`<span class="hv-pill ${st.status==='potwierdzony'?'ok':''}" title="Układ dołka (kształty pola) – wersja ${st.wersja}">Układ: ${esc(st.status||'?')}</span>`;
+    if(HUB)p+=`<span class="hv-pill ${st.status==='potwierdzony'?'ok':''}" title="Układ dołka (kształty pola) – wersja ${st.wersja}">Układ: ${esc(st.status||'?')}</span>`;
     $q('hvPills').innerHTML=p}
   else{const U=st.G.U,cc=courseById(st.courseId);$q('hvNo').textContent=st.no;$q('hvPar').textContent=(cc&&cc.pars&&cc.pars[st.no-1])||U.par||'–';$q('hvLen').textContent=st.len+' m';$q('hvSi').textContent=(cc&&cc.si&&cc.si[st.no-1])||'–';$q('hvTee').textContent=st.curTee||'–';
     $q('hvPills').innerHTML=`<span class="hv-pill ${st.status==='potwierdzony'?'ok':''}">Układ: ${esc(st.status||'?')} · wersja ${st.wersja}</span>`+(U.uwagi?`<span class="hv-pill" title="${esc(U.uwagi)}">uwagi ⓘ</span>`:'')}}
@@ -2447,7 +2491,7 @@ let hvRaf=0;const hvDrawSoon=()=>{if(!hvRaf)hvRaf=requestAnimationFrame(()=>{hvR
 function hvDraw(){const st=HV.st;if(!st||!st.G)return;if(st.mode==='runda')st.FL=st.balls.map((a,i)=>{const L=hvShotLen(st,i);return L==null?0:L});const A=document.getElementById('hvMap'),B=document.getElementById('hvZoom');if(!A||!B)return;
   if(!st.vbA)st.vbA=hvBounds(st);hvScene(st,A,'hvA',st.vbA,false);hvScene(st,B,'hvB',hvZoomVB(st),true);hvBar();if(st.mode==='runda')hvList(st)}
 
-function hvShell(st,holesHtml){const ro=st.ro;
+function hvShell(st,holesHtml){if(!HUB)return telShell(st,holesHtml);const ro=st.ro;
   return `<div class="hv-card${ro?' ro':''}">
   ${holesHtml}
   <div class="hv-tv"><div class="no" id="hvNo"></div>
@@ -2473,7 +2517,8 @@ function hvShell(st,holesHtml){const ro=st.ro;
       <p class="small muted" style="margin-top:10px">Rozstawienie: odległość do flagi z zapisu (linia dołka); bok z FIR; uderzenia z bunkra w najbliższym wykrytym bunkrze w zapisanej odległości; putt 1 krok = 0,9 m.${st.legacy?' Kary tej rundy przypisane regułą (runda sprzed kar przy uderzeniu).':''}</p></div></div>`:''}
   </div>`}
 
-function hvHolesRound(r,no){return `<div class="hv-holes"><span class="lb">Dołek</span>${r.holes.map(h=>{const s=holeStats(h),d=s?s.strokes-h.par:null;const ok=!!hvLayoutFor(r.courseId,h.no);
+function hvHolesRound(r,no){if(!HUB){const sv=hvSaved(r.id);return `<div class="tdol">${r.holes.map(h=>{const q=holeStats(h),d=q?q.strokes-h.par:null;return `<button class="hv-hb0 hv-hb${sv.has(h.no)?' ok':''}" data-hvno="${h.no}" aria-pressed="${h.no===no}" ${hvLayoutFor(r.courseId,h.no)&&q?'':'disabled'}>${h.no}<small style="color:${d==null?'var(--muted)':d<0?'#1d4ed8':d===0?'var(--muted)':'#b4452f'}">${d==null?'·':(d>0?'+':'')+d}</small></button>`}).join('')}</div>`}
+  return `<div class="hv-holes"><span class="lb">Dołek</span>${r.holes.map(h=>{const s=holeStats(h),d=s?s.strokes-h.par:null;const ok=!!hvLayoutFor(r.courseId,h.no);
   return `<button class="hv-hb${hvSaved(r.id).has(h.no)?' ok':''}" data-hvno="${h.no}" aria-pressed="${h.no===no}" ${ok?'':'disabled title="Brak układu dołka"'}>${h.no}<small style="color:${d==null?'#94a3b8':d<0?'#1d4ed8':d===0?'#334155':d<=1?'#c2410c':'#991b1b'}">${d==null?'·':(d>0?'+':'')+d}</small></button>`}).join('')}</div>`}
 
 /* karta rundy: sekcja widoku dołka (dane w window.__GOLF__) */
@@ -2482,20 +2527,65 @@ function renderHoleView(r){if(!hvHasLayouts(r))return '';
   if(!no){const h=r.holes.find(h=>holeStats(h)&&hvLayoutFor(r.courseId,h.no));no=h?h.no:null}
   if(!no)return '';
   if(!HV.st||HV.st.rid!==r.id||HV.st.no!==no||HV.st.mode!=='runda')HV.st=hvBuild({mode:'runda',rid:r.id,no,courseId:r.courseId,ro:(!HUB&&hvLocked(r))||ui.view==='holemap'});
-  return `<h3>Widok dołka</h3>${hvZatwHtml(r)}<div id="hvRoot">${hvShell(HV.st,hvHolesRound(r,no))}</div>`}
+  return HUB?`<h3>Widok dołka</h3>${hvZatwHtml(r)}<div id="hvRoot">${hvShell(HV.st,hvHolesRound(r,no))}</div>`:`<div id="hvRoot" class="tm${HV.st.ro?' ro':''}">${hvShell(HV.st,hvHolesRound(r,no))}</div><div style="margin-top:12px">${hvZatwHtml(r)}</div>`}
+/* ---- golf-v28: jedna mapa na ekran (cały dołek / green), pomiar dotknięciem, uwagi do dołka ---- */
+function telShell(st,holesHtml){const r=st.mode==='runda',w=st.wpis;HV.view='widok';st.showLbl=!mapSt().bezOdl;
+  return `${holesHtml}
+  <div class="hv-stage${st.gr?' gr':''}" id="hvStage">
+    <div class="hv-pane" id="hvPaneA"><svg id="hvMap"></svg></div>
+    <div class="hv-pane" id="hvPaneB"><svg id="hvZoom"></svg></div>
+    <div class="tinf"><span class="no" id="hvNo"></span><div><div class="dl" id="hvLen"></div><div>Par <b id="hvPar"></b> · SI <b id="hvSi"></b><span id="hvTee" hidden></span></div></div>${r?'<span class="hv-sym" id="hvSym"></span><span id="hvLbl" hidden></span>':''}</div>
+    <div class="tprz"><button data-tprz="0" aria-pressed="${!st.gr}">Dołek</button><button data-tprz="1" aria-pressed="${!!st.gr}">Green</button></div>
+    ${r||w?'':`<button class="tstr l" data-tkrok="-1" aria-label="Poprzedni dołek">‹</button><button class="tstr p" data-tkrok="1" aria-label="Następny dołek">›</button>`}
+    ${r?'':'<div class="tpom" id="tPom"></div>'}
+    <div class="attr">© OpenStreetMap · Esri, Maxar, Earthstar Geographics</div><span id="hvFlagW" hidden></span>
+    <div class="hv-tip" id="hvTip"></div></div>
+  ${r?`<div class="takc">${st.ro?'':'<button class="hv-btn sec" id="hvReset" aria-label="Przywróć rozstawienie">↺</button>'}<button class="hv-btn sec" id="hvPlay" aria-label="Odtwórz dołek">▶</button>${st.ro?'':'<button class="hv-btn" id="hvSave" disabled></button>'}</div><div class="hv-pills" id="hvPills"></div>
+  <details class="wiecej"><summary>Uderzenia i ocena dołka</summary><div class="hv-cols"><div><div style="overflow-x:auto"><table class="hv-tab"><thead><tr><th>#</th><th>Rodzaj</th><th>Kij</th><th class="n">Do flagi</th><th class="n">Długość</th><th></th></tr></thead><tbody id="hvList"></tbody></table></div></div><div class="hv-why" id="hvWhy"></div></div></details>`:'<div id="hvPills" hidden></div>'}`}
+function telMount(root,st){const stage=document.getElementById('hvStage');if(!stage||HUB)return;
+  const gdzie=root.querySelector('.tdol [aria-pressed=true]');if(gdzie){const p=gdzie.parentElement;p.scrollLeft=gdzie.offsetLeft-p.clientWidth/2+22}
+  stage.querySelectorAll('[data-tprz]').forEach(b=>b.onclick=()=>{st.gr=b.dataset.tprz==='1';stage.classList.toggle('gr',st.gr);stage.querySelectorAll('[data-tprz]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  const krok=d=>{if(st.mode!=='pole'||st.wpis)return;const m=mapSt(),n=m.no+d;if(!hvLayoutFor(m.id,n))return;m.no=n;mapSave(m);ui.nota=null;HV.st=null;render()};
+  stage.querySelectorAll('[data-tkrok]').forEach(b=>{b.disabled=!hvLayoutFor(st.courseId,st.no+ +b.dataset.tkrok);b.onclick=()=>krok(+b.dataset.tkrok)});
+  if(st.mode!=='pole')return;telPom(st);
+  let t0=null;stage.addEventListener('touchstart',e=>{t0=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+  stage.addEventListener('touchend',e=>{if(!t0)return;const q=e.changedTouches[0],dx=q.clientX-t0[0],dy=q.clientY-t0[1];t0=null;if(Math.abs(dx)>70&&Math.abs(dy)<45)krok(dx<0?1:-1)},{passive:true});
+  ['hvMap','hvZoom'].forEach(id=>{const svg=document.getElementById(id);svg.addEventListener('click',e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());
+    if(ui.nota&&ui.nota.cel){ui.nota.xy=st.G.Ti([q.x,q.y]).map(v=>Math.round(v*10)/10);ui.nota.cel=false;notaTxt();render();document.querySelector('.nota')?.scrollIntoView({behavior:'smooth',block:'center'});return}
+    st.pom=st.pom&&Math.hypot(st.pom[0]-q.x,st.pom[1]-q.y)<(st._u||1)*22?null:[q.x,q.y];telPom(st);hvDraw()})})}
+function telPom(st){const e=document.getElementById('tPom');if(!e)return;if(ui.nota&&ui.nota.cel){e.textContent='Dotknij miejsca na mapie';return}
+  if(!st.pom){e.textContent='Dotknij mapy, aby zmierzyć';return}const t=st.G.TS[st.curTee]||st.G.tee,D=(a,b)=>Math.round(Math.hypot(a[0]-b[0],a[1]-b[1]));e.innerHTML=`od tee <b>${D(st.pom,t)} m</b> · do flagi <b>${D(st.pom,st.flag)} m</b>`}
+function telDyn(st,root,u){if(HUB||st.mode!=='pole')return;
+  notyDla(st.courseId,st.no).forEach((n,i)=>{if(!n.xy)return;const q=st.G.T(n.xy);hvMk('circle',{cx:q[0],cy:q[1],r:u*11,fill:'#e2a11b',stroke:'#fff','stroke-width':u*2},root);const t=hvMk('text',{x:q[0],y:q[1],'text-anchor':'middle','dominant-baseline':'central','font-size':u*12,'font-weight':800,fill:'#16201b'},root);t.textContent=i+1});
+  if(!st.pom)return;const a=st.G.TS[st.curTee]||st.G.tee,p=st.pom,f=st.flag;
+  [[a,p],[p,f]].forEach(([x,y])=>{hvMk('line',{x1:x[0],y1:x[1],x2:y[0],y2:y[1],stroke:'#0c1a12','stroke-width':u*4,opacity:.45,'stroke-linecap':'round'},root);hvMk('line',{x1:x[0],y1:x[1],x2:y[0],y2:y[1],stroke:'#fff','stroke-width':u*2,'stroke-linecap':'round'},root)});
+  hvMk('circle',{cx:p[0],cy:p[1],r:u*9,fill:'rgba(255,255,255,.25)',stroke:'#fff','stroke-width':u*2.5},root);hvMk('circle',{cx:p[0],cy:p[1],r:u*2,fill:'#fff'},root);
+  [[a,p],[p,f]].forEach(([x,y])=>{const d=Math.hypot(x[0]-y[0],x[1]-y[1]);if(d>u*46)hvPill(root,(x[0]+y[0])/2,(x[1]+y[1])/2,Math.round(d)+' m',u*13,'#fff','#16201b')})}
+/* uwagi do dołka: S.settings.uwagiMap – idą do HUB z ustawieniami (golf_ustawienia), zmian w HUB nie trzeba */
+const NOTY=['Fairway','Bunkier','Green','Drzewa','Woda','Tee','Odległość'];
+const notyW=()=>S.settings.uwagiMap||[];
+const notyDla=(c,n)=>notyW().filter(x=>x.pole===c&&x.dolek===n&&!x.zrobione);
+function notaTxt(){const t=document.getElementById('notaT');if(t&&ui.nota)ui.nota.txt=t.value}
+function notaHtml(c,n){const L=notyDla(c,n);if(ui.nota&&(ui.nota.pole!==c||ui.nota.dolek!==n))ui.nota=null;const N=ui.nota;
+  return `<div class="nota"><div class="row" style="justify-content:space-between"><b>Uwagi do dołka ${n}</b>${N?'':`<button class="btn" data-act="notaNowa" data-c="${esc(c)}" data-n="${n}">+ Dodaj uwagę</button>`}</div>
+  ${N?`<div class="chips">${NOTY.map(x=>`<button class="chip" data-act="notaTemat" data-k="${x}" aria-pressed="${N.temat===x}">${x}</button>`).join('')}</div>
+    <textarea id="notaT" placeholder="np. fairway skręca wcześniej w lewo">${esc(N.txt||'')}</textarea>
+    <div class="row" style="margin-top:10px"><button class="btn" data-act="notaCel">${N.xy?'Miejsce zaznaczone ✓':'Zaznacz miejsce na mapie'}</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn primary" data-act="notaZapisz">Zapisz uwagę</button><button class="btn ghost" data-act="notaNie">Anuluj</button></div>`:''}
+  ${L.map((x,i)=>`<div class="nl"><span class="ix${x.xy?'':' b'}">${i+1}</span><span style="flex:1"><b>${esc(x.temat||'Uwaga')}</b>${x.txt?': '+esc(x.txt):''}<br><span class="muted small">${esc(x.data)}</span></span><button class="btn ghost" data-act="notaUsun" data-id="${esc(x.id)}" aria-label="Usuń uwagę">✕</button></div>`).join('')||(N?'':'<p class="small muted" style="margin:6px 0 0">Zobaczysz na polu coś innego niż na mapie? Zapisz tutaj.</p>')}</div>`}
 /* ---- golf-v27: mapy na telefonie ---- */
 /* mapa przy zapisie dołka: podgląd z tee rundy; po zakończeniu dołka przejście do rozstawiania piłek */
 function hvEntry(r,h){if(HUB||!hvLayoutFor(r.courseId,h.no))return '';
   const btn=`<div class="row" style="margin:8px 0"><button class="btn" data-act="mapOn" aria-expanded="${!!ui.mapOn}">${ui.mapOn?'Ukryj mapę':'Mapa dołka'}</button>${h.shots.length?`<button class="btn" data-act="rmap" data-id="${r.id}" data-no="${h.no}">Ustaw piłki</button>`:''}</div>`;
   if(!ui.mapOn)return btn;
-  if(!HV.st||HV.st.mode!=='pole'||HV.st.no!==h.no||HV.st.courseId!==r.courseId){HV.view='widok';HV.st=hvBuild({mode:'pole',no:h.no,courseId:r.courseId,ro:true,tee:hvTeeName(r)})}
-  return btn+`<div id="hvRoot" class="hvmini">${hvShell(HV.st,'')}</div>`}
+  if(!HV.st||HV.st.mode!=='pole'||HV.st.no!==h.no||HV.st.courseId!==r.courseId){HV.view='widok';HV.st=hvBuild({mode:'pole',no:h.no,courseId:r.courseId,ro:true,tee:hvTeeName(r)});HV.st.wpis=true}
+  return btn+`<div id="hvRoot" class="tm w ro" style="margin:10px 0">${hvShell(HV.st,'')}</div>`+notaHtml(r.courseId,h.no)}
 /* mapa rundy: rozstawianie piłek, zatwierdzanie dołków i rundy */
 function renderRoundMap(){const r=S.rounds[ui.rmap];const back='<div class="row" style="margin-top:10px"><button class="btn ghost" data-act="rmapBack">← Wróć do rundy</button></div>';
   if(!r)return back+'<div class="empty">Nie ma takiej rundy.</div>';
   if(ui.rmapNo&&hvLayoutFor(r.courseId,ui.rmapNo)&&!(HV.st&&HV.st.mode==='runda'&&HV.st.rid===r.id)){HV.view='widok';HV.st=hvBuild({mode:'runda',rid:r.id,no:ui.rmapNo,courseId:r.courseId,ro:hvLocked(r)});ui.rmapNo=0}
   const v=renderHoleView(r);
-  return back+`<p class="muted small" style="margin:4px 0">${esc(r.course||'')} · ${esc(r.date)}. Przesuń piłki palcem i zapisz dołek.</p>`+(v||'<div class="empty">Brak mapy albo wyniku na dołkach tej rundy.</div>')}
+  return back.replace('</div>',`<span class="muted small" style="flex:1;text-align:right">${esc(r.course||'')}<br>${esc(r.date)}</span></div>`).replace('class="row"','class="row" data-g')+(v||'<div class="empty">Brak mapy albo wyniku na dołkach tej rundy.</div>')}
 /* zakładka Mapy: przeglądanie pól bez rundy */
 function mapSt(){if(!ui.map){try{ui.map=JSON.parse(localStorage.getItem('golf-map-v1')||'null')}catch(e){}ui.map=ui.map||{}}return ui.map}
 function mapSave(m){try{localStorage.setItem('golf-map-v1',JSON.stringify(m))}catch(e){}}
@@ -2507,13 +2597,14 @@ function renderMaps(){const L=hvG().layouts||{},ids=S.settings.courses.map(c=>c.
   if(!HV.st||HV.st.mode!=='pole'||HV.st.no!==m.no||HV.st.courseId!==m.id||HV.st.curTee!==tee){if(!HV.st)HV.view='widok';HV.st=hvBuild({mode:'pole',no:m.no,courseId:m.id,ro:true,tee})}
   setTimeout(()=>mapStan(m.id),0);
   const i=nos.indexOf(m.no);
-  return `<h2 style="margin-bottom:8px">Mapy pól</h2>
-  <div class="grid2"><label class="f">Pole<select class="inp" id="mapCourse">${ids.map(id=>`<option value="${esc(id)}" ${id===m.id?'selected':''}>${esc((courseById(id)||{}).name||id)}</option>`).join('')}</select></label>
-  ${tees.length?`<label class="f">Tee<select class="inp" id="mapTee">${tees.map(t=>`<option ${t===tee?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`:''}</div>
-  <div id="hvRoot" style="margin-top:10px">${hvShell(HV.st,`<div class="hv-holes">${nos.map(n=>`<button class="hv-hb" data-act="mapNo" data-no="${n}" aria-pressed="${n===m.no}">${n}</button>`).join('')}</div>`)}</div>
-  <div class="navrow"><button class="btn" data-act="mapNo" data-no="${nos[i-1]||''}" ${i>0?'':'disabled'}>← Poprzedni</button><button class="btn primary" data-act="mapNo" data-no="${nos[i+1]||''}" ${i<nos.length-1?'':'disabled'}>Następny dołek →</button></div>
-  <div class="panel"><b>Mapy bez zasięgu</b><p class="small muted" id="mapStan" style="margin:4px 0 8px">Sprawdzam pamięć telefonu…</p><div class="mpobr" id="mapPasek" hidden><i></i></div>
-  <div class="row"><button class="btn primary" data-act="mapGet" data-id="${esc(m.id)}">Pobierz to pole</button><button class="btn" data-act="mapGet">Pobierz wszystkie pola (ok. 30 MB)</button></div></div>`}
+  return `<div id="hvRoot" class="tm ro">
+  <div class="tgora"><select id="mapCourse" aria-label="Pole">${ids.map(id=>`<option value="${esc(id)}" ${id===m.id?'selected':''}>${esc((courseById(id)||{}).name||id)}</option>`).join('')}</select>
+  <div class="ttee" role="group" aria-label="Tee">${tees.map(t=>`<button data-act="mapTee" data-k="${esc(t)}" aria-pressed="${t===tee}" aria-label="Tee ${esc(t)}"><i style="background:${HV_TEECOL[t]||'#94a3b8'}"></i></button>`).join('')}</div></div>
+  ${hvShell(HV.st,`<div class="tdol">${nos.map(n=>`<button data-act="mapNo" data-no="${n}" aria-pressed="${n===m.no}" class="${notyDla(m.id,n).length?'nt':''}">${n}</button>`).join('')}</div>`)}</div>
+  ${notaHtml(m.id,m.no)}
+  <div class="panel" style="margin-top:12px"><b>Mapy bez zasięgu</b><p class="small muted" id="mapStan" style="margin:4px 0 8px">Sprawdzam pamięć telefonu…</p><div class="mpobr" id="mapPasek" hidden><i></i></div>
+  <div class="row"><button class="btn" data-act="mapGet" data-id="${esc(m.id)}">Pobierz to pole</button><button class="btn" data-act="mapGet">Wszystkie pola (30 MB)</button></div>
+  <label class="row small" style="margin-top:12px;gap:8px"><input type="checkbox" id="mapOdl" ${m.bezOdl?'':'checked'}> Pokazuj odległości na mapie</label></div>`}
 const mapPliki=id=>{const s=hvG().sat||{};return (id?[id]:Object.keys(s)).flatMap(k=>Object.values(s[k]||{}).map(x=>x.plik).filter(Boolean))};
 let mapBusy=false;
 async function mapStan(id){const el=()=>document.getElementById('mapStan');if(!el()||mapBusy)return;
@@ -2529,7 +2620,8 @@ async function mapPobierz(id){if(mapBusy)return;if(!navigator.onLine){toast('Bra
       try{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw 0;await c.put(u,r)}catch(e){bl++}n++;pok()}}))}catch(e){bl=P.length||1}
   mapBusy=false;const b=document.getElementById('mapPasek');if(b)b.hidden=true;
   toast(bl?`Nie pobrano ${bl} z ${P.length} map – spróbuj ponownie`:'Mapy zapisane w telefonie');mapStan(mapSt().id)}
-document.addEventListener('change',e=>{if(e.target.id!=='mapCourse'&&e.target.id!=='mapTee')return;const m=mapSt();if(e.target.id==='mapCourse'){m.id=e.target.value;m.no=1}else m.tee=e.target.value;mapSave(m);HV.st=null;render()});
+document.addEventListener('change',e=>{if(e.target.id!=='mapCourse')return;const m=mapSt();if(e.target.id==='mapCourse'){m.id=e.target.value;m.no=1}mapSave(m);ui.nota=null;HV.st=null;render()});
+document.addEventListener('change',e=>{if(e.target.id!=='mapOdl')return;const m=mapSt();m.bezOdl=!e.target.checked;mapSave(m);HV.st=null;render()});
 /* Ustawienia: 4 podstrony; panele przypisane po nagłówku, nic nie znika z formularza */
 const SETGR=[['zaw','Zawodnik'],['kry','Kryteria'],['pola','Pola'],['tech','Techniczne']];
 function setGrupa(t){return /^(Gracze|Kije)/.test(t)?'zaw':/^Pola/.test(t)?'pola':/^(Dane|Synchronizacja|Start od zera)/.test(t)?'tech':'kry'}
@@ -2551,7 +2643,7 @@ function hvWidokBtn(root,st){if(!hvSat(st))return;const seg=root.querySelector('
   if(HV.view==='widok')seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));seg.insertBefore(b,seg.firstChild)}
 /* po render(): podpięcie zdarzeń i rysowanie */
 function hvMount(){const root=document.getElementById('hvRoot'),st=HV.st;if(!root||!st||!st.G)return;
-  hvWidokBtn(root,st);
+  if(HUB)hvWidokBtn(root,st);else telMount(root,st);
   hvHeader(st);if(st.mode==='runda')hvWhy(st);
   root.querySelectorAll('.hv-hb[data-hvno]').forEach(b=>b.onclick=()=>{const no=+b.dataset.hvno;if(no===st.no)return;
     if(st.dirty&&!b.dataset.go){hvModal(`<b>Pozycje dołka ${st.no} nie są zapisane.</b><p class="small muted">„Zapisz” zapisze je i przejdzie do następnego niezapisanego dołka.</p>`,()=>{hvSave(true)},()=>{st.dirty=false;b.click()});return}
@@ -2590,7 +2682,7 @@ function hvMount(){const root=document.getElementById('hvRoot'),st=HV.st;if(!roo
 function render(){
   const ps=$('#playerSel');if(ps){ps.innerHTML=S.settings.players.map(p=>`<option value="${esc(p.id)}" ${p.id===S.settings.activePlayer?'selected':''}>${esc(playerLabel(p))}</option>`).join('');ps.hidden=S.settings.players.length<2&&ui.view!=='settings'}
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===(ui.view==='rmap'?'round':ui.view)?'page':'false'));
-  const app=$('#app');
+  const app=$('#app');document.documentElement.classList.toggle('wpis',!HUB&&((ui.view==='round'&&!!curRound()&&!ui.card&&rStatus(curRound())==='open')||ui.view==='rmap'));
   app.innerHTML=ui.view==='round'?renderRound():ui.view==='analysis'?renderAnalysis():ui.view==='compare'?renderCompare():ui.view==='roundcard'?renderRoundCardView():ui.view==='holemap'?renderHolemapView():ui.view==='maps'?renderMaps():ui.view==='rmap'?renderRoundMap():renderSettings();if(ui.view==='settings')setSub(app);
   if(ui.view==='analysis'||ui.view==='compare'||ui.view==='roundcard')hubKarty(app);
   hvMount();hvThumbs();
