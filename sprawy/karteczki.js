@@ -522,7 +522,7 @@ function rysujOkno() {
       <div class="wrap"><input type="date" data-a="dueD" value="${one?.due || ''}" aria-label="Data terminu" min="2020-01-01" max="2099-12-31">${q('due', 'x', 'Bez terminu', one && !one.due && !one.rem ? 'sel' : '')}</div><div id="duePot" class="pot"></div>${one && one.cyk ? cykWiersz(one) : ''}</div>
     <div class="sec"><h2>Kategoria</h2><div class="wrap" style="margin:0">${S.groups.map(g => q('g', g.id, esc(g.name), one && one.grp === g.id ? 'sel' : '')).join('')}${q('ngt', 0, '+ nowa')}</div>
       ${nGgrupa ? `<div class="wrap"><input type="text" id="nG" placeholder="nazwa nowej kategorii, np. KOWALSKI" aria-label="Nazwa nowej kategorii">${q('ng', 0, 'Utwórz i przypisz', 'sel')}</div>` : ''}</div>
-    <div class="sec"><details><summary>Przypomnienie: ukryj do dnia</summary><div class="wrap"><input type="date" id="remD" value="${one?.rem?.d || ''}" aria-label="Dzień przypomnienia"><select id="remW" aria-label="Pokaż jako">${SYS.map(k => `<option value="${k}" ${one?.rem?.w === k ? 'selected' : ''}>${W[k].n}</option>`).join('')}</select>${q('rem', 0, 'Ustaw')}</div></details>
+    <div class="sec"><details><summary>Przypomnienie: ukryj do dnia</summary><div class="wrap"><input type="date" id="remD" value="${one?.rem?.d || ''}" min="2020-01-01" max="2099-12-31" aria-label="Dzień przypomnienia"><select id="remW" aria-label="Pokaż jako">${SYS.map(k => `<option value="${k}" ${one?.rem?.w === k ? 'selected' : ''}>${W[k].n}</option>`).join('')}</select>${q('rem', 0, 'Ustaw')}</div></details>
       ${S.free.length ? `<details><summary>Przenieś na moją karteczkę</summary><div class="lst">${wolne}</div></details>` : ''}</div>`;
   im.style.display = 'block';
 }
@@ -570,6 +570,7 @@ function wykonaj(a, v) {
   if (a === 'end') { zakoncz(its.map(x => x.id), v); return; }
   if (a === 'ngt') { nGgrupa = true; rysujOkno(); pozycjaOkna(); const n = $('nG'); if (n) n.focus(); return; }
   if (a === 'ng') { const n = $('nG').value.trim(); if (!n) { $('nG').focus(); return; } snap(); const g = nowaGrupa(n, [n]); its.forEach(x => { x.grp = g.id; x.gm = true; }); nGgrupa = false; render(); save(); oknoOdswiez(); toast(`Kategoria ${g.name}: przypisano ${its.length}. Nowe sprawy „${n} – …” trafią tu same.`); return; }
+  if (a === 'rem') { const r = $('remD'); if (r.value && !KL.rokOk(r.value)) { toast('Sprawdź rok'); r.focus(); return; } }   // S4.4: rok 2020-2099, sprawa bez zmian
   snap(); let info = ''; const one1 = its.length === 1;
   if (a === 'b') { const v2 = !its.every(y => y.b); its.forEach(y => y.b = v2); render(); save(); oknoOdswiez(); return; }
   for (const x of its) {
