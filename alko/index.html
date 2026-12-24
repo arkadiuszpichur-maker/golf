@@ -3,249 +3,351 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f7a6d">
+<meta name="theme-color" content="#EDF0F7">
+<meta name="apple-mobile-web-app-title" content="ALKO">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>ALKO</title>
 <style>
+/* ALKO-T3: czcionka Manrope (SIL OFL) z plików obok aplikacji, bez internetu; zapas: czcionka systemowa */
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url(manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:200 800;src:url(manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --tlo:#EDF0F7;--karta:#FFFFFF;--tekst:#141B34;--pom:#4D5674;--linia:#E3E7F1;--akcja:#2B3FD6;--wyjazd:#CBD3FF;
+  --akcja-jasna:#DDE2FF;--akcja-ciemna:#1D2C9E;--poza:#E3E7F1;--brak:#DDE2EF;--zero:#E3F2EA;
+  --d1:#FFE08A;--d2:#FFC764;--d3:#FFA466;--d4:#FF8377;
+  --nav:#141B34;--nav-akt:#2E3860;--nav-tekst:#C9D0E6;
+  --nav-h:68px;--nav-d:max(10px,calc(env(safe-area-inset-bottom) - 12px));
+  --font:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:#f1f5f9;color:#0f172a;font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
-body{padding:0 0 84px}
-header{position:sticky;top:0;z-index:5;background:#0f7a6d;color:#fff;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
-header h1{margin:0;font-size:18px;letter-spacing:.04em}
-#pasek{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:13px}
-#stan{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#stan.ok::before{content:"● ";color:#86efac}#stan.wait::before{content:"● ";color:#fde68a}#stan.err::before,#stan.upd::before{content:"● ";color:#fca5a5}#stan.off::before{content:"● ";color:#cbd5e1}
-#bSync{background:#fff;color:#0f7a6d;border:0;border-radius:8px;padding:8px 12px;font-weight:700;font-size:13px;min-height:40px}
-main{padding:12px}
+html{-webkit-text-size-adjust:100%;background:var(--tlo)}
+body{margin:0;background:var(--tlo);color:var(--tekst);font:500 16px/1.35 var(--font);overflow-x:hidden;touch-action:manipulation;
+  padding:calc(18px + env(safe-area-inset-top)) 0 calc(var(--nav-h) + var(--nav-d) + 18px)}
+body[data-ekran="wpis"]{padding-bottom:calc(var(--nav-h) + var(--nav-d) + 18px + 68px)}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select{font:inherit;color:inherit}
+main{padding:0 12px;max-width:520px;margin:0 auto}
 .ekran{display:none}.ekran.on{display:block}
-.karta{background:#fff;border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:0 1px 2px rgba(15,23,42,.08)}
-h2{font-size:13px;margin:0 0 8px;color:#475569;letter-spacing:.06em;text-transform:uppercase}
-label{display:block;font-size:13px;color:#475569;margin:8px 0 4px}
-input,select{width:100%;min-height:46px;font-size:16px;border:1px solid #cbd5e1;border-radius:10px;padding:8px 10px;background:#fff;color:#0f172a}
-.rzad{display:flex;gap:8px;flex-wrap:wrap}
-.rzad>*{flex:1 1 0;min-width:0}
-.chip{flex:1 1 auto;min-height:46px;border:1px solid #cbd5e1;border-radius:23px;background:#fff;padding:8px 14px;font-size:15px;color:#0f172a}
-.chip.wyb{background:#0f7a6d;border-color:#0f7a6d;color:#fff;font-weight:700}
-.chip:disabled{opacity:.45}
-button{font:inherit}
-.btn{min-height:52px;border:0;border-radius:12px;background:#0f7a6d;color:#fff;font-weight:700;font-size:17px;width:100%}
-.btn.sec{background:#e2e8f0;color:#0f172a;font-weight:600;font-size:15px;min-height:46px}
-.btn.red{background:#b91c1c}
+h1,h2{margin:0}
+.glowa{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 4px;margin-bottom:12px}
+.glowa h1{font-size:26px;line-height:44px;font-weight:800;letter-spacing:-.5px}
+.maly{height:44px;padding:0 14px;border:0;border-radius:14px;background:var(--karta);font-size:14px;font-weight:700;white-space:nowrap}
+.ikona-btn{width:44px;height:44px;padding:0;border:0;border-radius:14px;background:var(--karta);display:grid;place-items:center}
+.ikona-btn:disabled{opacity:.35}
+.karta{background:var(--karta);border-radius:24px;padding:18px 20px;margin-bottom:12px}
+.karta>h2,.karta .h2{font-size:17px;line-height:22px;font-weight:800}
+.podt{margin-top:4px;font-size:13px;line-height:18px;color:var(--pom)}
+.mala{font-size:13px;line-height:18px;color:var(--pom)}
+.karta p.mala{margin:10px 0 0}
+label{display:block;font-size:13px;font-weight:700;color:var(--pom);margin:14px 0 6px}
+input,select{display:block;width:100%;min-width:0;height:48px;border:0;border-radius:14px;background:var(--tlo);padding:0 14px;font-size:16px;font-weight:600}
+select{-webkit-appearance:none;appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23141B34' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+input[type=date]{-webkit-appearance:none;appearance:none;text-align:left;line-height:48px;min-width:0;max-width:100%;inline-size:100%;overflow:hidden}
+input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
+input::placeholder{color:#7C86A6;font-weight:500}
+.rzad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:18px;background:var(--akcja);color:#fff;font-size:16px;font-weight:800;padding:0 20px}
+.btn.sec{background:var(--akcja-jasna);color:var(--akcja)}
+.btn.red{background:#FFE3DF;color:#8F1D12}
 .btn:disabled{opacity:.45}
-.nap{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #eef2f7}
-.nap:first-child{border-top:0}
-.nap .nz{flex:1;min-width:0}.nap .nz b{display:block;font-weight:600;overflow-wrap:anywhere}.nap .nz small{color:#64748b}
-.lic{display:flex;align-items:center;gap:6px}
-.lic button{width:48px;height:48px;border-radius:12px;border:1px solid #cbd5e1;background:#f8fafc;font-size:24px;line-height:1;color:#0f172a}
-.lic span{min-width:30px;text-align:center;font-size:20px;font-weight:700}
-details{margin-top:6px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:#0f7a6d}
-.mala{font-size:13px;color:#64748b}
-.sumy{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.kafel{background:#f1f5f9;border-radius:12px;padding:10px;min-width:0}.kafel b{display:block;font-size:24px;overflow-wrap:anywhere}.kafel span{font-size:12.5px;color:#475569;display:block;overflow-wrap:anywhere}
-.kafel .et{font-size:12px;font-weight:700;color:#475569;letter-spacing:.03em;text-transform:uppercase;margin-bottom:2px}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid #cbd5e1;padding-bottom:env(safe-area-inset-bottom);z-index:6}
-nav button{flex:1 1 0;min-width:0;min-height:62px;border:0;background:#fff;font-size:11.5px;font-weight:700;color:#64748b;letter-spacing:.02em;padding:0 2px;white-space:nowrap}
-nav button.on{color:#0f7a6d;box-shadow:inset 0 3px 0 #0f7a6d}
-#toast{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));background:#0f172a;color:#fff;border-radius:12px;padding:12px 14px;z-index:9;display:none;text-align:center}
-.ost{background:#fef3c7;border-radius:10px;padding:10px;margin-bottom:10px;font-size:14px}
-.zaktual{background:#fee2e2;color:#7f1d1d;border-radius:10px;padding:12px;margin-bottom:12px;font-weight:600;display:none}
-.pods{margin:8px 0 0;font-size:14px;color:#0f172a;background:#f1f5f9;border-radius:10px;padding:8px 10px}
-.wroc{background:none;border:0;color:#0f7a6d;font-weight:700;min-height:44px;padding:0 4px;font-size:15px}
-.menu{display:flex;flex-direction:column;gap:10px}
-.menu button{min-height:56px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;text-align:left;padding:8px 14px;font-size:16px;font-weight:600;color:#0f172a}
-.menu button small{display:block;font-weight:400;font-size:13px;color:#64748b}
+.wroc{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px 0 2px;border:0;background:none;color:var(--akcja);font-size:15px;font-weight:700;margin-bottom:4px}
+.opt{min-height:44px;padding:8px 10px;border:0;border-radius:14px;background:var(--tlo);font-size:14px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.opt.wyb{background:var(--tekst);color:#fff}
+.opt:disabled{opacity:.45}
+.opt.kontur{background:transparent;box-shadow:inset 0 0 0 2px var(--tlo)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.sz{display:flex;flex-wrap:wrap;gap:6px}
+.sz .opt{flex:1 1 auto;padding:8px 14px}
+.zaktual{display:none;background:#FFE3DF;color:#7A1A10;border-radius:20px;padding:14px 16px;margin-bottom:12px;font-weight:700;font-size:14px}
+.uwaga{display:none;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;margin:0 0 12px;padding:10px 14px;border:0;border-radius:16px;background:#FFF1C9;color:#5E4300;font-size:13px;font-weight:700;text-align:left;line-height:1.3}
+.uwaga.on{display:flex}
+.uwaga.err{background:#FFE3DF;color:#7A1A10}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(var(--nav-d) + var(--nav-h) + 8px);max-width:496px;margin:0 auto;background:var(--tekst);color:#fff;border-radius:16px;padding:12px 16px;z-index:20;display:none;text-align:center;font-weight:700;font-size:14px}
+body[data-ekran="wpis"] #toast{bottom:calc(var(--nav-d) + var(--nav-h) + 8px + 68px)}
+/* MENU DOLNE */
+.dolne{position:fixed;left:12px;right:12px;bottom:var(--nav-d);max-width:496px;margin:0 auto;z-index:10}
+nav{height:var(--nav-h);padding:6px;border-radius:24px;background:var(--nav);color:var(--nav-tekst);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:12px;font-weight:700}
+nav button{border:0;border-radius:18px;background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;white-space:nowrap;color:inherit}
+nav button.on{background:var(--nav-akt);color:#fff}
+nav svg{flex:none}
+#zapiszBar{display:none;position:fixed;left:12px;right:12px;bottom:calc(var(--nav-d) + var(--nav-h) + 8px);max-width:496px;margin:0 auto;z-index:10}
+body[data-ekran="wpis"] #zapiszBar{display:block}
+#bZapisz{display:flex;justify-content:space-between;align-items:center;width:100%;height:60px;padding:0 22px;border:0;border-radius:20px;background:var(--akcja);color:#fff;font-size:18px;font-weight:800}
+#bZapisz:disabled{background:#A7B0E8}
+#bZapisz #wRazem{font-size:18px}
+#bZapisz:disabled #wRazem{font-size:15px;font-weight:700}
 /* KALENDARZ */
-#e-kal{margin:0 -6px}
-.kalnag{display:flex;align-items:center;gap:6px;margin-bottom:4px}
-.kalnag .str{min-width:44px;min-height:44px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;font-size:22px;line-height:1;color:#0f172a}
-.kalnag .dzis{min-height:44px;border:1px solid #0f7a6d;border-radius:12px;background:#fff;color:#0f7a6d;font-weight:700;padding:0 12px;font-size:14px}
-#kTytul{flex:1;text-align:center;font-weight:800;font-size:17px;min-width:0}
-#kSuma{font-size:13px;color:#334155;margin:0 0 6px;text-align:center}
-.nazwy{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;font-size:11px;color:#64748b;font-weight:700;margin-bottom:2px}
-.tyg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-bottom:2px}
-.dz{position:relative;grid-row:1;min-height:48px;border:1px solid #e2e8f0;border-radius:6px;padding:2px 3px;background:#fff;color:#0f172a;text-align:left;display:flex;flex-direction:column;min-width:0;overflow:hidden}
-.dz .nr{font-size:11px;font-weight:600;line-height:14px;white-space:nowrap}
-.dz .gr{font-size:12px;font-weight:800;margin-top:auto;text-align:right;line-height:14px;white-space:nowrap}
-.dz .zn{display:flex;gap:2px;margin-top:2px}.dz .zn i{flex:1;height:5px;border-radius:3px;background:#7c3aed}
-.dz.inny{opacity:.55}
-.dz.dzis{box-shadow:inset 0 0 0 2px #2563eb}
-.dz.dzis .nr{color:#2563eb;font-weight:800}
-.dz.kol.dzis .nr{color:#fff}
-.dz.wyb{outline:3px solid #0f172a;outline-offset:-1px;z-index:1}
-.pasek{height:16px;line-height:16px;font-size:10.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;min-width:0;padding:0 5px;margin-top:1px}
-.pasek.p1{border-top-left-radius:9px;border-bottom-left-radius:9px}
-.pasek.p2{border-top-right-radius:9px;border-bottom-right-radius:9px}
-.leg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:#475569;margin:8px 4px}
-.leg span{display:inline-flex;align-items:center;gap:4px}
-.leg i{display:inline-block;width:13px;height:13px;border:1px solid #cbd5e1;border-radius:3px}
-.blok{border-top:1px solid #e2e8f0;padding:6px 0}
-.blok:first-of-type{border-top:0}
-.blok .bn{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:13px;letter-spacing:.02em}
-.blok .bl{font-size:15px;overflow-wrap:anywhere}
-.wyd{display:inline-block;background:#ede9fe;color:#5b21b6;border-radius:8px;padding:3px 9px;font-weight:600;font-size:14px;margin:2px 4px 2px 0;overflow-wrap:anywhere}
-.suma-dnia{font-weight:800;font-size:16px;margin-top:6px}
+.kalnag{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 0 10px 4px}
+.kalnag h1{font-size:22px;line-height:26px;font-weight:800;letter-spacing:-.4px}
+#kSuma{margin:0;font-size:13px;line-height:18px;color:var(--pom)}
+.kalstr{display:flex;gap:5px;flex:none}
+.kalstr .dzis-btn{height:44px;padding:0 14px;border:0;border-radius:14px;background:var(--karta);font-size:14px;font-weight:700}
+.nazwy{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;font-size:12px;font-weight:700;color:var(--pom);margin-bottom:6px}
+.tyg{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:5px;grid-template-rows:68px;margin-bottom:5px}
+.dz{position:relative;grid-row:1;z-index:1;height:68px;min-width:0;overflow:hidden;padding:0;border:0;border-radius:12px;background:var(--karta);color:var(--tekst);text-align:center}
+.dz.inny{background:var(--poza)}
+.dz.inny .nr{color:#56607F}
+.dz.wyj{background:transparent}
+.dz .wyp{position:absolute;left:0;right:0;bottom:0}
+.dz .nr{position:absolute;left:0;right:0;top:6px;font-size:13px;line-height:16px;font-weight:700;white-space:nowrap}
+.dz .gr{position:absolute;left:0;right:0;bottom:5px;font-size:13px;line-height:16px;font-weight:800;white-space:nowrap}
+.dz .kr{position:absolute;left:6px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--tekst);box-shadow:0 0 0 1.5px #fff}
+.dz.dl .kr{left:4px;top:3px;width:6px;height:6px}
+.dz .ring{position:absolute;inset:0;border-radius:12px;pointer-events:none}
+.dz.dzis .ring{box-shadow:inset 0 0 0 2px var(--akcja)}
+.dz.wyb .ring{box-shadow:inset 0 0 0 3px var(--tekst)}
+.dz.wyb.dzis .ring{box-shadow:inset 0 0 0 3px var(--tekst),inset 0 0 0 5px var(--akcja)}
+.pt{grid-row:1;z-index:0;background:var(--wyjazd)}
+.pt.p1{border-top-left-radius:12px}.pt.p2{border-top-right-radius:12px}
+.pasek{min-height:18px;line-height:18px;background:var(--wyjazd);color:var(--akcja-ciemna);font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;min-width:0;padding:0 8px;align-self:start}
+.pasek span{display:block}
+.pasek.dwa{white-space:normal;line-height:15px;padding-top:2px;padding-bottom:2px}
+.pasek.l0.p1{border-bottom-left-radius:12px}.pasek.l0.p2{border-bottom-right-radius:12px}
+.pasek.lx{align-self:end;border-radius:9px;margin-top:2px}
+.leg{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px 12px;font-size:11px;line-height:16px;color:var(--pom);margin:0 4px 12px}
+.leg span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.leg i{display:inline-block;flex:none;width:10px;height:10px;border-radius:4px;background:var(--brak)}
+.leg i.kr2{width:8px;height:8px;border-radius:50%;background:var(--tekst)}
+.sz-g{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sz-g h2{font-size:16px;line-height:22px;font-weight:800}
+.odz{flex:none;padding:4px 12px;border-radius:12px;font-size:15px;font-weight:800;white-space:nowrap}
+.sz-wyd{margin-top:12px;font-size:14px;line-height:20px;font-weight:700;color:var(--akcja);overflow-wrap:anywhere}
+.sz-wyd small{font-size:14px;font-weight:700}
+.sz-w{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:15px;line-height:21px}
+.sz-w .co{font-weight:700;overflow-wrap:anywhere}
+.sz-w .gdzie{font-size:13px;line-height:18px;color:var(--pom)}
+.sz-w .gg{font-weight:600;white-space:nowrap}
+#kSzczegoly .btn{margin-top:16px}
+#kSzczegoly{scroll-margin-bottom:calc(var(--nav-h) + var(--nav-d) + 16px)}
 /* STATYSTYKI */
-.okresy{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.okresy .chip{min-height:44px;padding:6px 8px}
-.okrnag{display:flex;align-items:center;gap:8px;margin-top:8px}
-.okrnag .str{min-width:48px;min-height:44px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;font-size:22px;color:#0f172a}
-.okrnag .str:disabled{opacity:.35}
-#sEtyk{flex:1;text-align:center;font-weight:800;font-size:16px;min-width:0}
-.kafle4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.kafle4 .kafel{background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.08);border-radius:14px}
-.plak{display:inline-block;border-radius:8px;padding:2px 10px;font-weight:800;font-size:16px}
-.plak.zysk{background:#dcfce7;color:#166534}.plak.uzup{background:#fef9c3;color:#854d0e}.plak.strata{background:#fee2e2;color:#991b1b}.plak.brak{background:#e2e8f0;color:#334155}
-.ostrz{background:#fef3c7;border-radius:10px;padding:10px;margin-bottom:12px;font-size:14px;color:#78350f}
-#wykTyg svg{width:100%;height:auto;display:block}
-.odn{border-top:1px solid #e2e8f0;padding:8px 0}
-.odn:first-of-type{border-top:0}
-.odn b{display:block;overflow-wrap:anywhere}
-.odn .sieci{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px;font-size:13px;color:#334155}
-.odn .sieci span b{display:inline;font-size:15px;color:#0f172a}
-.odn.ty{background:#eff6ff;border-radius:10px;padding:8px 10px;border-top:0;margin-bottom:6px}
-.vs{font-weight:800}
+.okresy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px;border-radius:18px;background:var(--karta);margin-bottom:12px;font-size:13px;font-weight:700}
+.okresy button{height:44px;border:0;padding:0 2px;border-radius:14px;background:none;white-space:nowrap}
+.okresy button.wyb{background:var(--tekst);color:#fff}
+.okrnag{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+#sEtyk{flex:1;text-align:center;font-weight:800;font-size:15px;min-width:0}
+.duza{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+.duza .liczba{font-size:60px;line-height:62px;font-weight:800;letter-spacing:-2.5px;white-space:nowrap}
+.duza .podp{font-size:16px;font-weight:600}
+.opisy{margin-top:14px;font-size:14px;line-height:20px;color:var(--pom)}
+.malo{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:12px;background:#FFF1C9;color:#5E4300;font-size:13px;font-weight:700;line-height:18px}
+.skala{position:relative;margin-top:22px;height:12px;display:grid;gap:3px}
+.skala .s1{border-radius:6px 0 0 6px;background:#A9E3C2}.skala .s2{background:var(--d2)}.skala .s3{border-radius:0 6px 6px 0;background:var(--d4)}
+.skala .znacznik{position:absolute;top:-5px;width:22px;height:22px;margin-left:-11px;border:5px solid var(--tekst);border-radius:50%;background:#fff}
+.skala-op{margin-top:10px;display:grid;gap:3px;font-size:12px;line-height:16px;color:var(--pom)}
+.skala-op b{font-weight:800;color:var(--tekst)}
+.skala-op .a0 b{color:#0E4B2C}.skala-op .a1 b{color:#6B4A00}.skala-op .a2 b{color:#8A1F14}
+.dni14{margin-top:14px;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px}
+.dni14 div{height:30px;border-radius:7px;background:var(--brak)}
+.dni14 div.poza{background:transparent;box-shadow:inset 0 0 0 1.5px #B6BED6}
+.mies12{margin-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mies12 div{min-height:54px;padding:6px 4px;border-radius:12px;background:var(--brak);text-align:center;font-size:12px;line-height:16px;font-weight:700;color:var(--pom)}
+.mies12 div b{display:block;font-size:14px;font-weight:800;color:var(--tekst)}
+.mies12 div.poza{background:transparent;box-shadow:inset 0 0 0 1.5px #B6BED6}
+.wiersze{margin-top:14px;font-size:15px}
+.wiersze div{padding:13px 0;display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--linia)}
+.wiersze div:last-child{padding-bottom:5px}
+.wiersze b{font-weight:800;white-space:nowrap}
+.wyk{position:relative;margin-top:18px;height:150px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:end}
+.wyk .k{display:flex;flex-direction:column;align-items:center;gap:3px}
+.wyk .v{font-size:11px;line-height:14px;font-weight:700}
+.wyk .s{width:100%;border-radius:7px}
+.wyk .gr-l{position:absolute;left:0;right:0;border-top:2px dashed #7681A3;pointer-events:none}
+.wyk .gr-t{position:absolute;left:0;padding:0 4px 0 0;background:var(--karta);font-size:12px;font-weight:700;color:var(--pom);pointer-events:none}
+.wyk-os{position:relative;height:18px;margin-top:8px;font-size:12px;color:var(--pom)}
+.wyk-os span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.ref{margin-top:13px}
+.ref:first-child{margin-top:14px}
+.ref .w{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:8px;font-size:13px;line-height:19px}
+.ref .w .g{white-space:nowrap;font-weight:800}
+.ref .w .d{text-align:right;font-weight:700;color:var(--pom)}
+.ref .t{margin-top:5px;height:8px;border-radius:4px;background:var(--tlo)}
+.ref .t div{height:8px;border-radius:4px;background:#9AA4C2}
+.ref.ty .w{font-weight:800}.ref.ty .t div{background:var(--akcja)}
+.przypis{margin:4px 6px 12px;font-size:12px;line-height:17px;color:var(--pom)}
+.ostrz{background:#FFF1C9;color:#5E4300;border-radius:20px;padding:14px 16px;margin-bottom:12px;font-size:14px;font-weight:600}
+/* WPIS */
+.kc{padding:14px;display:flex;flex-direction:column;gap:8px}
+.kc .opt{font-size:14px}
+.kn{padding:6px 18px}
+.nap{display:grid;grid-template-columns:minmax(0,1fr) 44px 28px 44px;align-items:center;gap:4px;padding:11px 0;border-bottom:1px solid var(--linia)}
+.nap .nz b{display:block;font-size:16px;line-height:21px;font-weight:700;overflow-wrap:anywhere}
+.nap .nz small{display:block;font-size:13px;line-height:18px;color:var(--pom)}
+.nap .mn,.nap .pl{width:44px;height:44px;padding:0;border:0;border-radius:14px;display:grid;place-items:center}
+.nap .mn{background:var(--tlo)}.nap .pl{background:var(--akcja-jasna)}
+.nap .il{text-align:center;font-size:18px;font-weight:800;color:#5F6884}
+.nap .il.on{color:var(--tekst)}
+.nap .wiersz-usun{grid-column:2 / 5}
+.nap.inna{grid-template-columns:minmax(0,1fr) auto}
+.nap.inna .opt{background:var(--tlo)}
+.kn details{border-bottom:1px solid var(--linia)}
+.kn details:last-child{border-bottom:0}
+.kn summary{display:flex;align-items:center;min-height:52px;color:var(--akcja);font-size:15px;font-weight:700;cursor:pointer;list-style:none}
+.kn summary::-webkit-details-marker{display:none}
+.kn details[open]>summary{border-bottom:1px solid var(--linia)}
+.kn .szczegol{padding-bottom:12px}
+.kn .nap:last-child{border-bottom:0}
+.pusto{padding:14px 0;font-size:14px;color:var(--pom)}
+/* WIECEJ */
+.menu{display:flex;flex-direction:column;gap:12px}
+.mk{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:68px;padding:14px 20px;border:0;border-radius:24px;background:var(--karta);text-align:left}
+.mk .mt b{display:block;font-size:17px;line-height:22px;font-weight:800}
+.mk .mt small{display:block;margin-top:2px;font-size:13px;line-height:18px;color:var(--pom);overflow-wrap:anywhere}
+.menu .karta{margin-bottom:0}
+.stan{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:14px;line-height:20px;font-weight:700;overflow-wrap:anywhere}
+.stan::before{content:"";flex:none;width:10px;height:10px;margin-top:5px;border-radius:50%;background:#9AA4C2}
+.stan.ok::before{background:#2FA66A}.stan.wait::before{background:#E5A10B}.stan.err::before,.stan.upd::before{background:#D6402F}.stan.off::before{background:#9AA4C2}
+.wr{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--linia);font-size:14px;line-height:20px}
+.wr span:first-child{color:var(--pom)}
+.wr b{font-weight:800;text-align:right;overflow-wrap:anywhere}
+#kSync .btn{margin-top:14px}
+.potw{display:none;margin-top:14px;padding:14px;border-radius:18px;background:var(--tlo);font-size:14px;line-height:20px}
+.potw .g2{margin-top:12px}
+.licz-wyd{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:6px}
+.licz-wyd button{height:48px;padding:0;border:0;border-radius:14px;background:var(--tlo);font-size:24px;line-height:1;font-weight:700}
+.licz-wyd input{text-align:center}
+.pods{margin-top:12px;padding:10px 14px;border-radius:14px;background:var(--tlo);font-size:14px;font-weight:600}
 </style>
 </head>
-<body>
-<header>
-  <h1>ALKO</h1>
-  <div id="pasek"><span id="stan" class="off">uruchamianie</span><button id="bSync" type="button">SYNCHRONIZUJ</button></div>
-</header>
+<body data-ekran="wpis">
 <main>
   <div id="zaktual" class="zaktual">Zaktualizuj aplikację: komputer publikuje nowszy format danych. Zamknij aplikację, otwórz ją ponownie przy włączonej sieci i zsynchronizuj. Zapisywanie jest wstrzymane.</div>
+  <button type="button" id="uwaga" class="uwaga" aria-label="Stan synchronizacji, przejdź do ekranu Więcej"><span id="uwagaTxt"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 
   <section id="e-wpis" class="ekran on">
-    <div class="karta">
-      <h2>Kiedy</h2>
-      <input type="date" id="wData">
-      <div class="rzad" id="wPora" style="margin-top:8px"></div>
-    </div>
-    <div class="karta">
-      <h2>Kontekst</h2>
-      <div class="rzad" id="wKontekst"></div>
-      <label for="wInne">Inne wydarzenie</label>
-      <select id="wInne"></select>
-    </div>
-    <div class="karta">
-      <h2>Napoje</h2>
-      <button type="button" class="btn sec" id="bOstatnio">Jak ostatnio</button>
-      <div id="wLista" style="margin-top:6px"></div>
-      <details id="wKatalog"><summary>Z katalogu</summary><div id="wKatLista"></div></details>
-      <details id="wInny"><summary>Inny napój</summary>
+    <div class="glowa"><h1>Nowy wpis</h1><button type="button" class="maly" id="bOstatnio">Jak ostatnio</button></div>
+    <section class="karta kc">
+      <div class="g3" id="wDzien"></div>
+      <input type="date" id="wData" aria-label="Data wpisu" style="display:none">
+      <div class="g3" id="wPora"></div>
+      <div class="g2" id="wKontekst"></div>
+      <select id="wInne" aria-label="Inne wydarzenie" style="display:none"></select>
+    </section>
+    <section class="karta kn">
+      <div id="wLista"></div>
+      <details id="wKatalog"><summary>Inny napój z katalogu</summary><div id="wKatLista"></div></details>
+      <details id="wInny"><summary>Własny napój</summary>
+        <div class="szczegol">
         <label for="iNazwa">Nazwa</label><input id="iNazwa" placeholder="np. drink">
-        <div class="rzad"><div><label for="iMl">Objętość (ml)</label><input id="iMl" type="number" inputmode="decimal" min="0"></div>
-        <div><label for="iPr">Moc (%)</label><input id="iPr" type="number" inputmode="decimal" min="0" max="100"></div>
-        <div><label for="iIl">Ilość</label><input id="iIl" type="number" inputmode="decimal" min="0" value="1"></div></div>
-        <button type="button" class="btn sec" id="bInny" style="margin-top:8px">Dodaj do wpisu</button>
+        <div class="rzad" style="margin-top:0"><div><label for="iMl">Objętość (ml)</label><input id="iMl" type="number" inputmode="decimal" min="0"></div>
+        <div><label for="iPr">Moc (%)</label><input id="iPr" type="number" inputmode="decimal" min="0" max="100"></div></div>
+        <label for="iIl">Ilość</label><input id="iIl" type="number" inputmode="decimal" min="0" value="1">
+        <button type="button" class="btn sec" id="bInny" style="margin-top:12px">Dodaj do wpisu</button>
         <div id="wInneLinie"></div>
+        </div>
       </details>
-    </div>
-    <div class="pods" id="wRazem">Razem: 0 g czystego alkoholu</div>
-    <button type="button" class="btn" id="bZapisz" style="margin-top:12px">ZAPISZ</button>
+    </section>
   </section>
 
   <section id="e-kal" class="ekran">
     <div class="kalnag">
-      <button type="button" class="str" id="kPop" aria-label="poprzedni miesiąc">‹</button>
-      <div id="kTytul"></div>
-      <button type="button" class="str" id="kNast" aria-label="następny miesiąc">›</button>
-      <button type="button" class="dzis" id="kDzis">dziś</button>
+      <div><h1 id="kTytul"></h1><p id="kSuma"></p></div>
+      <div class="kalstr">
+        <button type="button" class="ikona-btn" id="kPop" aria-label="Poprzedni miesiąc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141B34" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="dzis-btn" id="kDzis">Dziś</button>
+        <button type="button" class="ikona-btn" id="kNast" aria-label="Następny miesiąc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141B34" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </div>
-    <p id="kSuma"></p>
     <div class="nazwy"><span>Pn</span><span>Wt</span><span>Śr</span><span>Cz</span><span>Pt</span><span>Sb</span><span>Nd</span></div>
     <div id="kSiatka"></div>
+    <div class="karta" id="kSzczegoly" style="margin-top:9px"></div>
     <div class="leg" id="kLegenda"></div>
-    <div class="karta" id="kSzczegoly" style="margin:0 6px 12px"></div>
   </section>
 
   <section id="e-stat" class="ekran">
-    <div class="sumy" style="margin-bottom:12px">
-      <div class="kafel" style="background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.08);border-radius:14px"><b id="pDzis">0</b><span>dziś (g czystego alkoholu)</span></div>
-      <div class="kafel" style="background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.08);border-radius:14px"><b id="pTydz">0</b><span>ten tydzień pon-niedz (g czystego alkoholu)</span></div>
-    </div>
-    <div class="karta">
-      <h2>Okres</h2>
-      <div class="okresy" id="sOkresy"></div>
-      <div class="okrnag"><button type="button" class="str" id="sPop" aria-label="poprzedni okres">‹</button><div id="sEtyk"></div><button type="button" class="str" id="sNast" aria-label="następny okres">›</button></div>
-      <p class="mala" id="sSred" style="margin:8px 0 0"></p>
-    </div>
+    <div class="glowa"><h1>Statystyki</h1></div>
+    <div class="okresy" id="sOkresy"></div>
+    <div class="okrnag" id="sNaw"><button type="button" class="ikona-btn" id="sPop" aria-label="Poprzedni okres"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141B34" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div id="sEtyk"></div><button type="button" class="ikona-btn" id="sNast" aria-label="Następny okres"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141B34" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <div id="sBrak" class="ostrz" style="display:none"></div>
-    <div id="sMalo" class="ostrz" style="display:none"></div>
-    <div class="kafle4" id="sKafle"></div>
-    <div class="karta"><h2>Tygodnie (pon-niedz), g czystego alkoholu</h2>
-      <div id="wykTyg"></div>
-      <p class="pods" id="wTyg">Dotknij słupka, aby zobaczyć tydzień.</p>
-      <div class="leg" id="wLeg"></div>
-    </div>
-    <div class="karta"><h2>Ty na tle odniesień</h2>
-      <p class="mala" id="oMalo" style="display:none"></p>
-      <div id="oLista"></div>
-      <p class="mala">Odniesienia to średnie na głowę, orientacyjne. Informacja porównawcza, nie diagnoza.</p>
+    <div id="sTresc">
+      <section class="karta" id="sGlowna"></section>
+      <section class="karta"><h2>Dzień po dniu</h2><div id="sDni"></div></section>
+      <section class="karta"><h2>Tydzień po tygodniu</h2>
+        <div class="podt">Dziś <span id="pDzis">0</span> g, w tym tygodniu <span id="pTydz">0</span> g</div>
+        <div id="wykTyg"></div>
+      </section>
+      <section class="karta"><h2>Na tle innych</h2>
+        <div class="podt">Gramy na tydzień i Twoja różnica</div>
+        <div id="oLista"></div>
+      </section>
+      <p class="przypis">Odniesienia to średnie orientacyjne, nie diagnoza.</p>
     </div>
   </section>
 
   <section id="e-wiecej" class="ekran">
+    <div class="glowa"><h1>Więcej</h1></div>
     <div class="menu">
-      <button type="button" data-do="wyd">Dodaj wydarzenie<small>wyjazd, wyjście, impreza (także bez alkoholu)</small></button>
-      <button type="button" data-do="cof">Cofnij ostatni wpis<small>tylko wpis dodany na tym telefonie</small></button>
-      <button type="button" data-do="ust">Ustawienia<small>token, repozytorium, nazwa urządzenia</small></button>
+      <button type="button" class="mk" data-do="wyd"><span class="mt"><b>Dodaj wydarzenie</b><small>wyjazd, wyjście, impreza (także bez alkoholu)</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4D5674" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="mk" data-do="cof"><span class="mt"><b>Cofnij ostatni wpis</b><small id="mCof">tylko wpis dodany na tym telefonie</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4D5674" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <section class="karta" id="kSync"><h2>Synchronizacja</h2>
+        <div id="stan" class="stan off">uruchamianie</div>
+        <div class="wr" style="margin-top:12px"><span>Ostatnia synchronizacja</span><b id="wOst"></b></div>
+        <div class="wr"><span>Stan z komputera</span><b id="wPC"></b></div>
+        <div class="wr"><span>Wpisy czekające na wysłanie</span><b id="wOcz"></b></div>
+        <button type="button" class="btn" id="bSync">Synchronizuj</button>
+      </section>
+      <button type="button" class="mk" data-do="ust"><span class="mt"><b>Ustawienia</b><small>token, repozytorium, nazwa urządzenia</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4D5674" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </section>
 
   <section id="e-wyd" class="ekran">
-    <button type="button" class="wroc" data-do="wiecej">‹ WIĘCEJ</button>
+    <button type="button" class="wroc" data-do="wiecej"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Więcej</button>
     <div class="karta">
-      <h2>Wydarzenie lub wyjazd</h2>
+      <h2>Dodaj wydarzenie</h2>
+      <div class="podt">Wydarzenie lub wyjazd</div>
       <label for="eNazwa">Nazwa</label><input id="eNazwa" placeholder="np. wyjazd narciarski">
       <label for="eKat">Kategoria</label><select id="eKat"></select>
       <label for="eMiejsce">Miejsce</label><select id="eMiejsce"></select>
-      <div class="rzad">
-        <div><label for="eOd">Od</label><input type="date" id="eOd"></div>
-        <div><label for="eDo">Do</label><input type="date" id="eDo"></div>
-      </div>
+      <label for="eOd">Od</label><input type="date" id="eOd">
+      <label for="eDo">Do</label><input type="date" id="eDo">
       <label for="eN">Liczba dni</label>
-      <div class="lic" style="justify-content:flex-start"><button type="button" id="eNm" style="width:52px;height:52px;border-radius:12px;border:1px solid #cbd5e1;background:#f8fafc;font-size:24px">−</button>
-        <input id="eN" type="number" inputmode="numeric" min="1" value="1" style="max-width:96px;text-align:center">
-        <button type="button" id="eNp" style="width:52px;height:52px;border-radius:12px;border:1px solid #cbd5e1;background:#f8fafc;font-size:24px">+</button></div>
-      <div class="rzad" style="margin-top:8px" id="eSzybkie"></div>
-      <div class="rzad" style="margin-top:8px" id="ePrzesun"></div>
+      <div class="licz-wyd"><button type="button" id="eNm" aria-label="Mniej dni">−</button>
+        <input id="eN" type="number" inputmode="numeric" min="1" value="1">
+        <button type="button" id="eNp" aria-label="Więcej dni">+</button></div>
+      <div class="sz" style="margin-top:10px" id="eSzybkie"></div>
+      <div class="sz" style="margin-top:6px" id="ePrzesun"></div>
       <div class="pods" id="eOpis"></div>
       <div id="ePoraBlok"><label for="ePora">Pora (wydarzenie jednodniowe)</label><select id="ePora"></select></div>
       <p class="mala">Wydarzenie można dodać bez żadnego wpisu alkoholu. Wyjazd bez alkoholu też się liczy.</p>
-      <button type="button" class="btn" id="bWyd">DODAJ WYDARZENIE</button>
+      <button type="button" class="btn" id="bWyd" style="margin-top:14px">Dodaj wydarzenie</button>
     </div>
   </section>
 
   <section id="e-cof" class="ekran">
-    <button type="button" class="wroc" data-do="wiecej">‹ WIĘCEJ</button>
+    <button type="button" class="wroc" data-do="wiecej"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Więcej</button>
     <div class="karta"><h2>Cofnij ostatni wpis</h2>
       <p class="mala" id="cInfo"></p>
-      <button type="button" class="btn red" id="bCofnij">COFNIJ OSTATNI WPIS</button>
+      <button type="button" class="btn red" id="bCofnij" style="margin-top:14px">Cofnij ostatni wpis</button>
+      <div class="potw" id="cPotw"><span id="cPotwTxt"></span>
+        <div class="g2"><button type="button" class="btn red" id="bCofnijTak">Tak, cofnij</button><button type="button" class="btn sec" id="bCofnijNie">Nie</button></div></div>
       <p class="mala">Dotyczy tylko ostatniego wpisu dodanego na tym telefonie. Starsze wpisy edytujesz na komputerze.</p></div>
   </section>
 
   <section id="e-ust" class="ekran">
-    <button type="button" class="wroc" data-do="wiecej">‹ WIĘCEJ</button>
-    <div class="karta"><h2>Synchronizacja</h2>
+    <button type="button" class="wroc" data-do="wiecej"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Więcej</button>
+    <div class="karta"><h2>Ustawienia</h2>
       <label for="uToken">Token GitHub (zostaje tylko w tym telefonie)</label>
       <input id="uToken" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_...">
       <label for="uRepo">Repozytorium z danymi</label><input id="uRepo" autocapitalize="off" spellcheck="false">
       <label for="uDev">Nazwa urządzenia</label><input id="uDev" autocapitalize="off" spellcheck="false">
-      <button type="button" class="btn" id="bUst" style="margin-top:12px">ZAPISZ I SYNCHRONIZUJ</button>
+      <button type="button" class="btn" id="bUst" style="margin-top:16px">Zapisz i synchronizuj</button>
       <p class="mala" id="uInfo"></p>
     </div>
     <div class="karta"><h2>O aplikacji</h2><p class="mala" id="uWersja"></p></div>
   </section>
 </main>
 <div id="toast"></div>
-<nav>
-  <button type="button" data-e="wpis" class="on">WPIS</button>
-  <button type="button" data-e="kal">KALENDARZ</button>
-  <button type="button" data-e="stat">STATYSTYKI</button>
-  <button type="button" data-e="wiecej">WIĘCEJ</button>
+<div id="zapiszBar"><button type="button" id="bZapisz"><span>Zapisz</span><span id="wRazem">Wybierz napój</span></button></div>
+<div class="dolne">
+<nav aria-label="Menu">
+  <button type="button" data-e="kal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Kalendarz</button>
+  <button type="button" data-e="wpis" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Wpis</button>
+  <button type="button" data-e="stat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Statystyki</button>
+  <button type="button" data-e="wiecej"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>Więcej</button>
 </nav>
+</div>
 <script src="logika.js"></script>
 <script>
 (function () {
@@ -254,13 +356,17 @@ if (!self.ALKOL) { document.body.insertAdjacentHTML('afterbegin', '<p style="pad
 const L = self.ALKOL;
 // ====== stałe ======
 const SCHEMAT = 1;                        // wersja_schematu zdarzeń i plików; nowsza w slowniki.json => „Zaktualizuj aplikację”
-const WERSJA_APLIKACJI = 3;
+const WERSJA_APLIKACJI = 4;
 const PORY = ['dopołudnie', 'popołudnie', 'wieczór'];
-const PORY_ET = { 'dopołudnie': 'Rano', 'popołudnie': 'Popołudnie', 'wieczór': 'Wieczór' };
+const PORY_ET = { 'dopołudnie': 'Dopołudnie', 'popołudnie': 'Popołudnie', 'wieczór': 'Wieczór' };
 const KLUCZ = 'alko-v1', API = 'https://api.github.com';        // klucz pamięci bez zmian: token, kolejka i niewysłane wpisy przetrwają aktualizację
 const REPO_DOMYSLNE = 'arkadiuszpichur-maker/alko-dane';
 const ODSTEP_POBRANIA_MS = 60000;                              // minimalny odstęp automatycznego pobrania stanu z komputera
 const { gramy, pl, plDzien, plKrotka, plPelna, plus, roznica } = L;
+// ALKO-T3: kolory dawek na telefonie (A2). Progi zostają z komputera (skala.progi_g), kolory przypisane do kolejnych progów.
+const DAWKI = ['#FFE08A', '#FFC764', '#FFA466', '#FF8377'], WYPELNIENIE = [35, 44, 56, 100];
+const MIES_D = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+const DNI_PELNE = ['poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota', 'niedziela'];
 
 // ====== stan lokalny (localStorage; token tylko tutaj) ======
 function nowyStan() {
@@ -322,9 +428,24 @@ function pasujace(d, pora) {                              // jak alko._pasujace:
   return wyn.sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0) || (a[2] < b[2] ? -1 : 1)).map(x => x[3]);
 }
 const sumaDnia = d => L.sumaDnia(dane(), d);
+const dniTxt = n => (n === 1 ? 'dniu' : 'dniach');
+const dniLicz = n => (n === 1 ? 'dzień' : 'dni');
+
+// ====== kolory dawek (kalendarz, szczegóły dnia, statystyki) ======
+function dawka(g, skala) {                                           // {tlo, wys (% wysokości pola), s} albo null dla dnia bez alkoholu
+  if (!g || g <= 0) return null;
+  if (!skala || !skala.progi_g) return { tlo: '#C9D0E6', wys: 44, s: 0 };           // bez skali z komputera: neutralnie
+  const s = Math.min(Math.max(L.stopien(g, skala.progi_g), 1), 4);
+  return { tlo: DAWKI[s - 1], wys: WYPELNIENIE[s - 1], s };
+}
+function etykietyLegendy(skala) {                                     // krótkie etykiety z komputera: „do 10”, „10-20”, „powyżej 40”
+  return (skala.etykiety || []).map((t, i) => (i === 0 ? String(t) : String(t).replace(/–/g, '-').replace(/ g$/, '')));
+}
 
 // ====== ekran WPIS ======
-const W = { pora: 'wieczór', kontekst: null, ilosci: {}, inne: [] };       // kontekst: null = automat (pierwsze pasujące), 'dom' albo id wydarzenia
+const W = { pora: 'wieczór', kontekst: null, ilosci: {}, inne: [], innyDzien: false, pokazInne: false };       // kontekst: null = automat (pierwsze pasujące), 'dom' albo id wydarzenia
+const SVG_MINUS = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141B34" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>';
+const SVG_PLUS = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B3FD6" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 
 function ostatnioUzyte() {
   const wyn = []; const widz = new Set();
@@ -334,11 +455,15 @@ function ostatnioUzyte() {
 }
 function napojWiersz(n) {
   const el = document.createElement('div'); el.className = 'nap';
-  const g = gramy(1, n.ml, n.procent);
-  el.innerHTML = `<div class="nz"><b></b><small>${pl(n.ml, 0)} ml · ${pl(n.procent, 1)}% · ${pl(g)} g</small></div>
-    <div class="lic"><button type="button" data-d="-1" aria-label="mniej">−</button><span>${W.ilosci[n.id] || 0}</span><button type="button" data-d="1" aria-label="więcej">+</button></div>`;
+  el.innerHTML = `<div class="nz"><b></b><small>${L.iloscTxt(n.ml)} ml, ${L.iloscTxt(n.procent)}%</small></div>
+    <button type="button" class="mn" data-d="-1"></button><span class="il"></span><button type="button" class="pl" data-d="1"></button>`;
   el.querySelector('b').textContent = n.nazwa;
-  el.querySelectorAll('button').forEach(b => b.onclick = () => { W.ilosci[n.id] = Math.max(0, (W.ilosci[n.id] || 0) + Number(b.dataset.d)); el.querySelector('span').textContent = W.ilosci[n.id]; przelicz(); });
+  const mn = el.querySelector('.mn'), pls = el.querySelector('.pl'), il = el.querySelector('.il');
+  mn.innerHTML = SVG_MINUS; pls.innerHTML = SVG_PLUS;
+  mn.setAttribute('aria-label', 'Odejmij: ' + n.nazwa); pls.setAttribute('aria-label', 'Dodaj: ' + n.nazwa);
+  const ustaw = () => { const q = W.ilosci[n.id] || 0; il.textContent = q; il.className = 'il' + (q ? ' on' : ''); };
+  ustaw();
+  el.querySelectorAll('button').forEach(b => b.onclick = () => { W.ilosci[n.id] = Math.max(0, (W.ilosci[n.id] || 0) + Number(b.dataset.d)); ustaw(); przelicz(); });
   return el;
 }
 function rysujNapoje() {
@@ -347,7 +472,7 @@ function rysujNapoje() {
   const gl = new Set([...ul, ...os].map(n => n.id));
   const Lst = $('wLista'); Lst.innerHTML = '';
   [...ul, ...os].forEach(n => Lst.appendChild(napojWiersz(n)));
-  if (!gl.size) Lst.innerHTML = '<p class="mala">Brak ulubionych napojów. Wybierz z katalogu albo dodaj inny napój.</p>';
+  if (!gl.size) Lst.innerHTML = '<p class="pusto">Brak ulubionych napojów. Wybierz z katalogu albo dodaj własny napój.</p>';
   const K = $('wKatLista'); K.innerHTML = '';
   N.filter(n => !gl.has(n.id)).forEach(n => K.appendChild(napojWiersz(n)));
   $('wKatalog').style.display = K.children.length ? '' : 'none';
@@ -356,10 +481,10 @@ function rysujNapoje() {
 function rysujInne() {
   const E_ = $('wInneLinie'); E_.innerHTML = '';
   W.inne.forEach((l, i) => {
-    const el = document.createElement('div'); el.className = 'nap';
-    el.innerHTML = '<div class="nz"><b></b><small></small></div><button type="button" class="chip" style="flex:0 0 auto">Usuń</button>';
+    const el = document.createElement('div'); el.className = 'nap inna';
+    el.innerHTML = '<div class="nz"><b></b><small></small></div><button type="button" class="opt">Usuń</button>';
     el.querySelector('b').textContent = `${pl(l.ilosc, 0)} × ${l.opis}`;
-    el.querySelector('small').textContent = `${pl(l.ml, 0)} ml · ${pl(l.procent, 1)}% · ${pl(gramy(l.ilosc, l.ml, l.procent))} g`;
+    el.querySelector('small').textContent = `${pl(l.ml, 0)} ml, ${pl(l.procent, 1)}%, ${pl(gramy(l.ilosc, l.ml, l.procent))} g`;
     el.querySelector('button').onclick = () => { W.inne.splice(i, 1); rysujInne(); przelicz(); };
     E_.appendChild(el);
   });
@@ -370,9 +495,28 @@ function linieWpisu() {
   for (const l of W.inne) Ln.push({ id: uuid(), napoj_id: null, opis: l.opis, ilosc: l.ilosc, ml: l.ml, procent: l.procent });
   return Ln;
 }
-function przelicz() {
-  const g = linieWpisu().reduce((a, l) => a + gramy(l.ilosc, l.ml, l.procent), 0);
-  $('wRazem').textContent = `Razem: ${pl(g)} g czystego alkoholu`;
+function przelicz() {                                       // suma w przycisku Zapisz; przy pustym koszyku przycisk nieaktywny z opisem „Wybierz napój”
+  const Ln = linieWpisu(), g = Ln.reduce((a, l) => a + gramy(l.ilosc, l.ml, l.procent), 0);
+  $('wRazem').textContent = Ln.length ? `${pl(g)} g` : 'Wybierz napój';
+  $('bZapisz').disabled = !Ln.length || zablokowany();
+}
+function rysujDate() {
+  const v = $('wData').value || dzis(), d0 = dzis();
+  const tryb = v === d0 ? 'dzis' : v === plus(d0, -1) ? 'wczoraj' : 'inny';
+  const B = $('wDzien'); B.innerHTML = '';
+  [['dzis', 'Dziś'], ['wczoraj', 'Wczoraj'], ['inny', 'Inny dzień']].forEach(([k, t]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k;
+    const akt = k === tryb || (k === 'inny' && W.innyDzien);
+    b.className = 'opt' + (akt ? ' wyb' : '');
+    b.textContent = (k === 'inny' && tryb === 'inny') ? `Inny: ${plKrotka(v)}` : t;
+    b.setAttribute('aria-pressed', akt ? 'true' : 'false');
+    b.onclick = () => {
+      if (k === 'inny') { W.innyDzien = true; rysujDate(); try { $('wData').showPicker && $('wData').showPicker(); } catch (e) { /* bez okna wyboru */ } return; }
+      W.innyDzien = false; $('wData').value = k === 'dzis' ? d0 : plus(d0, -1); W.kontekst = null; rysujKontekst(true);
+    };
+    B.appendChild(b);
+  });
+  $('wData').style.display = (W.innyDzien || tryb === 'inny') ? 'block' : 'none';
 }
 function rysujKontekst(zmienData) {
   const d = $('wData').value || dzis();
@@ -380,18 +524,25 @@ function rysujKontekst(zmienData) {
   if (zmienData || (W.kontekst && W.kontekst !== 'dom' && !P.some(e => e.id === W.kontekst) && !wydarzenia().some(e => e.id === W.kontekst))) W.kontekst = null;
   if (W.kontekst === null) W.kontekst = P.length ? P[0].id : 'dom';
   const K = $('wKontekst'); K.innerHTML = '';
-  const dodaj = (id, nazwa) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (W.kontekst === id ? ' wyb' : ''); b.textContent = nazwa; b.onclick = () => { W.kontekst = id; rysujKontekst(false); }; K.appendChild(b); };
+  const dodaj = (id, nazwa) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'opt' + (W.kontekst === id ? ' wyb' : ''); b.textContent = nazwa; b.dataset.k = id; b.setAttribute('aria-pressed', W.kontekst === id ? 'true' : 'false'); b.onclick = () => { W.kontekst = id; W.pokazInne = false; rysujKontekst(false); }; K.appendChild(b); };
   P.forEach(e => dodaj(e.id, e.nazwa));
+  const wybInny = (W.kontekst !== 'dom' && !P.some(e => e.id === W.kontekst)) ? wydarzenia().find(e => e.id === W.kontekst) : null;
+  if (wybInny) dodaj(wybInny.id, wybInny.nazwa);
   dodaj('dom', 'W domu');
+  const bi = document.createElement('button'); bi.type = 'button'; bi.className = 'opt kontur'; bi.id = 'bInneWyd'; bi.textContent = 'Inne wydarzenie';
+  bi.onclick = () => { W.pokazInne = !W.pokazInne; rysujKontekst(false); };
+  K.appendChild(bi);
   const S2 = $('wInne'); S2.innerHTML = '<option value="">(wybierz)</option>';
   for (const e of wydarzenia().filter(e => !e.domowa && !P.some(p => p.id === e.id)).sort((a, b) => (a.data_od < b.data_od ? 1 : -1)).slice(0, 40)) {
     const o = document.createElement('option'); o.value = e.id; o.textContent = `${e.nazwa} (${plKrotka(e.data_od)}${jednodn(e) ? '' : '-' + plKrotka(e.data_do)})`; S2.appendChild(o);
   }
   if (W.kontekst !== 'dom' && !P.some(e => e.id === W.kontekst)) S2.value = W.kontekst;
+  S2.style.display = W.pokazInne ? 'block' : 'none';
+  rysujDate();
 }
 function rysujPory() {
   const B = $('wPora'); B.innerHTML = '';
-  PORY.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (W.pora === p ? ' wyb' : ''); b.textContent = PORY_ET[p]; b.onclick = () => { W.pora = p; W.kontekst = null; rysujPory(); rysujKontekst(false); }; B.appendChild(b); });
+  PORY.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.className = 'opt' + (W.pora === p ? ' wyb' : ''); b.textContent = PORY_ET[p]; b.dataset.k = p; b.setAttribute('aria-pressed', W.pora === p ? 'true' : 'false'); b.onclick = () => { W.pora = p; W.kontekst = null; rysujPory(); rysujKontekst(false); }; B.appendChild(b); });
 }
 function jakOstatnio() {
   const d = $('wData').value || dzis();
@@ -426,7 +577,7 @@ function zapiszWpis() {
 const E = { od: dzis(), do: dzis() };
 const SZYBKIE = ['1 dzień', 'Weekend', '7 dni', '14 dni'], PRZESUN = ['−7 d', '+7 d', '+1 mies.'];
 function ustawZakres(z) { E.od = z.od; E.do = z.do; $('eOd').value = z.od; $('eDo').value = z.do; $('eN').value = z.n; $('eOpis').textContent = opisZakresu(z.od, z.do); $('ePoraBlok').style.display = z.n === 1 ? '' : 'none'; }
-function przyciski(id, lista, fun) { const B = $(id); B.innerHTML = ''; lista.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = t; b.onclick = () => fun(t); B.appendChild(b); }); }
+function przyciski(id, lista, fun) { const B = $(id); B.innerHTML = ''; lista.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = t; b.onclick = () => fun(t); B.appendChild(b); }); }
 function rysujWydarzenie() {
   const s = slow();
   const kat = $('eKat'), kw = kat.value; kat.innerHTML = '';
@@ -436,7 +587,7 @@ function rysujWydarzenie() {
   s.miejsca.forEach(x => { const o = document.createElement('option'); o.value = x.id; o.textContent = x.nazwa; m.appendChild(o); });
   if (mw) m.value = mw;
   const p = $('ePora'); p.innerHTML = '';
-  [['wieczór', 'Wieczór'], ['dopołudnie', 'Rano'], ['popołudnie', 'Popołudnie'], ['', 'Cały dzień']].forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; p.appendChild(o); });
+  [['wieczór', 'Wieczór'], ['dopołudnie', 'Dopołudnie'], ['popołudnie', 'Popołudnie'], ['', 'Cały dzień']].forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; p.appendChild(o); });
   przyciski('eSzybkie', SZYBKIE, t => ustawZakres(zakresSzybki(E.od, t)));
   przyciski('ePrzesun', PRZESUN, t => ustawZakres(przesunDo(E.od, E.do, t)));
   ustawZakres(zakresZDo(E.od, E.do));
@@ -468,12 +619,6 @@ function przesunMiesiac(n) {
   while (m > 12) { m -= 12; r++; }
   ustawMiesiac(r, m); rysujKalendarz();
 }
-function kolorDnia(g, skala) {
-  if (!g || g <= 0) return { tlo: '#ffffff', tekst: '#0f172a', kol: false };
-  if (!skala) return { tlo: '#64748b', tekst: '#ffffff', kol: true };       // bez skali z komputera: neutralnie
-  const s = Math.min(L.stopien(g, skala.progi_g), skala.kolory.length - 1);
-  return { tlo: skala.kolory[s], tekst: '#ffffff', kol: s > 0 };
-}
 function etykietaDnia(d, pierwszySiatki) {
   const dm = Number(d.slice(8, 10));
   const wMies = Number(d.slice(5, 7));
@@ -485,7 +630,7 @@ function rysujKalendarz() {
   const kal = L.kalendarz(D, K.rok, K.mies);
   $('kTytul').textContent = `${nazwaMiesiaca(K.mies)} ${K.rok}`;
   const sm = L.sumaMiesiaca(D, K.rok, K.mies);
-  $('kSuma').textContent = `Suma miesiąca: ${pl(sm.gramy, 0)} g czystego alkoholu, dni z piciem: ${sm.dni_z_piciem}`;
+  $('kSuma').textContent = `${pl(sm.gramy, 0)} g, ${sm.dni_z_piciem} ${sm.dni_z_piciem === 1 ? 'dzień' : 'dni'} z alkoholem`;
   const cont = $('kSiatka'); cont.innerHTML = '';
   const pierwszy = kal.tygodnie[0][0];
   const jedn = D.wydarzenia.filter(e => !e.domowa && e.data_od && jednodn(e));
@@ -493,26 +638,36 @@ function rysujKalendarz() {
     const w = document.createElement('div'); w.className = 'tyg';
     const paskiT = kal.paski.filter(p => p.od <= tyg[6] && p.do >= tyg[0]);
     const pasy = paskiT.length ? Math.max(...paskiT.map(p => p.pas)) + 1 : 0;
-    if (pasy) w.style.gridTemplateRows = `auto repeat(${pasy}, 17px)`;
+    if (pasy) w.style.gridTemplateRows = `68px auto${pasy > 1 ? ` repeat(${pasy - 1}, auto)` : ''}`;
+    for (const p of paskiT) {                                           // tło wyjazdu w rzędzie pól, także w przerwach między polami
+      const a = p.od > tyg[0] ? p.od : tyg[0], z = p.do < tyg[6] ? p.do : tyg[6];
+      const el = document.createElement('div');
+      el.className = 'pt' + (a === p.od_pelne ? ' p1' : '') + (z === p.do_pelne ? ' p2' : '');
+      el.style.gridColumn = `${roznica(tyg[0], a) + 1} / ${roznica(tyg[0], z) + 2}`; el.setAttribute('aria-hidden', 'true');
+      w.appendChild(el);
+    }
     tyg.forEach((d, i) => {
-      const dd = kal.dni[d], g = dd ? dd.gramy : 0, kl = kolorDnia(g, skala);
+      const dd = kal.dni[d], g = dd ? dd.gramy : 0, kl = dawka(g, skala);
       const ev = jedn.filter(e => e.data_od === d);
+      const wWyjezdzie = paskiT.some(p => p.od <= d && p.do >= d);
+      const etyk = etykietaDnia(d, pierwszy);
       const b = document.createElement('button');
       b.type = 'button'; b.dataset.d = d;
-      b.className = 'dz' + (kl.kol ? ' kol' : '') + (d === dz ? ' dzis' : '') + (d === K.wyb ? ' wyb' : '') + ((Number(d.slice(5, 7)) !== K.mies || Number(d.slice(0, 4)) !== K.rok) ? ' inny' : '');
-      b.style.gridColumn = String(i + 1); b.style.background = kl.tlo; b.style.color = kl.tekst;
+      b.className = 'dz' + (kl ? ' kol' : '') + (wWyjezdzie ? ' wyj' : '') + (etyk.length > 2 ? ' dl' : '') + (d === dz ? ' dzis' : '') + (d === K.wyb ? ' wyb' : '') + ((Number(d.slice(5, 7)) !== K.mies || Number(d.slice(0, 4)) !== K.rok) ? ' inny' : '');
+      b.style.gridColumn = String(i + 1);
       b.setAttribute('aria-label', plPelna(d) + (g > 0 ? `, ${pl(g, 0)} g czystego alkoholu` : '') + (ev.length ? ', wydarzenie: ' + ev.map(e => e.nazwa).join(', ') : ''));
-      b.innerHTML = `<span class="nr">${esc(etykietaDnia(d, pierwszy))}</span>` + (g > 0 ? `<span class="gr">${pl(g, 0)} g</span>` : '<span class="gr"></span>')
-        + (ev.length ? `<span class="zn">${ev.slice(0, 3).map(() => '<i></i>').join('')}</span>` : '');
+      b.innerHTML = (kl ? `<span class="wyp" style="height:${kl.wys}%;background:${kl.tlo}"></span>` : '')
+        + `<span class="nr">${esc(etyk)}</span>` + (ev.length ? '<span class="kr"></span>' : '')
+        + (g > 0 ? `<span class="gr">${pl(g, 0)} g</span>` : '<span class="gr"></span>') + '<span class="ring"></span>';
       b.onclick = () => { K.wyb = d; rysujKalendarz(); const s = $('kSzczegoly'); if (s.scrollIntoView) s.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
       w.appendChild(b);
     });
-    for (const p of paskiT) {
+    for (const p of paskiT) {                                           // pasek z nazwą pod polami (nie zasłania numeru ani gramów)
       const a = p.od > tyg[0] ? p.od : tyg[0], z = p.do < tyg[6] ? p.do : tyg[6];
       const c1 = roznica(tyg[0], a) + 1, c2 = roznica(tyg[0], z) + 2;
       const el = document.createElement('div');
-      el.className = 'pasek' + (a === p.od_pelne ? ' p1' : '') + (z === p.do_pelne ? ' p2' : '');
-      el.style.gridColumn = `${c1} / ${c2}`; el.style.gridRow = String(p.pas + 2); el.style.background = p.kolor;
+      el.className = 'pasek' + (p.pas === 0 ? ' l0' : ' lx') + (a === p.od_pelne ? ' p1' : '') + (z === p.do_pelne ? ' p2' : '');
+      el.style.gridColumn = `${c1} / ${c2}`; el.style.gridRow = String(p.pas + 2); el.style.background = '';
       el.title = p.nazwa; el.setAttribute('aria-label', `${p.nazwa}, ${plDzien(p.od_pelne)} - ${plDzien(p.do_pelne)}`);
       const sp = document.createElement('span'); sp.textContent = (a === p.od_pelne || a === tyg[0]) ? p.nazwa : '';
       el.appendChild(sp); w.appendChild(el);
@@ -521,137 +676,204 @@ function rysujKalendarz() {
   }
   dopasujPaski();
   const leg = $('kLegenda');
-  leg.innerHTML = (skala ? skala.kolory.map((k, i) => `<span><i style="background:${esc(k)}"></i>${esc(skala.etykiety[i] || '')}</span>`).join('')
-    : '<span>Kolory dni pojawią się po zsynchronizowaniu danych z komputerem.</span>')
-    + '<span><i style="background:#0f7a6d"></i>pasek: wydarzenie wielodniowe</span><span><i style="background:#7c3aed"></i>fioletowy znacznik: wydarzenie jednodniowe</span>';
+  if (skala && skala.etykiety) {
+    const et = etykietyLegendy(skala);
+    leg.innerHTML = et.slice(1).map((t, i) => `<span><i style="background:${DAWKI[Math.min(i, 3)]}"></i>${esc(t)}</span>`).join('')
+      + '<span><i style="background:var(--wyjazd)"></i>wyjazd</span><span><i class="kr2"></i>wydarzenie</span>';
+  } else {
+    leg.innerHTML = '<span>Kolory dni pojawią się po zsynchronizowaniu danych z komputera.</span>';
+  }
   rysujSzczegoly(D, kal);
 }
-function dopasujPaski() {                                          // nazwa, która się nie mieści, znika (zostaje sam pasek)
+function dopasujPaski() {                                          // nazwa: najpierw jedna linia, potem zawinięta do dwóch, a gdy nadal się nie mieści - sam pasek (pełna nazwa w szczegółach dnia)
   document.querySelectorAll('#kSiatka .pasek').forEach(el => {
     const sp = el.firstChild;
-    sp.style.visibility = 'visible';
-    if (el.clientWidth && sp.scrollWidth > el.clientWidth - 8) sp.style.visibility = 'hidden';
+    el.classList.remove('dwa'); sp.style.visibility = 'visible';
+    if (!sp.textContent || !el.clientWidth) return;
+    const wolne = el.clientWidth - 16;
+    if (sp.scrollWidth <= wolne) return;
+    el.classList.add('dwa');
+    if (sp.scrollWidth > wolne || sp.getBoundingClientRect().height > 31) { el.classList.remove('dwa'); sp.style.visibility = 'hidden'; }
   });
+}
+function nazwaDnia(d) {
+  const r = d.slice(0, 4);
+  return `${Number(d.slice(8, 10))} ${MIES_D[Number(d.slice(5, 7)) - 1]}${r !== dzis().slice(0, 4) ? ' ' + r : ''}, ${DNI_PELNE[L.dow(d)]}`;
+}
+// gramy poszczególnych linii bloku dnia (logika.js zwraca w liniach tylko ilość i ml; sumy liczone tu z tych samych wpisów i tym samym grupowaniem)
+function liniePoGramach(D, d, b) {
+  const pk = new Set(D.wydarzenia.filter(e => !e.domowa && e.data_od).map(e => e.id));
+  const nazwaM = id => (id && D.miejsca.get(id)) || '';
+  let kand = D.wpisy.filter(w => w.data === d && w.pora === b.pora && ((w.okazja_id && pk.has(w.okazja_id)) ? w.okazja_id : null) === b.okazja_id);
+  if (b.miejsce && new Set(kand.map(w => w.miejsce_id || '')).size > 1) kand = kand.filter(w => L.etykietaMiejsca(nazwaM(w.miejsce_id)) === b.miejsce);
+  const agr = new Map();
+  for (const w of kand) {
+    const opis = (w.nazwa || '').trim() || '(bez opisu)';
+    const k = typeof w.napoj_id === 'string' && w.napoj_id ? w.napoj_id : opis.toLowerCase();
+    let e = agr.get(k);
+    if (!e) { e = { opis, ilosc: 0, ml: 0, g: 0 }; agr.set(k, e); }
+    e.ilosc += Number(w.ilosc); e.ml += Number(w.ilosc) * Number(w.ml); e.g += Number(w.gramy);
+  }
+  const v = [...agr.values()];
+  return v.length === b.napoje.length && v.every((e, i) => e.opis === b.napoje[i][0]) ? v : b.napoje.map(n => ({ opis: n[0], ilosc: n[1], ml: n[2], g: null }));
+}
+function miejsceTxt(D, d, b) {                                     // „w domu”, „u znajomych”: nazwa miejsca z komputera (pusta, gdy to samo miejsce co wyjazd)
+  if (!b.miejsce) return '';
+  const w = D.wpisy.find(x => x.data === d && x.pora === b.pora && L.etykietaMiejsca(D.miejsca.get(x.miejsce_id) || '') === b.miejsce);
+  const n = w ? (D.miejsca.get(w.miejsce_id) || '').trim() : '';
+  if (!n) return b.miejsce.toLowerCase();
+  return n.toLowerCase() === 'dom' ? 'w domu' : n;
 }
 function rysujSzczegoly(D, kal) {
   const d = K.wyb, sz = L.szczegolyDnia(D, d, kal), card = $('kSzczegoly'), u = D.ustawienia || {}, dz = dzis();
-  let h = `<h2>${esc(plPelna(d))}</h2>`;
-  if (sz.wydarzenia.length) {
-    h += '<div>' + sz.wydarzenia.map(e => `<span class="wyd">${esc(e.nazwa)} <small>${e.jednodniowe ? esc(plDzien(e.od) + (e.pora ? ', ' + (PORY_ET[e.pora] || '').toLowerCase() : '')) : esc(plDzien(e.od) + ' - ' + plDzien(e.do))}</small></span>`).join('') + '</div>';
+  const skala = u.kalendarz || null;
+  const przed = !!(u.data_startu && d < u.data_startu), przyszly = d > dz;
+  let odz = '';
+  if (sz.bloki.length) { const kl = dawka(sz.gramy, skala); odz = `<div class="odz" style="background:${kl ? kl.tlo : '#E3E7F1'};color:#141B34">${pl(sz.gramy, 0)} g</div>`; }
+  else if (!przed && !przyszly) odz = '<div class="odz" style="background:#E3F2EA;color:#141B34">Bez alkoholu</div>';
+  let h = `<div class="sz-g"><h2>${esc(nazwaDnia(d))}</h2>${odz}</div>`;
+  h += sz.wydarzenia.map(e => `<div class="sz-wyd">${esc(e.nazwa)}${e.jednodniowe ? (e.pora ? `<small>, ${esc((PORY_ET[e.pora] || '').toLowerCase())}</small>` : '') : `<small>, ${esc(plDzien(e.od) + ' - ' + plDzien(e.do))}</small>`}</div>`).join('');
+  for (const b of sz.bloki) {
+    const gdzie = [PORY_ET[b.pora] || 'Cały dzień', miejsceTxt(D, d, b)].filter(Boolean).join(', ');
+    for (const n of liniePoGramach(D, d, b)) {
+      h += `<div class="sz-w"><div><div class="co">${esc(L.iloscTxt(n.ilosc))} × ${esc(n.opis)} (${pl(n.ml, 0)} ml)</div><div class="gdzie">${esc(gdzie)}</div></div>`
+        + `<div class="gg">${n.g === null ? '' : pl(n.g, 1) + ' g'}</div></div>`;
+    }
   }
-  if (sz.bloki.length) {
-    h += sz.bloki.map(b => `<div class="blok"><div class="bn"><span>${esc(b.etykieta)}${b.miejsce ? ' · ' + esc(b.miejsce) : ''}</span><span>${pl(b.gramy, 0)} g</span></div>`
-      + b.napoje.map(n => `<div class="bl">${esc(L.iloscTxt(n[1]))} × ${esc(n[0])} (${pl(n[2], 0)} ml)</div>`).join('') + '</div>').join('');
-    h += `<div class="suma-dnia">${pl(sz.gramy, 0)} g czystego alkoholu</div>`;
-  } else if (u.data_startu && d < u.data_startu) {
-    h += `<p class="mala">Ten dzień jest przed rozpoczęciem śledzenia (${esc(plDzien(u.data_startu))}).</p>`;
-  } else if (d > dz) {
-    h += '<p class="mala">Ten dzień jeszcze się nie odbył.</p>';
-  } else {
-    h += '<p class="mala">Dzień bez alkoholu.</p>';
-  }
-  h += d > dz ? '<button type="button" class="btn sec" id="kDodaj" style="margin-top:10px">DODAJ WYDARZENIE</button>'
-              : '<button type="button" class="btn" id="kDodaj" style="margin-top:10px">DODAJ WPIS W TYM DNIU</button>';
+  if (!sz.bloki.length && przed) h += `<p class="mala" style="margin:12px 0 0">Ten dzień jest przed rozpoczęciem śledzenia (${esc(plDzien(u.data_startu))}).</p>`;
+  else if (!sz.bloki.length && przyszly) h += '<p class="mala" style="margin:12px 0 0">Ten dzień jeszcze się nie odbył.</p>';
+  h += przyszly ? '<button type="button" class="btn sec" id="kDodaj">Dodaj wydarzenie</button>' : '<button type="button" class="btn" id="kDodaj">Dodaj wpis w tym dniu</button>';
   card.innerHTML = h;
   $('kDodaj').onclick = () => (d > dz ? otworzWydarzenie(d) : otworzWpis(d));
 }
 function otworzWpis(d) {
-  $('wData').value = d; W.kontekst = null; rysujKontekst(true); ekran('wpis');
+  $('wData').value = d; W.kontekst = null; W.innyDzien = false; rysujKontekst(true); ekran('wpis');
 }
 function otworzWydarzenie(d) { ustawZakres(zakresZDo(d, d)); ekran('wyd'); }
 
 // ====== STATYSTYKI (odpowiednik PRZEGLĄDU z komputera) ======
 const ST = { rodzaj: 'Ostatnie 4 tygodnie', kotwica: null };
-const KOL_POZIOMU = { 'bez alkoholu': 'zysk', 'niskie ryzyko': 'zysk', 'ryzykowne': 'uzup', 'wysokie': 'strata', 'bardzo wysokie': 'strata', 'brak danych': 'brak' };
-const procZnak = x => (x === null || x === undefined || Number.isNaN(x)) ? '-' : (x > 0 ? '+' : '') + pl(x * 100, 0) + '%';
-const dniTxt = n => (n === 1 ? 'dniu' : 'dniach');
+const ETYKIETY_OKRESOW = { 'Tydzień': 'Tydzień', 'Ostatnie 4 tygodnie': '4 tygodnie', 'Miesiąc': 'Miesiąc', 'Rok': 'Rok' };
+const KOLEJNOSC_OKRESOW = ['Tydzień', 'Ostatnie 4 tygodnie', 'Miesiąc', 'Rok'];
+const procZnak = x => (x === null || x === undefined || Number.isNaN(x)) ? '' : (x > 0 ? '+' : '') + pl(x * 100, 0) + '%';
+const SKROT_DATA = d => `${Number(d.slice(8, 10))} ${L.SKROTY_MIESIECY[Number(d.slice(5, 7)) - 1]}`;
 function rysujStatystyki() {
   const D = dane(), dz = dzis(), u = D.ustawienia || {};
   $('pDzis').textContent = pl(L.sumaDnia(D, dz));
   $('pTydz').textContent = pl(L.sumaTygodnia(D, dz));
   const OK = $('sOkresy'); OK.innerHTML = '';
-  L.OKRESY.forEach(r => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (ST.rodzaj === r ? ' wyb' : ''); b.textContent = r; b.dataset.r = r; b.onclick = () => { ST.rodzaj = r; ST.kotwica = null; rysujStatystyki(); }; OK.appendChild(b); });
+  KOLEJNOSC_OKRESOW.filter(r => L.OKRESY.includes(r)).forEach(r => { const b = document.createElement('button'); b.type = 'button'; b.className = ST.rodzaj === r ? 'wyb' : ''; b.textContent = ETYKIETY_OKRESOW[r]; b.dataset.r = r; b.setAttribute('aria-pressed', ST.rodzaj === r ? 'true' : 'false'); b.onclick = () => { ST.rodzaj = r; ST.kotwica = null; rysujStatystyki(); }; OK.appendChild(b); });
   const brak = L.brakUstawien(u);
   $('sBrak').style.display = brak ? 'block' : 'none';
+  $('sTresc').style.display = brak ? 'none' : '';
   if (brak) {
     $('sBrak').textContent = 'Komputer nie przekazał jeszcze progów i odniesień. Włącz sieć i zsynchronizuj po tym, jak komputer opublikuje dane (Publikuj na telefon).';
-    for (const id of ['sMalo']) $(id).style.display = 'none';
-    $('sKafle').innerHTML = ''; $('wykTyg').innerHTML = ''; $('oLista').innerHTML = ''; $('wLeg').innerHTML = ''; $('sEtyk').textContent = '';
-    $('sSred').textContent = ''; $('sPop').disabled = $('sNast').disabled = true;
+    $('sGlowna').innerHTML = ''; $('wykTyg').innerHTML = ''; $('oLista').innerHTML = ''; $('sDni').innerHTML = ''; $('sEtyk').textContent = '';
+    $('sPop').disabled = $('sNast').disabled = true; $('sNaw').style.display = 'none';
     return;
   }
   const P = L.przeglad(D, ST.rodzaj, ST.kotwica, dz), s = P.stat, okr = P.okres;
   $('sEtyk').textContent = okr.etykieta;
   const pop = L.okresSasiedni(okr, -1, dz), nast = L.okresSasiedni(okr, 1, dz), bez = ST.rodzaj === 'Ostatnie 4 tygodnie';
+  $('sNaw').style.display = bez ? 'none' : 'flex';
   $('sPop').style.visibility = $('sNast').style.visibility = bez ? 'hidden' : 'visible';
   $('sPop').disabled = false; $('sNast').disabled = !nast;
   $('sPop').onclick = () => { ST.kotwica = pop; rysujStatystyki(); };
   $('sNast').onclick = () => { if (nast) { ST.kotwica = nast; rysujStatystyki(); } };
-  $('sSred').textContent = `Średnia: dni kalendarzowe ${plDzien(s.od)} - ${plDzien(s.do)} (${s.dni} ${s.dni === 1 ? 'dzień' : 'dni'}, razem z dniami bez alkoholu).`;
-  const malo = `Za mało danych do porównania (${s.dni} ${s.dni === 1 ? 'dzień' : 'dni'}). Pełne porównanie od ${u.min_dni_porownania} dni.`;
-  $('sMalo').style.display = s.za_malo_danych ? 'block' : 'none'; $('sMalo').textContent = malo;
-  const p = u.progi, pozTxt = s.poziom.charAt(0).toUpperCase() + s.poziom.slice(1);
-  $('sKafle').innerHTML =
-    `<div class="kafel"><div class="et">Średnio dziennie</div><b>${s.g_dzien === null ? '-' : pl(s.g_dzien, 1) + ' g'}</b>`
-    + `<span>${s.g_tydzien === null ? '-' : pl(s.g_tydzien, 0)} g na tydzień, ${s.g_miesiac === null ? '-' : pl(s.g_miesiac, 0)} g na miesiąc (g czystego alkoholu)</span>`
-    + `<span style="margin-top:4px">Faktycznie w okresie: ${pl(s.gramy, 1)} g w ${s.dni} ${dniTxt(s.dni)}</span></div>`
-    + `<div class="kafel"><div class="et">Poziom wg WHO</div><b><span class="plak ${KOL_POZIOMU[s.poziom] || 'brak'}">${esc(pozTxt)}</span></b>`
-    + `<span>średnio dziennie; niskie do ${pl(p.niskie_g, 0)} g, ryzykowne do ${pl(p.ryzykowne_g, 0)} g, wysokie do ${pl(p.wysokie_g, 0)} g</span></div>`
-    + `<div class="kafel"><div class="et">Dni bez alkoholu</div><b>${s.dni_bez} z ${s.dni_okres}</b><span>zalecenie: co najmniej 2 dni w tygodniu</span></div>`
-    + `<div class="kafel"><div class="et">Dni z dużą dawką</div><b>${s.dni_ge_epizod} · ${s.dni_ge_niskie}</b>`
-    + `<span>dni z co najmniej ${pl(s.prog_epizod, 0)} g · z co najmniej ${pl(s.prog_niskie, 0)} g czystego alkoholu</span></div>`;
+  rysujGlowna(s, u);
+  rysujDni(P, D, s, u, dz);
   rysujWykresTygodni(P, D);
-  rysujOdniesienia(P, s);
+  rysujOdniesienia(P);
+}
+function rysujGlowna(s, u) {                                       // karta główna: średnia, suma i dni z zakresem, przeliczenia, skala ryzyka
+  const p = u.progi, w1 = p.niskie_g, w2 = p.ryzykowne_g - p.niskie_g, w3 = p.wysokie_g - p.ryzykowne_g;
+  const kol = `${w1}fr ${w2}fr ${w3}fr`;
+  const idx = { 'bez alkoholu': 0, 'niskie ryzyko': 0, 'ryzykowne': 1, 'wysokie': 2, 'bardzo wysokie': 2 }[s.poziom];
+  const bardzo = s.poziom === 'bardzo wysokie';
+  const znacznik = s.g_dzien === null ? null : Math.min(Math.max(s.g_dzien, 0), p.wysokie_g) / p.wysokie_g * 100;
+  const et = [['Niskie ryzyko', `do ${L.iloscTxt(p.niskie_g)} g`], ['Ryzykowne', `do ${L.iloscTxt(p.ryzykowne_g)} g`], ['Wysokie', `do ${L.iloscTxt(p.wysokie_g)} g`]];
+  const opis = et.map(([n, o], i) => {
+    const akt = idx === i, txt = (i === 2 && bardzo) ? `<b>Bardzo wysokie</b>, powyżej ${L.iloscTxt(p.wysokie_g)} g` : `<b>${n}</b><br>${o}`;
+    return `<div class="a${i}" style="${i === 2 ? 'text-align:right;' : ''}">${akt ? txt : txt.replace(/<\/?b>/g, '')}</div>`;
+  }).join('');
+  $('sGlowna').innerHTML =
+    `<div class="duza"><span class="liczba">${s.g_dzien === null ? '-' : pl(s.g_dzien, 1) + ' g'}</span><span class="podp">średnio dziennie</span></div>`
+    + `<div class="opisy">Wypite: ${pl(s.gramy, 1)} g w ${s.dni} ${dniTxt(s.dni)} (${plKrotka(s.od)}-${plKrotka(s.do)})<br>`
+    + `W przeliczeniu: ${s.g_tydzien === null ? '-' : pl(s.g_tydzien, 0)} g na tydzień, ${s.g_miesiac === null ? '-' : pl(s.g_miesiac, 0)} g na miesiąc</div>`
+    + (s.za_malo_danych ? `<div class="malo">Dane z ${s.dni} ${s.dni === 1 ? 'dnia' : 'dni'}, pełne porównanie od ${u.min_dni_porownania} dni</div>` : '')
+    + `<div class="skala" style="grid-template-columns:${kol}"><div class="s1"></div><div class="s2"></div><div class="s3"></div>`
+    + (znacznik === null ? '' : `<div class="znacznik" style="left:${znacznik}%"></div>`) + '</div>'
+    + `<div class="skala-op" style="grid-template-columns:${kol}">${opis}</div>`;
+}
+function rysujDni(P, D, s, u, dz) {                                // „Dzień po dniu”: kafelek na dzień okresu (Rok: 12 miesięcy z sumą gramów)
+  const okr = P.okres, skala = u.kalendarz || null, start = u.data_startu;
+  let h;
+  if (okr.rodzaj === 'Rok') {
+    const rok = Number(okr.od.slice(0, 4)), sumy = [];
+    for (let m = 1; m <= 12; m++) sumy.push(L.sumaMiesiaca(D, rok, m).gramy);
+    const mx = Math.max(1, ...sumy);
+    h = '<div class="mies12">' + sumy.map((g, i) => {
+      const m = i + 1, poza = L.ostatniMiesiaca(rok, m) < start || L.pierwszyMiesiaca(rok, m) > dz;
+      const tlo = poza ? '' : `background:rgba(43,63,214,${(g > 0 ? 0.1 + 0.4 * g / mx : 0).toFixed(2)})`;
+      return `<div class="${poza ? 'poza' : ''}" style="${tlo}" title="${esc(nazwaMiesiaca(m))} ${rok}">${L.SKROTY_MIESIECY[i]}<b>${poza ? '&nbsp;' : pl(g, 0) + ' g'}</b></div>`;
+    }).join('') + '</div><div class="podt" style="margin-top:10px">Suma gramów w miesiącu, ciemniejszy kolor oznacza więcej</div>';
+  } else {
+    const dzienne = new Map();
+    for (const w of D.wpisy) if (w.data >= okr.od && w.data <= okr.do) dzienne.set(w.data, (dzienne.get(w.data) || 0) + Number(w.gramy));
+    const kaf = [];
+    for (let d = okr.od; d <= okr.do; d = plus(d, 1)) {
+      const g = dzienne.get(d) || 0, poza = d < start || d > dz, kl = (!poza && g > 0) ? dawka(g, skala) : null;
+      kaf.push(`<div class="${poza ? 'poza' : ''}" title="${esc(plKrotka(d))}${poza ? '' : ': ' + pl(g, 0) + ' g'}"${kl ? ` style="background:${kl.tlo}"` : ''}></div>`);
+    }
+    const et = skala && skala.etykiety ? etykietyLegendy(skala) : [];
+    h = `<div class="dni14">${kaf.join('')}</div>`
+      + '<div class="leg" style="margin:12px 0 0">' + et.map((t, i) => `<span><i style="background:${i === 0 ? 'var(--brak)' : DAWKI[Math.min(i - 1, 3)]}"></i>${esc(t)}</span>`).join('')
+      + '<span><i style="background:transparent;box-shadow:inset 0 0 0 1.5px #B6BED6"></i>poza zakresem</span></div>';
+  }
+  h += `<div class="wiersze"><div><span>Dni bez alkoholu</span><b>${s.dni_bez} z ${s.dni_okres}</b></div>`
+    + `<div><span>Dni od ${L.iloscTxt(s.prog_niskie)} g</span><b>${s.dni_ge_niskie}</b></div>`
+    + `<div><span>Dni od ${L.iloscTxt(s.prog_epizod)} g</span><b>${s.dni_ge_epizod}</b></div></div>`;
+  $('sDni').innerHTML = h;
 }
 function rysujWykresTygodni(P, D) {
-  const u = D.ustawienia, tyg = P.tygodnie, okr = P.okres, refs = D.referencje.filter(r => r.g_tydzien !== null && r.g_tydzien !== undefined);
-  const [p1, p2, p3] = u.pasma_tygodniowe;
-  const ymax = Math.max(u.skala_tygodniowa_max || 450, Math.max(0, ...tyg.map(t => t.gramy)) * 1.08);
-  const Wd = 340, Ht = 210, ml = 34, mr = 6, mt = 8, mb = 24, pw = Wd - ml - mr, ph = Ht - mt - mb;
-  const y = v => mt + ph * (1 - Math.min(v, ymax) / ymax);
-  const slot = pw / tyg.length, bw = slot * 0.62;
-  let svg = `<svg viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="Wykres 12 tygodni, g czystego alkoholu na tydzień">`;
-  [[0, p1, '#dcfce7'], [p1, p2, '#fef9c3'], [p2, p3, '#fee2e2']].forEach(([a, b, k]) => { if (a < ymax) svg += `<rect x="${ml}" y="${y(Math.min(b, ymax))}" width="${pw}" height="${y(a) - y(Math.min(b, ymax))}" fill="${k}"/>`; });
-  for (let t = 0; t <= ymax; t += 140) svg += `<line x1="${ml}" x2="${ml + pw}" y1="${y(t)}" y2="${y(t)}" stroke="#cbd5e1" stroke-width=".6"/><text x="${ml - 4}" y="${y(t) + 3}" font-size="9" text-anchor="end" fill="#475569">${t}</text>`;
-  tyg.forEach((t, i) => {
-    const x = ml + i * slot + (slot - bw) / 2, w = t.od <= okr.do && t.do >= okr.od, h = y(0) - y(t.gramy);
-    svg += `<rect class="slupek" data-i="${i}" x="${x}" y="${y(t.gramy)}" width="${bw}" height="${Math.max(h, 0)}" fill="${w ? '#1e40af' : '#93c5fd'}"/>`;
-    if (i % 2 === 0 || tyg.length < 7) svg += `<text x="${ml + i * slot + slot / 2}" y="${Ht - 8}" font-size="8.5" text-anchor="middle" fill="#475569">${plKrotka(t.od)}</text>`;
+  const u = D.ustawienia, tyg = P.tygodnie, okr = P.okres;
+  const gr = D.referencje.find(r => r.klucz === 'ostroznie_20g' && r.g_tydzien !== null && r.g_tydzien !== undefined);
+  const gran = gr ? gr.g_tydzien : null;
+  const mx = Math.max(160, ...tyg.map(t => t.gramy), gran === null ? 0 : gran * 1.05);     // skala rośnie, gdy wartości ją przekraczają
+  const hpx = v => Math.max(3, Math.round(v / mx * 130));
+  let h = '<div class="wyk" role="img" aria-label="Wykres 12 tygodni, g czystego alkoholu na tydzień">';
+  tyg.forEach(t => {
+    const wOkr = t.od <= okr.do && t.do >= okr.od;
+    const kolor = (gran !== null && t.gramy > gran) ? '#FF8377' : (wOkr ? '#2B3FD6' : '#B9C2F2');
+    h += `<div class="k" title="${esc(plKrotka(t.od))}-${esc(plKrotka(t.do))}"><span class="v">${pl(t.gramy, 0)}</span><div class="s" style="height:${hpx(t.gramy)}px;background:${kolor}"></div></div>`;
   });
-  refs.forEach(r => {
-    const ostr = r.klucz === 'ostroznie_20g';
-    svg += `<line x1="${ml}" x2="${ml + pw}" y1="${y(r.g_tydzien)}" y2="${y(r.g_tydzien)}" stroke="${ostr ? '#2563eb' : '#94a3b8'}" stroke-width="${ostr ? 1.8 : 1}"${ostr ? ' stroke-dasharray="6 4"' : ''}/>`;
-  });
-  tyg.forEach((t, i) => { svg += `<rect class="hit" data-i="${i}" x="${ml + i * slot}" y="${mt}" width="${slot}" height="${ph}" fill="transparent"/>`; });
-  svg += '</svg>';
-  $('wykTyg').innerHTML = svg;
-  $('wTyg').textContent = 'Dotknij słupka, aby zobaczyć tydzień.';
-  $('wykTyg').querySelectorAll('.hit').forEach(el => el.onclick = () => {
-    const t = tyg[Number(el.dataset.i)];
-    $('wTyg').textContent = `Tydzień ${plKrotka(t.od)}-${plDzien(t.do)}: ${pl(t.gramy, 0)} g czystego alkoholu`;
-  });
-  const et = u.etykiety_odniesien || {};
-  $('wLeg').innerHTML = [['#dcfce7', `niskie ryzyko (do ${p1} g)`], ['#fef9c3', `ryzykowne (${p1 + 1}-${p2} g)`], ['#fee2e2', `wysokie (${p2 + 1}-${p3} g)`]]
-    .map(([k, n]) => `<span><i style="background:${k}"></i>${esc(n)}</span>`).join('')
-    + '<span><i style="background:#1e40af"></i>ciemne: wybrany okres</span>'
-    + refs.map(r => { const ostr = r.klucz === 'ostroznie_20g'; return `<span><i style="background:none;border:0;border-top:2px ${ostr ? 'dashed #2563eb' : 'solid #94a3b8'};height:0;margin-top:2px"></i>${esc(et[r.klucz] || r.nazwa)} ${pl(r.g_tydzien, 0)} g na tydzień</span>`; }).join('');
+  if (gran !== null) {
+    const y = Math.round(gran / mx * 130);
+    h += `<div class="gr-l" style="bottom:${y}px"></div><div class="gr-t" style="bottom:${y + 5}px">granica ${pl(gran, 0)} g</div>`;
+  }
+  h += '</div><div class="wyk-os">' + [0, 4, 8, 11].filter(i => tyg[i]).map(i => `<span style="left:${(i + 0.5) / 12 * 100}%">${esc(SKROT_DATA(tyg[i].od))}</span>`).join('') + '</div>';
+  $('wykTyg').innerHTML = h;
 }
-function rysujOdniesienia(P, s) {
-  $('oMalo').style.display = s.za_malo_danych ? 'block' : 'none';
-  $('oMalo').textContent = `Za mało danych do porównania (${s.dni} ${s.dni === 1 ? 'dzień' : 'dni'}), wartości orientacyjne.`;
-  $('oLista').innerHTML = P.odniesienia.map(w => `<div class="odn${w.ty ? ' ty' : ''}"><b>${esc(w.nazwa)}</b>`
-    + `<div class="sieci"><span><b>${w.g_dzien === null ? '-' : pl(w.g_dzien, 1)}</b> g/dzień</span><span><b>${w.g_tydzien === null ? '-' : pl(w.g_tydzien, 0)}</b> g/tydzień</span><span><b>${w.g_miesiac === null ? '-' : pl(w.g_miesiac, 0)}</b> g/miesiąc</span></div>`
-    + (w.ty ? '' : `<div style="margin-top:4px;font-size:13px">Ty vs: <span class="vs">${esc(procZnak(w.ty_vs))}</span></div>`) + '</div>').join('');
+function rysujOdniesienia(P) {
+  const rows = P.odniesienia, vals = rows.map(w => (w.g_tydzien === null || w.g_tydzien === undefined) ? 0 : w.g_tydzien);
+  const mx = Math.max(1, ...vals);
+  $('oLista').innerHTML = rows.map((w, i) => `<div class="ref${w.ty ? ' ty' : ''}"><div class="w"><span>${w.ty ? 'Ty' : esc(w.nazwa)}</span>`
+    + `<span class="g">${w.g_tydzien === null || w.g_tydzien === undefined ? '-' : pl(w.g_tydzien, 0) + ' g'}</span><span class="d">${w.ty ? '' : esc(procZnak(w.ty_vs))}</span></div>`
+    + `<div class="t"><div style="width:${(vals[i] / mx * 100).toFixed(1)}%"></div></div></div>`).join('');
 }
 
 // ====== cofanie ======
+const potwCofnij = o => { const g = o.linie.reduce((a, l) => a + gramy(l.ilosc, l.ml, l.procent), 0); return `Cofnąć wpis z ${plPelna(o.data)} (${pl(g)} g)?`; };
 function rysujCofanie() {
   const o = ostatniWpisTelefonu();
-  $('cInfo').textContent = o ? `Ostatni wpis z tego telefonu: ${plPelna(o.data)}, ${o.linie.map(l => `${pl(l.ilosc, 0)} × ${l.opis}`).join(', ')}.` : 'Na tym telefonie nie ma wpisu do cofnięcia.';
+  const opis = o ? `${plPelna(o.data)}, ${o.linie.map(l => `${pl(l.ilosc, 0)} × ${l.opis}`).join(', ')}` : '';
+  $('cInfo').textContent = o ? `Ostatni wpis z tego telefonu: ${opis}.` : 'Na tym telefonie nie ma wpisu do cofnięcia.';
+  $('mCof').textContent = o ? opis : 'brak wpisu do cofnięcia z tego telefonu';
   $('bCofnij').disabled = !o;
+  if (!o) $('cPotw').style.display = 'none';
 }
 function ostatniWpisTelefonu() {
-  // tylko wpis, którego któraś linia jest jeszcze widoczna (nie cofnięta i – dla przetworzonych – istniejąca na PC)
+  // tylko wpis, którego któraś linia jest jeszcze widoczna (nie cofnięta i - dla przetworzonych - istniejąca na PC)
   const widoczne = new Set(wpisy().map(w => w.id));
   const Lc = S.lokalne.filter(e => e.typ === 'wpis_dodany' && e.linie.some(l => widoczne.has(l.id)));
   return Lc.length ? Lc[Lc.length - 1] : null;
@@ -659,8 +881,7 @@ function ostatniWpisTelefonu() {
 function cofnij(bezPotwierdzenia) {
   const o = ostatniWpisTelefonu();
   if (!o) { toast('Nie ma wpisu do cofnięcia.'); return false; }
-  const g = o.linie.reduce((a, l) => a + gramy(l.ilosc, l.ml, l.procent), 0);
-  if (!bezPotwierdzenia && !confirm(`Cofnąć wpis z ${plPelna(o.data)} (${pl(g)} g)?`)) return false;
+  if (!bezPotwierdzenia) { $('cPotwTxt').textContent = potwCofnij(o); $('cPotw').style.display = 'block'; return false; }   // potwierdzenie na ekranie (zamiast okna przeglądarki)
   const widoczne = new Set(wpisy().map(w => w.id));
   const ids = o.linie.map(l => l.id).filter(i => widoczne.has(i));
   const wKolejce = S.kolejka.findIndex(e => e.id === o.id);
@@ -672,6 +893,7 @@ function cofnij(bezPotwierdzenia) {
     S.kolejka.push(zc);
   }
   zapisz(); odswiezStan(); odswiezDane(); planujWysylke();
+  $('cPotw').style.display = 'none';
   toast('Cofnięto wpis.');
   return true;
 }
@@ -706,7 +928,7 @@ async function pobierzPlik(k, nazwa) {
   return JSON.parse(await r.text());
 }
 // Jedna synchronizacja naraz; prośba w trakcie trwającej powtarza cykl po jej zakończeniu (nic nie ginie).
-// wymus = true (przycisk SYNCHRONIZUJ, zapis ustawień): zawsze wysyła i pobiera. wymus = false (start, powrót do aplikacji,
+// wymus = true (przycisk Synchronizuj, zapis ustawień): zawsze wysyła i pobiera. wymus = false (start, powrót do aplikacji,
 // zapis, powrót sieci, timer): zawsze wysyła kolejkę, a pobiera stan z komputera najwyżej raz na 60 s.
 function synchronizuj(wymus = true) {
   if (wymus) wymuszone = true;
@@ -746,11 +968,16 @@ async function cykl(wymus) {
 }
 function planujWysylke() { clearTimeout(tWys); tWys = setTimeout(() => { auto(); }, 1500); }
 
-// ====== pasek stanu ======
+// ====== stan synchronizacji: szczegóły w WIĘCEJ, na pozostałych ekranach mały pasek tylko gdy coś wymaga uwagi ======
 const hhmm = s => { const d = new Date(s); return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+function licznikWpisow(n) {
+  const m10 = n % 10, m100 = n % 100;
+  if (n === 1) return '1 wpis czeka na wysłanie';
+  return (m10 >= 2 && m10 <= 4 && !(m100 >= 12 && m100 <= 14)) ? `${n} wpisy czekają na wysłanie` : `${n} wpisów czeka na wysłanie`;
+}
 function stanTekst(tryb) {
   const n = S.kolejka.length, el = $('stan');
-  const lic = n === 1 ? '1 wpis czeka na wysłanie' : n < 5 ? `${n} wpisy czekają na wysłanie` : `${n} wpisów czeka na wysłanie`;
+  const lic = licznikWpisow(n);
   let t, kl;
   if (zablokowany()) { t = 'zaktualizuj aplikację'; kl = 'upd'; }
   else if (tryb === 'trwa') { t = 'synchronizacja…'; kl = 'wait'; }
@@ -760,10 +987,34 @@ function stanTekst(tryb) {
   else if (n) { t = lic; kl = 'wait'; }
   else { t = S.ostatnia ? 'zsynchronizowano ' + hhmm(S.ostatnia) : 'jeszcze nie zsynchronizowano'; kl = 'ok';
     if (S.snapshot && S.snapshot.utworzono) t += ' · stan z komputera: ' + hhmm(S.snapshot.utworzono); }
-  el.textContent = t; el.className = kl; el.title = t;
+  el.textContent = t; el.className = 'stan ' + kl; el.title = t;
   return { tekst: t, klasa: kl };
 }
-function odswiezStan(tryb) { $('zaktual').style.display = zablokowany() ? 'block' : 'none'; $('bZapisz').disabled = zablokowany(); $('bWyd').disabled = zablokowany(); return stanTekst(tryb); }
+function uwagaTekst(tryb) {                                          // null = nic nie wymaga uwagi
+  const n = S.kolejka.length, lic = licznikWpisow(n);
+  if (zablokowany()) return { tekst: 'Zaktualizuj aplikację, zapisywanie jest wstrzymane', klasa: 'err' };
+  if (tryb === 'trwa') return null;
+  if (!S.konfig.token) return { tekst: n ? `${lic}, brak tokenu w ustawieniach` : 'Wpisz token w ustawieniach, aby synchronizować dane', klasa: 'err' };
+  if (tryb === 'offline' || S.blad === 'offline') return { tekst: 'Brak połączenia' + (S.ostatnia ? ', dane z ' + hhmm(S.ostatnia) : '') + (n ? ', ' + lic : ''), klasa: 'warn' };
+  if (S.blad) return { tekst: 'Błąd synchronizacji: ' + S.blad + (n ? ', ' + lic : ''), klasa: 'err' };
+  if (n) return { tekst: lic, klasa: 'warn' };
+  return null;
+}
+function odswiezStan(tryb) {
+  $('zaktual').style.display = zablokowany() ? 'block' : 'none';
+  $('bWyd').disabled = zablokowany();
+  przelicz();
+  const r = stanTekst(tryb);
+  $('wOst').textContent = S.ostatnia ? hhmm(S.ostatnia) : 'jeszcze nie było';
+  $('wPC').textContent = (S.snapshot && S.snapshot.utworzono) ? hhmm(S.snapshot.utworzono) : 'brak danych';
+  $('wOcz').textContent = String(S.kolejka.length);
+  const u = uwagaTekst(tryb), pasek = $('uwaga');
+  const naWiecej = aktywny === 'wiecej' || PODEKRANY[aktywny] === 'wiecej';
+  pasek.classList.toggle('on', !!u && !naWiecej);
+  pasek.classList.toggle('err', !!u && u.klasa === 'err');
+  $('uwagaTxt').textContent = u ? u.tekst : '';
+  return r;
+}
 // odświeża tylko widoczny ekran (pozostałe rysują się przy wejściu)
 let aktywny = 'wpis';
 function odswiezDane() {
@@ -779,22 +1030,27 @@ function toast(t) { const el = $('toast'); el.textContent = t; el.style.display 
 const PODEKRANY = { wyd: 'wiecej', cof: 'wiecej', ust: 'wiecej' };
 function ekran(nazwa, bezPrzewijania) {
   aktywny = nazwa;
+  document.body.dataset.ekran = nazwa;
   document.querySelectorAll('.ekran').forEach(x => x.classList.toggle('on', x.id === 'e-' + nazwa));
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.e === (PODEKRANY[nazwa] || nazwa)));
   if (nazwa === 'kal') rysujKalendarz();
   if (nazwa === 'stat') rysujStatystyki();
-  if (nazwa === 'cof') rysujCofanie();
+  if (nazwa === 'cof' || nazwa === 'wiecej') { rysujCofanie(); $('cPotw').style.display = 'none'; }
+  odswiezStan();
   if (!bezPrzewijania) window.scrollTo(0, 0);
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => ekran(b.dataset.e));
 document.querySelectorAll('[data-do]').forEach(b => b.onclick = () => ekran(b.dataset.do));
+$('uwaga').onclick = () => ekran('wiecej');
 $('bSync').onclick = () => synchronizuj();
 $('bZapisz').onclick = zapiszWpis;
 $('bWyd').onclick = dodajWydarzenie;
 $('bOstatnio').onclick = jakOstatnio;
 $('bCofnij').onclick = () => cofnij(false);
-$('wData').onchange = () => rysujKontekst(true);
-$('wInne').onchange = () => { if ($('wInne').value) { W.kontekst = $('wInne').value; rysujKontekst(false); } };
+$('bCofnijTak').onclick = () => cofnij(true);
+$('bCofnijNie').onclick = () => { $('cPotw').style.display = 'none'; };
+$('wData').onchange = () => { W.innyDzien = false; rysujKontekst(true); };
+$('wInne').onchange = () => { if ($('wInne').value) { W.kontekst = $('wInne').value; W.pokazInne = false; rysujKontekst(false); } };
 $('kPop').onclick = () => przesunMiesiac(-1);
 $('kNast').onclick = () => przesunMiesiac(1);
 $('kDzis').onclick = () => { const m = L.miesiacOd(dzis()); ustawMiesiac(m.rok, m.mies, dzis()); rysujKalendarz(); };
@@ -834,7 +1090,7 @@ function start() {
 window.ALKO = {
   gramy, zakresSzybki, przesunDo, opisZakresu, zakresZDo, zakresOdDni, pasujace, wpisy, sumaDnia, dane,
   ustawSync: o => { Object.assign(S.konfig, o); zapisz(); },
-  synchronizuj, auto, cofnij: () => cofnij(true), kolejka: () => S.kolejka.slice(), stan: () => stanTekst(), pamiec: () => S,
+  synchronizuj, auto, cofnij: () => cofnij(true), kolejka: () => S.kolejka.slice(), stan: () => stanTekst(), uwaga: () => uwagaTekst(), pamiec: () => S,
   ustawDzis: d => { dzisTest = d || null; },
   ustawDane: (slowniki, snapshot) => { S.slowniki = slowniki; S.snapshot = snapshot; zapisz(); odswiezWidoki(); },
   ekran, otworzWpis, otworzMiesiac: (r, mm, wyb) => { ustawMiesiac(r, mm, wyb); if (aktywny === 'kal') rysujKalendarz(); },
