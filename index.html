@@ -487,6 +487,58 @@ html.pelny #hvRoot .hv-modal{overflow-y:auto;padding-top:70px;padding-bottom:20p
 .nota{background:var(--surface);border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 1px 3px rgba(20,40,30,.10)}.nota .chips{margin:10px 0}.nota textarea{width:100%;min-height:76px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
 .nota .nl{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.nota .nl:first-of-type{border-top:0}.nota .nl .ix{flex:0 0 26px;height:26px;border-radius:50%;background:#e2a11b;color:#16201b;font-weight:700;display:grid;place-items:center;font-size:.85rem}.nota .nl .ix.b{background:var(--surface2)}
 @media (prefers-color-scheme:dark){.tm .takc #hvSave:disabled{background:#25402f;border-color:#25402f;color:#9fd9b6}}
+/* golf-v37: statystyka uderzeń */
+.st-r{display:flex;gap:6px;overflow-x:auto;padding:4px 14px;margin:0 -14px 4px;scrollbar-width:none}.st-r::-webkit-scrollbar{display:none}.st-r .chip{flex:none;min-height:40px}html.hub .st-r{flex-wrap:wrap;margin:6px 0 0;padding:0}
+.st-k{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}html.tel .st-k{border-radius:16px;border-color:transparent;box-shadow:0 1px 3px rgba(20,40,30,.10);padding:14px 12px}.st-k h3{margin:0 0 10px}
+.st-s{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center}.st-d b{display:block;font-size:2.6rem;line-height:1;font-weight:700}.st-d span{font-size:.85rem;color:var(--muted)}
+.st-o{display:flex;gap:3px;flex:1 1 300px;min-width:0}.st-o>div{min-width:0}.st-o i{display:block;height:15px;border-radius:3px;margin-bottom:5px}.st-o b{display:block;font-size:1.3rem;line-height:1.15;font-variant-numeric:tabular-nums}.st-o span{font-weight:700;margin-right:5px;white-space:nowrap}.st-o small{color:var(--muted);white-space:nowrap}
+.st-n{display:flex;flex-wrap:wrap;gap:10px 26px}.st-n b{display:block;font-size:1.3rem;line-height:1.15}.st-n span{font-size:.82rem;color:var(--muted)}
+.st-h2{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:8px}.st-h2 h3{margin:0}
+.st-sg{display:flex;background:var(--surface2);border-radius:10px;padding:3px}.st-sg button{border:0;background:transparent;border-radius:8px;min-height:38px;padding:0 13px;font-weight:600;font-size:.9rem;color:var(--muted)}.st-sg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+#app table.st-t th,#app table.st-t td{padding:4px 6px;vertical-align:middle}#app table.st-t th{white-space:normal;line-height:1.2;vertical-align:bottom;padding-bottom:7px}#app table.st-t th small{display:block;font-weight:400}#app table.st-t th b{font-size:1.05rem}#app table.st-t td small{color:var(--muted)}
+#app .st-t .oc,#app .st-p .oc{text-align:center;width:56px}.st-t .oc button{width:100%;min-width:30px;min-height:36px;border:1px solid transparent;border-radius:8px;font-weight:700;color:var(--ink);padding:0}.st-t .oc button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.ze{color:var(--muted);opacity:.65}
+.st-kij{min-width:60px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:700;padding:0 9px}.st-kij.sz{white-space:normal;min-width:180px;width:100%;text-align:left;font-weight:600}.st-kij[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}html.hub .st-kij[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+#app .st-t tr.on td{background:color-mix(in srgb,var(--green) 9%,transparent)}#app .st-t tr.rz td{border-top:2px solid var(--line);border-bottom:0;padding-top:9px;padding-bottom:9px}
+.st-l{scroll-margin-top:10px}.st-h{margin-bottom:6px}.st-h b{font-size:1.1rem}.st-u{display:flex;gap:10px;align-items:center;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:8px 2px;text-align:left;color:var(--ink);line-height:1.3;min-height:50px}.st-u>span:nth-child(2){flex:1;min-width:0}.st-u b{font-weight:600}.st-u small{display:block;color:var(--muted);font-size:.85rem}.st-u i{font-style:normal;color:var(--muted);font-size:1.3rem}.st-u:disabled{cursor:default;color:var(--muted)}.st-w{width:100%;margin-top:8px;min-height:44px}
+.st-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:6px 22px;margin-top:10px}.st-2>div{min-width:0}.st-2 h4{margin:8px 0 6px;font-size:.95rem;font-weight:600}
+.st-b{display:flex;gap:14px;align-items:center;margin:6px 0 0}.st-g>*{min-width:0}
+@media (min-width:1000px){.st-g{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:14px;align-items:start}.st-g.j{display:block;max-width:1000px}.st-g>.st-k{margin-bottom:0}}
+@media (max-width:640px){.st-o span{display:block;margin:0}#app table.st-t th,#app table.st-t td{padding:3px 1px;font-size:.88rem}#app table.st-t th{font-size:.68rem}#app .st-t .oc{width:auto}.st-t .oc button{min-width:24px;min-height:40px}.st-t .nr{display:none}.st-kij{min-width:46px;min-height:40px;padding:0 3px}.st-kij.sz{white-space:normal;overflow-wrap:anywhere;min-width:84px;max-width:94px;font-size:.76rem;line-height:1.15;padding:3px 6px}#app .st-p th,#app .st-p td{padding:7px 3px;font-size:.84rem}#app .st-p th{white-space:normal;font-size:.7rem;line-height:1.2;vertical-align:bottom}#app .st-p .oc{width:auto}.st-p td small{display:block;color:var(--muted)}.st-sg{width:100%}.st-sg button{flex:1}.st-s{gap:12px 24px}}
+/* golf-v38: scena 3D i analiza uderzeń */
+.s3s{border-radius:14px;overflow:hidden;background:var(--surface2);min-height:64px}.s3{position:relative;background:#8fb0c4;height:576px;overflow:hidden;border-radius:14px}.s3m .s3{height:400px}
+.s3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.s3 .s3c{touch-action:pan-y;cursor:grab}.s3 .s3c:active{cursor:grabbing}
+.s3 button,.s3t span,.s3p{background:rgba(9,24,29,.8);color:#fff;border:0;border-radius:8px}.s3 button{min-height:42px;padding:0 12px;font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;gap:8px}.s3 [hidden]{display:none!important}
+.s3k{position:absolute;top:10px;right:10px;display:flex;gap:6px}.s3k button[aria-pressed=true]{background:#fff;color:#0f172a}
+.s3t{position:absolute;top:10px;left:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:45%}.s3t span{padding:6px 10px;font-size:.85rem;line-height:1.3}
+.s3l{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;justify-content:space-between;pointer-events:none}.s3l>*{pointer-events:auto}
+.s3p{padding:9px 14px;max-width:440px}.s3p b{display:block;font-size:1.15rem;line-height:1.2}.s3p span{font-size:.88rem;color:#dbe7e4}.s3g{display:flex;gap:6px;flex-wrap:wrap}.s3 .go{background:#2563eb}html.tel .s3 .go{background:#1f7a4d}
+.s3x{padding:34px 18px;text-align:center;color:var(--muted)}.s3x p{margin:0 0 12px}.s3on{display:flex;gap:14px;align-items:center;width:100%;border:0;background:linear-gradient(135deg,#1d4d38,#2f7d57);color:#fff;padding:16px 18px;text-align:left;border-radius:14px;min-height:64px}.s3on b{display:block;font-size:1.05rem}.s3on small{opacity:.85}
+.s3m .s3k button{padding:0 9px;font-size:.84rem}.s3m .s3t{top:60px;max-width:85%}.s3m .s3p{flex:1 1 100%;max-width:none}.s3m .s3p b{font-size:1.02rem}.s3m .s3g{flex:1}.s3m .s3g button{flex:1;justify-content:center;min-height:40px}
+.an-g{display:grid;grid-template-columns:minmax(0,1fr);gap:0 14px;align-items:start}.an-l,.an-r{min-width:0}.an-r{order:-1}.an-r .s3s{margin:12px 0}
+.an-s{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:6px 0}.an-b{grid-column:1/-1;height:12px;border-radius:4px;background:var(--surface2)}.an-b i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--green)}html.hub .an-b i,html.hub .an-d i{background:var(--acc)}
+.an-w{display:grid;grid-template-columns:22px 1fr auto;gap:4px 8px;width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:10px 8px;color:var(--ink)}.an-w .nr{color:var(--muted);font-weight:700}.an-w .an-p,.an-w small{grid-column:2/-1}.an-w small{color:var(--muted);font-size:.84rem}.an-w[aria-pressed=true]{background:color-mix(in srgb,var(--green) 10%,transparent);box-shadow:inset 0 0 0 2px var(--green);border-radius:9px;border-top-color:transparent}.an-w[aria-pressed=true]+.an-w{border-top-color:transparent}
+.an-p{display:flex;gap:2px;height:12px}.an-p i{border-radius:2px}.an-r .st-k p{margin:0 0 8px}.an-r h4{margin:12px 0 8px;font-size:.9rem;font-weight:600;color:var(--muted)}
+.an-d{display:grid;grid-template-columns:minmax(104px,auto) minmax(0,1fr);gap:7px 12px;align-items:center;font-size:.92rem}.an-d .v{display:flex;align-items:center;gap:8px;min-width:0}.an-d i{height:12px;min-width:3px;background:var(--green);border-radius:0 4px 4px 0;flex:none}.an-d small{color:var(--muted)}
+.an-u{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding:3px}.an-u:empty{display:none}.an-u button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:7px 11px;text-align:left;font-size:.84rem;line-height:1.35;max-width:215px}.an-u button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.an-u b{display:flex;gap:6px;align-items:center}.an-u i{width:11px;height:11px;border-radius:50%;border:3px solid;flex:none}
+.an-sg{margin:14px 0 0}.an-sg button{flex:1}.an-t{margin-top:4px}.an-ks{max-width:920px}.st-3 .st-l{margin-top:14px}.st-v .chip{flex:none}.st-v{margin:10px 0 0}.st-v .chip{padding:6px 11px;font-size:.86rem}
+@media (min-width:1000px){.an-g{grid-template-columns:minmax(320px,390px) minmax(0,1fr)}.an-r{order:0}html.hub .an-t{display:none}.st-g{grid-template-columns:minmax(0,1fr) 430px}}
+@media (max-width:760px){.s3,.s3m .s3{height:min(56vh,480px);min-height:390px}.s3k button{padding:0 9px;font-size:.84rem}.s3t{top:60px;max-width:85%}.s3p{flex:1 1 100%;max-width:none}.s3p b{font-size:1.05rem}.s3g{flex:1}.s3g button{flex:1;justify-content:center}}
+/* golf-v39: karta rundy, analiza rund, porównanie okresów */
+.kr-h{display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center;justify-content:space-between}.kr-n{font-size:1.55rem;font-weight:700;line-height:1.2}.kr-w{display:flex;align-items:baseline;gap:10px}.kr-w b{font-size:3.1rem;line-height:1;font-weight:800;letter-spacing:-.02em}.kr-w em{font-style:normal;font-size:1.5rem;font-weight:700}.kr-c{flex-basis:100%}.kr-c b{color:var(--ink)}.kr-r{flex-basis:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.kr-h h3{margin:0}.kr-r .rc-pickbtns{flex-wrap:wrap}#app .ar-t small{color:var(--muted);display:block;font-weight:400}.kr-h .rc-pick{min-width:0;padding:8px 14px}
+.kr-z{margin-top:12px}.kr-s{margin-top:8px}.chip:disabled{opacity:.45}
+.kr-p{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:5px;margin:10px 0 0}.kr-p button{border:2px solid transparent;border-radius:9px;padding:4px 0;display:flex;flex-direction:column;align-items:center;line-height:1.15;min-height:58px;justify-content:center}.kr-p small{font-size:.7rem}.kr-p b{font-size:1.2rem}.kr-p button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--surface) inset}.kr-p button:disabled{opacity:.6;cursor:default}
+.k0{background:#15803d;color:#fff}.k1{background:#d7e9dc;color:#0f3d20}.k2{background:#fbe3df;color:#6d1710}.k3{background:#e98b80;color:#3c0a06}.k4{background:#b91c1c;color:#fff}.kx{background:var(--surface2);color:var(--muted)}
+.kr-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 14px;align-items:start}.kr-2>*{min-width:0}.an-b{position:relative}.an-b u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.kr-d{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;width:100%;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;padding:9px 4px}h3+.kr-d{border-top:0}.kr-d small{grid-column:1/-1;color:var(--muted);font-size:.86rem}button.kr-d:not(:disabled):hover{background:var(--surface2)}
+.kr-x summary{cursor:pointer;font-weight:700;padding:2px 0}.kr-x .rcard{border:0;padding:14px 0 0}.kr-m{width:100%;margin-top:12px;min-height:48px}
+.ar-p{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0 0}.ar-p button{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:0;overflow:hidden;text-align:left}.ar-p button:hover{border-color:var(--green)}.ar-p img,.ar-b{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;background:var(--surface2)}.ar-p div{padding:10px 13px 12px}.ar-p b{display:block;font-size:1.7rem;line-height:1.1}.ar-p b i{font-style:normal;font-size:1.05rem;color:var(--over)}.ar-p span{display:block}.ar-p small{color:var(--muted)}
+.ar-l{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:.84rem;color:var(--muted);margin-bottom:12px}.ar-l i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}.ok-w{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin-bottom:8px}.ok-w .st-r{min-width:0}.ok-l{align-items:center;margin:8px 0 0}
+.ar-s{display:grid;gap:10px}.ar-s>div{display:grid;grid-template-columns:160px minmax(0,1fr) 46px;gap:4px 12px;align-items:center}.ar-s>div>b{text-align:right}.ar-s .r{display:flex;gap:2px;height:30px}.ar-s .r i{font-style:normal;font-size:.84rem;font-weight:700;display:flex;align-items:center;justify-content:center;border-radius:3px;color:#0f172a;min-width:0;overflow:hidden}
+#app .ar-t .rz td{border-top:2px solid var(--line);border-bottom:0}
+.ok-r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0}.ok-b{display:flex;gap:4px}.ok-b button{min-width:46px;min-height:40px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700}.ok-b .oA[aria-pressed=true]{background:#1d6fd8;border-color:#1d6fd8;color:#fff}.ok-b .oB[aria-pressed=true]{background:#c2570c;border-color:#c2570c;color:#fff}.ok-b .oN[aria-pressed=true]{background:var(--surface2)}.ok-u{background:#fef3c7;color:#78350f;border-radius:9px;padding:9px 13px;font-size:.9rem;margin:10px 0 0}#app .ok-t td small{color:var(--muted)}
+@media (max-width:760px){.kr-p{grid-template-columns:repeat(9,minmax(0,1fr))}.kr-w b{font-size:2.6rem}.kr-h{gap:10px 24px}.ar-p{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -14px 0;padding:0 14px 4px}.ar-p button{flex:0 0 66%;scroll-snap-align:center}.ar-s>div{grid-template-columns:1fr auto}.ar-s .r{grid-column:1/-1;grid-row:2}#app .ok-t td small{display:block}.ok-w .st-r{flex:1 1 100%}#app .ok-t td:first-child,#app .ar-t td:first-child{white-space:normal}#app .ok-t td,#app .ok-t th{padding-left:4px;padding-right:4px}#app .ar-t td,#app .ar-t th{padding:7px 2px;font-size:.8rem;white-space:normal}#app .ar-t th{font-size:.68rem}#app .ar-t td:not(:first-child){white-space:nowrap}#app .ar-t small{font-size:.68rem}}
+.kr-x .rc-big-btn{min-width:0;max-width:100%}.kr-x .rc-leg>span,.kr-x .rc-key{min-width:0;max-width:100%;flex-wrap:wrap;white-space:normal}
+@media (max-width:385px){#app .ar-t td,#app .ar-t th{padding:7px 1px}#app .ar-t td{font-size:.76rem}}
 </style>
 </head>
 <body>
@@ -496,6 +548,7 @@ html.pelny #hvRoot .hv-modal{overflow-y:auto;padding-top:70px;padding-bottom:20p
   <span class="sync" id="sync"><span class="dot"></span><span>lokalnie</span></span>
   <nav class="tabs" id="tabs">
     <button data-act="view" data-v="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4l11 4-11 4"/><path d="M3 21h8"/></svg><span>Runda</span></button>
+    <button data-act="view" data-v="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M10 5v14M4 5v14M20 5v14"/></svg><span>Statystyka</span></button>
     <button data-act="view" data-v="analysis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg><span>Analiza</span></button>
     <button data-act="view" data-v="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13M7 17l-3-3M7 17l3-3M17 20V7M17 7l-3 3M17 7l3 3"/></svg><span>Porównanie</span></button>
     <button data-act="view" data-v="maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13.5L9 17.500l6 2.500 6-2.500V4l-6 2.500z"/><path d="M9 4v13.500M15 6.500V20"/></svg><span>Mapy</span></button>
@@ -511,7 +564,7 @@ const SYM=['!','+','0','−','−−'];
 const GCOL=['var(--g0)','var(--g1)','var(--g2)','var(--g3)','var(--g4)'];
 const LS='golf-shotlog-v1';
 const $=s=>document.querySelector(s);
-const APP_VER='golf-v36'; // = WERSJA w sw.js – podbijać razem
+const APP_VER='golf-v39'; // = WERSJA w sw.js – podbijać razem
 const HUB=(()=>{try{return window.self!==window.top}catch(e){return true}})();document.documentElement.classList.add(HUB?'hub':'tel');
 /* golf-v30: na telefonie okno się nie przewija. Przewija się tylko #scr, a pasek zakładek leży pod nim jako część układu */
 if(!HUB){const s=document.createElement('div');s.id='scr';document.body.insertBefore(s,document.body.firstChild);
@@ -1161,6 +1214,7 @@ function renderScorecard(r){
     ${k('sand save',t.sandH?`${t.sandS}/${t.sandH}`:'–')}${k('up &amp; down',t.udH?`${t.ud}/${t.udH}`:'–')}${k('scrambling',t.scrH?`${t.scr}/${t.scrH}`:'–')}${t.pen?k('kary',t.pen):''}${t.diff!=null?k('różnica wyniku',fmt0(t.diff)):''}
   </div>
   ${hvHasLayouts(r)&&!HUB&&r.holes.some(h=>holeStats(h))?`<button class="btn primary" style="width:100%;margin:10px 0" data-act="rmap" data-id="${r.id}">Mapa rundy: ustaw piłki i zatwierdź</button>`:''}
+  ${!HUB&&stRundy().some(v=>(v._src||v.id)===r.id)?`<button class="btn" style="width:100%;margin:0 0 10px" data-act="krOtw" data-id="${esc(r.id)}">Karta rundy z lotem 3D</button>`:''}
   ${scTable(r)}
   ${(()=>{const stt=rStatus(r);if(stt==='done')return `<p class="small" style="margin-top:10px"><span class="tag">zakończona</span> Runda jest w statystykach.${r.doneAt?' Potwierdzona '+esc(r.doneAt)+'.':''} <button class="btn ghost small" data-act="reopenRound">Cofnij zakończenie</button></p>`;
     const miss=missingNos(r.holes);
@@ -1579,8 +1633,8 @@ function holeFlow(r){return `<div class="hflow">${r.holes.map(h=>{const s=holeSt
 function renderRoundCardView(){const all=myRounds();if(!all.length)return '<div class="empty">Brak rund.</div>';
   const id=ui.cardRid&&S.rounds[ui.cardRid]?ui.cardRid:all[0].id;const r=S.rounds[id];
   const latest=id===all[0].id;
-  const pick=ui.cardPick?`<div class="rc-picklist">${all.map(x=>{const t=roundTotals(x);return `<button class="chip" data-act="cardSel" data-id="${x.id}" aria-pressed="${x.id===id}">${esc(x.date)} · ${esc(x.course||'')} · <b>${t.played?t.strokes:'–'}</b>${t.played<x.holes.length?` <small>(${t.played}/${x.holes.length})</small>`:''}</button>`}).join('')}</div>`:'';
-  return `<h3 class="rc-h3"><span>${latest?'Ostatnia runda':'Wybrana runda'}</span><span class="rc-pickbtns">${latest?'':'<button class="btn" data-act="cardSel" data-id="'+all[0].id+'">Wróć do ostatniej</button>'}<button class="btn rc-pick" data-act="cardPick" aria-expanded="${!!ui.cardPick}">Wybierz inną rundę ${ui.cardPick?'▲':'▼'}</button>${HUB?'<button class="btn rc-pick rc-all" data-act="cardAll" title="Rozwija tabelę wszystkich rund pod kartą i przewija do niej">Wszystkie rundy ↓</button>':''}</span></h3>${pick}${roundCard(r)}${renderHoleView(r)||'<h3>Dołek po dołku – uderzenia</h3>'+holeFlow(r)}`}
+  const btn=`${latest?'':'<button class="btn" data-act="cardSel" data-id="'+all[0].id+'">Wróć do ostatniej</button>'}<button class="btn rc-pick" data-act="cardPick" aria-expanded="${!!ui.cardPick}">Wybierz inną rundę ${ui.cardPick?'▲':'▼'}</button>${HUB?'<button class="btn rc-pick rc-all" data-act="cardAll" title="Rozwija tabelę wszystkich rund pod kartą i przewija do niej">Wszystkie rundy ↓</button>':''}`;
+  return krKarta(r,latest?'Ostatnia runda':'Wybrana runda',btn)}
 function renderReview(r){
   const t=roundTotals(r);
   return `<div class="panel">
@@ -1826,7 +1880,10 @@ function nearestClub(t,m){if(!(m>0))return null;const L=clubsFor(t).filter(c=>!c
 const isAtk=t=>!!typeById(t)?.atk;
 const DIST_MAX=650,DIST_PX=8;const PITCH_MIN=35,PITCH_AUTO=50;
 /* chip/pitch: tylko podpowiedź dla podpowiedzianego rodzaju; wybór gracza i zapisane uderzenia zostają */
-const shortByDist=(t,v,auto)=>{if(!auto||v==null||!typeById('pitch')||!typeById('chip'))return t;if(t==='pitch'&&v<PITCH_MIN)return 'chip';if(t==='chip'&&v>=PITCH_AUTO)return 'pitch';return t};
+const shortByDist=(t,v,auto)=>{if(!auto||v==null||!typeById('pitch')||!typeById('chip'))return t;if(t==='pitch'&&v<PITCH_MIN)return 'chip';if((t==='chip'||t==='pitch')&&v>pitchMax()){const n=v<=dlugiMax()?'fw':'lay';return typeById(n)?n:'pitch'}if(t==='chip'&&v>=PITCH_AUTO)return 'pitch';return t};
+/* golf-v37: najdalszy pitch = najdłuższy wedge + 10%; dalej podpowiedź „atak” (w zasięgu najdłuższego kija z ziemi) albo „lay-up” */
+const zasieg=(f,d)=>{const L=bagClubs().filter(c=>!c.putter&&c.m>0&&f(c)).map(c=>c.m);return L.length?Math.max(...L):d};
+const pitchMax=()=>Math.round(zasieg(c=>c.kind==='wedge',105)*1.1),dlugiMax=()=>zasieg(c=>c.kind!=='driver'&&c.kind!=='wedge',190);
 const clubSetsDist=t=>isAtk(t);
 function distDefault(h){const sh=h.shots;if(!sh.length)return h.len?{m:h.len,src:'len'}:null;
   for(let i=sh.length-1;i>=0;i--){const s=sh[i];if(roleOf(s.t)==='putt')return null;if(!s.m)return null;
@@ -1851,7 +1908,8 @@ function commitDist(v,rerender){const r=curRound();if(!r)return;const h=r.holes[
   v=v==null||isNaN(v)?null:Math.max(0,Math.min(DIST_MAX,Math.round(v)));
   if(ui.sel!=null){const sh=h.shots[ui.sel];if(v==null)delete sh.m;else{sh.m=v;sh.t=shortByDist(sh.t,v,false)}touchRound(r)}
   else{const d=ui.draft;if(v==null){delete d.m;d.mSrc=null}else{d.m=v;d.mSrc='man'}
-    d.t=shortByDist(d.t,v,!d.tMan);
+    const kr=t=>t==='chip'||t==='pitch',t0=d.t;if(!d.tMan&&kr(t0))d.tKr=true;
+    d.t=shortByDist(!d.tMan&&d.tKr&&!kr(t0)?'pitch':t0,v,!d.tMan);if(d.t!==t0&&!(kr(d.t)&&kr(t0))&&!d.cMan)d.c=defaultClub(r,h,d.t);
     if(v!=null&&isAtk(d.t)&&!d.cMan){const nc=nearestClub(d.t,v);if(nc)d.c=nc}}
   if(rerender!==false)render()}
 function curDistM(){const r=curRound();if(!r)return null;const h=r.holes[ui.hole];return ui.sel!=null?(h.shots[ui.sel]?.m??null):(ui.draft.m??null)}
@@ -1915,11 +1973,41 @@ function act(e){
   if(el.tagName==='SELECT'||el.tagName==='INPUT')return;
   switch(a){
     case 'view':ui.view=el.dataset.v;if(ui.view!=='settings')draftS=null;render();goTop();break;
+    case 'stZakres':ui.stZ=el.dataset.k;ui.sts=null;render();break;
+    case 'stRunda':{const id=el.dataset.id,L=Array.isArray(ui.stZ)?ui.stZ:[];ui.stZ=L.includes(id)?L.filter(x=>x!==id):L.concat(id);if(!ui.stZ.length)ui.stZ='all';ui.sts=null;render();break;}
+    case 'stTryb':ui.stM=el.dataset.k;ui.sts=null;render();break;
+    case 'stSel':{const w=el.dataset.w,g=el.dataset.g==null?null:+el.dataset.g,a=ui[w];ui[w]=a&&w==='stc'&&a.k===el.dataset.k&&a.g===g?null:{k:el.dataset.k,g,n:0};render();
+      const L=document.getElementById('stL-'+w);if(L&&L.getBoundingClientRect().top>window.innerHeight*.6&&!HUB)L.scrollIntoView({block:'start',behavior:'smooth'});break;}
+    case 'stWiecej':{const a=ui[el.dataset.w];if(a)a.n=1;render();break;}
+    case 'stShot':stIdz(el);break;
+    case 'stWid':if(ui.sts)ui.sts.v=el.dataset.k;render();break;
+    case 'krNo':{const r=krRunda(),no=+el.dataset.no;if(!r)break;ui.krNo=no;ui.krC=false;ui.krI=null;ui.krW='dolek';
+      if(HUB&&hvLayoutFor(r.courseId,no)&&!(HV.st&&HV.st.dirty)&&!(HV.st&&HV.st.rid===r.id&&HV.st.no===no))HV.st=hvBuild({mode:'runda',rid:r.id,no,courseId:r.courseId,ro:false});
+      render();if(el.classList.contains('kr-d')){const m=document.getElementById('s3slot');if(m)m.scrollIntoView({block:'center',behavior:'smooth'})}break}
+    case 'krW':ui.krW=el.dataset.k;ui.krC=false;ui.krI=null;render();break;
+    case 'krC':{const r=krRunda();if(!r)break;ui.krC=!ui.krC;ui.krW='dolek';ui.krI=null;if(ui.krC){const h=r.holes.find(h=>holeStats(h)&&krSv(r,h.no));if(h)ui.krNo=h.no;if(!HUB)ui.s3on=true}render();break}
+    case 'krX':ui.krX=!ui.krX;e.preventDefault();render();break;
+    case 'krMapa':{const s=document.getElementById('scr');ui.stY=s?s.scrollTop:0;ui.rmapZ='analysis';ui.view='rmap';ui.rmapPo=0;ui.rmap=el.dataset.id;ui.rmapNo=ui.krNo||0;HV.st=null;render();goTop();break}
+    case 'krOtw':ui.card=false;ui.view='analysis';ui.anT='ru';ui.anrK=el.dataset.id;ui.stc=null;render();goTop();break;
+    case 'anrK':ui.anrK=el.dataset.id;ui.stc=null;ui.krX=false;ui.krW='dolek';ui.krC=false;HV.st=null;render();goTop();{const a=document.getElementById('app');if(HUB&&a)a.scrollIntoView({block:'start'})}break;
+    case 'anrBack':if(HV.st&&HV.st.dirty&&!ask(el,'anrb','Pozycje na tym dołku nie są zapisane. Wyjść bez zapisu?',{ok:'Wyjdź bez zapisu',danger:true,onOk:()=>{HV.st=null;ui.anrK=null;render();goTop()}}))break;HV.st=null;ui.anrK=null;render();goTop();break;
+    case 'arZ':ui.arZ=el.dataset.k;render();break;
+    case 'stara':ui.stara=1;if(HUB)ui.view='analysis';else ui.anT='stare';render();goTop();break;
+    case 'staraBack':ui.view='anr';render();goTop();break;
+    case 'okT':ui.okT=el.dataset.k;ui.okA=okPodzial(okRundy(),ui.okT);render();break;
+    case 'okR':ui.okT=null;ui.okA={...ui.okA,[el.dataset.id]:el.dataset.k};render();break;
+    case 'okV':ui.okV=el.dataset.k;render();break;
+    case 's3On':ui.s3on=true;S3.blad='';s3Start();break;
+    case 'anT':ui.anT=el.dataset.k;render();break;
+    case 'anTe':ui.anTe=el.dataset.k;ui.anKi=null;render();break;
+    case 'anKi':ui.anKi=ui.anKi===el.dataset.k?null:el.dataset.k;render();{const m=document.getElementById('s3slot');if(m)m.scrollIntoView({block:'center',behavior:'smooth'})}break;
+    case 'anUd':if(S3.lot)S3.lot.wybierz(+el.dataset.i);break;
+    case 'stBack':if(HV.st&&HV.st.dirty&&!ask(el,'stb','Pozycje na tym dołku nie są zapisane. Wyjść bez zapisu?',{ok:'Wyjdź bez zapisu',danger:true,onOk:()=>{HV.st=null;ui.view=ui.stW||'stats';render()}}))break;HV.st=null;ui.view=ui.stW||'stats';render();break;
     case 'mapCourse':break;
     case 'mapJeszcze':MAPD.proby=0;mapWczytaj();break;
     case 'mapOn':ui.mapOn=!ui.mapOn;HV.st=null;render();break;
-    case 'rmap':ui.view='rmap';ui.rmapPo=+el.dataset.po||0;ui.rmap=el.dataset.id;ui.rmapNo=+el.dataset.no||0;ui.rmapCard=ui.card;HV.st=null;render();goTop();break;
-    case 'rmapBack':if(HV.st&&HV.st.dirty&&!ask(el,'rmapb','Pozycje na tym dołku nie są zapisane. Wyjść bez zapisu?',{ok:'Wyjdź bez zapisu',danger:true,onOk:()=>{HV.st=null;ui.view='round';ui.rid=ui.rmap;ui.card=!!ui.rmapCard;render()}}))break;HV.st=null;ui.view='round';ui.rid=ui.rmap;ui.card=!!ui.rmapCard;render();goTop();break;
+    case 'rmap':ui.rmapZ=null;ui.view='rmap';ui.rmapPo=+el.dataset.po||0;ui.rmap=el.dataset.id;ui.rmapNo=+el.dataset.no||0;ui.rmapCard=ui.card;HV.st=null;render();goTop();break;
+    case 'rmapBack':if(HV.st&&HV.st.dirty&&!ask(el,'rmapb','Pozycje na tym dołku nie są zapisane. Wyjść bez zapisu?',{ok:'Wyjdź bez zapisu',danger:true,onOk:()=>{HV.st=null;if(stWroc())return;ui.view='round';ui.rid=ui.rmap;ui.card=!!ui.rmapCard;render()}}))break;HV.st=null;if(stWroc())break;ui.view='round';ui.rid=ui.rmap;ui.card=!!ui.rmapCard;render();goTop();break;
     case 'mapTee':{const m=mapSt();m.tee=el.dataset.k;mapSave(m);HV.st=null;render();break;}
     case 'notaNowa':ui.nota={pole:el.dataset.c,dolek:+el.dataset.n,temat:'Fairway',txt:'',xy:null,cel:false};render();break;
     case 'notaTemat':notaTxt();ui.nota.temat=el.dataset.k;render();break;
@@ -1972,7 +2060,7 @@ function act(e){
     case 'reopenHole':h.done=false;ui.draft=defaultNext(r,h);touchRound(r);render();break;
     case 'showCard':saveCourse(r);ui.card=true;render();goTop();break;
     case 'hideCard':ui.card=false;render();goTop();break;
-    case 'cardToAnalysis':ui.card=false;ui.rid=null;ui.view='analysis';ui.review=el.dataset.id;lsSave();render();goTop();break;
+    case 'cardToAnalysis':ui.card=false;ui.rid=null;ui.view='analysis';ui.anT='stare';ui.review=el.dataset.id;lsSave();render();goTop();break;
     case 'openCard':ui.rid=el.dataset.id;ui.card=true;ui.view='round';lsSave();render();goTop();break;
     case 'par':h.par=Math.max(3,Math.min(6,h.par+ +el.dataset.d));if(!h.shots.length)ui.draft={t:null,c:null};else if(h.shots[0].t==='tee'&&h.par===3)h.shots[0].t='tee3';else if(h.shots[0].t==='tee3'&&h.par>3)h.shots[0].t='tee';touchRound(r);render();break;
     case 'pen':{const d=+el.dataset.d;
@@ -2018,7 +2106,7 @@ function act(e){
     case 'review':ui.review=ui.review===el.dataset.id?null:el.dataset.id;render();break;
     case 'toggleSC':ui.sc=!ui.sc;render();if(ui.sc){const e=document.getElementById('rcSC');if(e)e.scrollIntoView({block:'nearest',behavior:'smooth'})}break;
     case 'cardPick':ui.cardPick=!ui.cardPick;render();break;
-    case 'cardSel':{const id=el.dataset.id;ui.cardRid=id;ui.cardPick=false;ui.cardType=null;ui.sc=false;render();goTop();
+    case 'cardSel':{const id=el.dataset.id;ui.cardRid=id;ui.stc=null;ui.cardPick=false;ui.cardType=null;ui.sc=false;render();goTop();
       if(HUB)try{window.parent.postMessage({isStreamlitMessage:true,type:'streamlit:setComponentValue',value:id,dataType:'json'},'*')}catch(e){}break;}
     case 'cardAll':if(HUB)try{window.parent.postMessage({isStreamlitMessage:true,type:'streamlit:setComponentValue',value:'lista:'+Date.now(),dataType:'json'},'*')}catch(e){}break;
     case 'thAll':ui.thAll=ui.thAll===el.dataset.k?null:el.dataset.k;render();break;
@@ -2186,7 +2274,7 @@ function hvPrep(U,len,teeName){
   if(Lr.length<2||Math.hypot(Lr[Lr.length-1][0],Lr[Lr.length-1][1])>.5)Lr.push([0,0]);
   const O=(U.obiekty||[]).map(o=>o.l?{k:o.k,l:o.l.map(T)}:{k:o.k,p:(o.p||[]).map(T),zr:o.zr,w:o.w}).filter(o=>(o.l&&o.l.length>1)||(o.p&&o.p.length>2));
   const TS={};if(U.tees)for(const k in U.tees)TS[k]=T(U.tees[k].xy);
-  const cr=[];let id=(U.dolek||1)*1000;O.filter(o=>o.k==='trees').forEach(o=>{const xs=o.p.map(p=>p[0]),ys=o.p.map(p=>p[1]);
+  const cr=[];let id=(U.dolek||1)*1000;if(!HV.bezDrzew)O.filter(o=>o.k==='trees').forEach(o=>{const xs=o.p.map(p=>p[0]),ys=o.p.map(p=>p[1]);
     const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),st=4.6;let any=false;
     for(let x=x0;x<=x1;x+=st)for(let y=y0;y<=y1;y+=st){id++;const p=[x+(hvRnd(id)-.5)*st*.8,y+(hvRnd(id+7)-.5)*st*.8];if(hvInPoly(p,o.p)){cr.push({x:p[0],y:p[1],r:2.9+hvRnd(id+3)*1.4});any=true}}
     if(!any){const c=hvCen(o.p);cr.push({x:c[0],y:c[1],r:2.6})}});
@@ -2302,7 +2390,7 @@ function hvSend(st,zm){if(!HUB)return hvSendPhone(st,zm);const dane=hvDane(st);c
   /* golf-v16: zmiana odległości dopiero po zapisie w HUB (HUB przeładowuje ramkę); przy odrzuceniu dane w ramce zostają bez zmian */
   const val={akcja:'pozycje',runda:st.rid,dolek:st.no,dane,ts:Date.now()};if(dyst.length)val.dystanse=dyst;
   try{window.parent.postMessage({isStreamlitMessage:true,type:'streamlit:setComponentValue',value:val,dataType:'json'},'*')}catch(e){}
-  st.dirty=false;const pr=hvProgress(st);if(zm.length)toast('Wysłano do HUB zmianę odległości: '+zm.length);
+  st.dirty=false;const pr=hvProgress(st);if(zm.length)toast('Wysłano do HUB zmianę odległości: '+zm.length);krPoZapisie(st);
   const hb=document.querySelector(`.hv-hb[data-hvno="${st.no}"]`);if(hb)hb.classList.add('ok');
   if(pr.n>=pr.all){hvBar();toast('Rozstawienie całej rundy potwierdzone ('+pr.all+'/'+pr.all+')')}
   else{toast('Dołek '+st.no+' zapisany – teraz dołek '+pr.next+' ('+pr.n+'/'+pr.all+')');const nb=document.querySelector(`.hv-hb[data-hvno="${pr.next}"]`);if(nb)setTimeout(()=>nb.click(),250);else hvBar()}}
@@ -2733,7 +2821,7 @@ function hvEntry(r,h){if(HUB||!hvLayoutFor(r.courseId,h.no))return '';
   if(!HV.st||HV.st.mode!=='pole'||HV.st.no!==h.no||HV.st.courseId!==r.courseId){HV.view='widok';HV.st=hvBuild({mode:'pole',no:h.no,courseId:r.courseId,ro:true,tee:hvTeeName(r)});HV.st.wpis=true}
   return btn+`<div id="hvRoot" class="tm w ro" style="margin:10px 0">${hvShell(HV.st,'')}</div>`+notaHtml(r.courseId,h.no)}
 /* mapa rundy: rozstawianie piłek, zatwierdzanie dołków i rundy */
-function renderRoundMap(){const r=S.rounds[ui.rmap];const back='<div class="row" style="margin-top:10px"><button class="btn ghost" data-act="rmapBack">← Wróć do rundy</button></div>';
+function renderRoundMap(){const r=S.rounds[ui.rmap];const back='<div class="row" style="margin-top:10px"><button class="btn ghost" data-act="rmapBack">← Wróć do '+(ui.rmapZ==='analysis'?'analizy':ui.rmapZ?'statystyki':'rundy')+'</button></div>';
   if(!r)return back+'<div class="empty">Nie ma takiej rundy.</div>';
   if(ui.rmapNo&&hvLayoutFor(r.courseId,ui.rmapNo)&&!(HV.st&&HV.st.mode==='runda'&&HV.st.rid===r.id)){HV.view='widok';HV.st=hvBuild({mode:'runda',rid:r.id,no:ui.rmapNo,courseId:r.courseId,ro:hvLocked(r)});ui.rmapNo=0}
   const v=renderHoleView(r);
@@ -2832,13 +2920,243 @@ function hvMount(){const root=document.getElementById('hvRoot'),st=HV.st;if(!roo
   if(!HV.resize){HV.resize=true;let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(hvDraw,120)})}
   hvDraw();requestAnimationFrame(hvDraw)}
 
+/* ---------- golf-v37: STATYSTYKA UDERZEŃ (ile czym gram, jak oceniam, putty) ---------- */
+const stKrotka=n=>String(n||'Bez nazwy').split(/\s[–-]\s/).pop().replace(/\b(Golf Club|Golf Course|GC|Maxx Royal)\b/g,'').replace(/\s+/g,' ').trim()||String(n);
+const stData=d=>{const p=String(d||'').split('-');return p.length===3?p[2]+'.'+p[1]+(p[0]!==String(new Date().getFullYear())?'.'+p[0]:''):String(d||'')};
+const stRundy=()=>myRounds().flatMap(statViews).filter(v=>v.holes.some(h=>h.shots.length));
+function stZakres(all){const z=ui.stZ||'all';if(Array.isArray(z)){const w=all.filter(v=>z.includes(v.id));if(w.length)return w;ui.stZ='all';return all}return z==='all'?all:all.slice(0,+z)}
+function stDane(vs){const H=vs.flatMap(r=>r.holes.filter(h=>h.shots.length).map(h=>({r,h})));return {H,n:H.length/18,S:H.flatMap(({r,h})=>h.shots.map((s,i)=>({r,h,s,i})))}}
+const stBil=a=>a.reduce((x,y)=>x+(P().values[y.s.g]||0),0),stOk=a=>a.filter(x=>x.s.g<3).length,stLiczba=(v,d=1)=>(Math.abs(v)<.5/10**d?0:v).toFixed(d).replace('-','−').replace('.',','),stZn=v=>(v>.049?'+':'')+stLiczba(v);
+const stKlucz=(x,m)=>m==='c'?x.s.c:x.s.t,stNaz=(k,m)=>m==='c'?clubShort(k):typeName(k);
+function stGrupy(S,m){const o={};S.forEach(x=>(o[stKlucz(x,m)]||(o[stKlucz(x,m)]=[])).push(x));const C=P().clubs.map(c=>c.id),ix=k=>{if(m!=='c')return typeOrd(k);const i=C.indexOf(k);return i<0?99:i};return Object.keys(o).sort((a,b)=>ix(a)-ix(b)).map(k=>({k,a:o[k]}))}
+const stGl=()=>SYM.map((x,i)=>`<th class="oc"><b style="color:${i===2?'var(--ink)':GCOL[i]}">${x}</b><small>${stLiczba(P().values[i],P().values[i]%1?1:0).replace(/^(?=[1-9]|0,)/,P().values[i]>0?'+':'')}</small></th>`).join('');
+/* w = nazwa stanu wyboru (ui.sts – zakładka, ui.stc – karta rundy); ref = uderzenia do porównania */
+function stTabela(D,m,w,ref){const A=ui[w]||{},wr=D.n>1.01,wiersz=(k,a,raz)=>{const at=`data-act="stSel" data-w="${w}" data-k="${esc(k)}"`,b=stBil(a)/(wr?D.n:1);
+    return `<tr class="${raz?'rz':A.k===k?'on':''}"><td>${raz?'<b>Razem</b>':`<button class="st-kij${m==='c'?'':' sz'}" ${at} aria-pressed="${A.k===k&&A.g==null}">${esc(stNaz(k,m))}</button>`}</td><td><b>${a.length}</b>${wr?`<small class="nr"> ${stLiczba(a.length/D.n)} na rundę</small>`:''}</td>${SYM.map((x,g)=>{const c=a.filter(y=>y.s.g===g).length;
+      return `<td class="oc">${!c?'<span class="ze">0</span>':raz?`<b>${c}</b>`:`<button ${at} data-g="${g}" aria-pressed="${A.k===k&&A.g===g}" aria-label="${esc(stNaz(k,m))}, ocena ${x}: ${c}" style="background:color-mix(in srgb,${GCOL[g]} ${Math.round(14+c/a.length*56)}%,var(--surface))">${c}</button>`}</td>`}).join('')}<td><b>${pct(stOk(a),a.length)}</b></td>${ref?(q=>`<td class="nr">${pct(stOk(q),q.length)} <small>z ${q.length}</small></td>`)(raz?ref:ref.filter(y=>stKlucz(y,m)===k)):''}<td><b class="${b<-.049?'neg':b>.049?'pos':''}">${stZn(b)}</b></td></tr>`};
+  return `<div class="scroll"><table class="st-t"><thead><tr><th>${m==='c'?'Kij':'Rodzaj'}</th><th>Uderzeń</th>${stGl()}<th>0 lub lepiej</th>${ref?'<th class="nr">Wszystkie rundy</th>':''}<th>Suma ocen${wr?' na rundę':''}</th></tr></thead><tbody>${stGrupy(D.S,m).map(x=>wiersz(x.k,x.a)).join('')}${wiersz('',D.S,1)}</tbody></table></div>`}
+function stOpis({h,s,i}){const n=h.shots[i+1],pt=roleOf(s.t)==='putt',pn=n&&roleOf(n.t)==='putt'?puttSteps(n):null,m=s.m!=null?s.m:(i===0&&h.len?h.len:null),q=pt?(puttSteps(s)!=null?'z '+fmtSt(puttSteps(s)):'bez odległości'):m!=null?'z '+Math.round(m)+' m':'';
+  const po=pt?(n?(pn!=null?'został '+fmtSt(pn):''):'trafiony'):pn!=null?'potem putt z '+fmtSt(pn):n&&n.m!=null&&roleOf(n.t)!=='putt'?'zostało '+Math.round(n.m)+' m':!n?'do dołka':'';
+  return [typeName(s.t),q,po,s.pen?'kara +'+s.pen:''].filter(Boolean).join(', ')}
+const stMapa=x=>{const id=x.r._src||x.r.id;return !!(x.r.courseId&&hvLayoutFor(x.r.courseId,x.h.no)&&hvSaved(id).has(x.h.no))};
+function stLista(D,m,w,runda){const A=ui[w];if(!A)return '';const W=D.S.filter(x=>stKlucz(x,m)===A.k),Z=W.filter(x=>A.g==null||x.s.g===A.g);if(!Z.length)return '';const N=A.n?Z.length:Math.min(Z.length,HUB&&w==='sts'?6:12);
+  return `<div class="st-l" id="stL-${w}"><div class="st-h"><b>${esc(stNaz(A.k,m))}${A.g!=null?', ocena '+SYM[A.g]:''}</b> <span class="muted small">${Z.length}${A.g!=null?' z '+W.length:''} ${plU(A.g!=null?W.length:Z.length)}</span></div>
+  ${Z.slice(0,N).map(x=>{const ok=stMapa(x);return `<button class="st-u" data-act="stShot" data-w="${w}" data-id="${esc(x.r._src||x.r.id)}" data-no="${x.h.no}" data-i="${x.i}" ${ok?'':'disabled'}><span class="gb g${x.s.g}">${SYM[x.s.g]}</span><span><b>${runda?'':esc(stKrotka(x.r.course))+' '+stData(x.r.date)+', '}${runda?'D':'d'}ołek ${x.h.no}</b><small>${m==='c'?'':esc(clubShort(x.s.c))+', '}${esc(stOpis(x))}</small></span>${ok?'<i aria-hidden="true">›</i>':''}</button>`}).join('')}
+  ${N<Z.length?`<button class="btn st-w" data-act="stWiecej" data-w="${w}">Pokaż wszystkie (${Z.length})</button>`:''}<p class="muted small" style="margin:8px 0 0">Dotknij uderzenia, żeby zobaczyć dołek na mapie. Szare: piłki na tym dołku nie są jeszcze ustawione.</p></div>`}
+const ST_PUTT=[['do 1 kroku',0,1.01],['2-3 kroki',1.01,3.01],['4-9 kroków',3.01,9.01],['10-15 kroków',9.01,15.01],['16 i więcej',15.01,1e9]];
+function stPutty(D){const H=D.H.map(({h})=>{const p=h.shots.filter(s=>roleOf(s.t)==='putt');return {h,p,n:p.length,st:p.length?puttSteps(p[0]):null}}).filter(x=>x.n),W=H.flatMap(x=>x.p.map((s,i)=>({s,st:puttSteps(s),ok:i===x.n-1&&!!x.h.done}))),il=(a,k)=>a.filter(x=>k>2?x.n>2:x.n===k).length,w=(st,z)=>st!=null&&st>z[1]&&st<=z[2]||st===0&&!z[1],bez=W.filter(x=>x.st==null).length,ze='<span class="ze">0</span>';
+  if(!W.length)return '<p class="muted small">Brak zapisanych puttów w tym zakresie.</p>';
+  const R1=ST_PUTT.map(z=>{const a=H.filter(x=>w(x.st,z));return a.length?`<tr><td>${z[0]}</td><td>${a.length}</td>${[1,2,3].map(k=>`<td><b>${il(a,k)||ze}</b></td>`).join('')}<td>${stLiczba(a.reduce((q,x)=>q+x.n,0)/a.length)}</td></tr>`:''}).join('');
+  const R2=ST_PUTT.map(z=>{const a=W.filter(x=>w(x.st,z)),t=a.filter(x=>x.ok).length;return a.length?`<tr><td>${z[0]}</td><td>${a.length}</td><td><b>${pct(t,a.length)}</b> <small>${t} z ${a.length}</small></td>${SYM.map((x,g)=>`<td class="oc">${a.filter(y=>y.s.g===g).length||ze}</td>`).join('')}</tr>`:''}).join('');
+  return `<div class="st-n">${[[W.length,plN(W.length,'putt','putty','puttów')+' na '+D.H.length+' '+plN(D.H.length,'dołku','dołkach','dołkach')],[stLiczba(W.length/D.H.length,2),'na dołek'],[il(H,1),plN(il(H,1),'dołek','dołki','dołków')+' na 1 putt'],[il(H,2),plN(il(H,2),'dołek','dołki','dołków')+' na 2 putty'],[il(H,3),plN(il(H,3),'dołek','dołki','dołków')+' na 3 i więcej']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+  <div class="st-2"><div><h4>Pierwszy putt: ile puttów potrzebuję</h4><div class="scroll"><table class="st-p"><thead><tr><th>Odległość</th><th>Dołków</th><th>1 putt</th><th>2 putty</th><th>3 i więcej</th><th>Średnio</th></tr></thead><tbody>${R1}</tbody></table></div></div>
+  <div><h4>Wszystkie putty: ile trafiam i jak oceniam</h4><div class="scroll"><table class="st-p"><thead><tr><th>Odległość</th><th>Puttów</th><th>Trafione</th>${SYM.map((x,i)=>`<th class="oc"><b style="color:${i===2?'var(--ink)':GCOL[i]}">${x}</b></th>`).join('')}</tr></thead><tbody>${R2}</tbody></table></div></div></div>${bez?`<p class="muted small" style="margin:8px 0 0">Bez zapisanej odległości: ${bez}.</p>`:''}`}
+const stPutter=(D,m)=>{const n=m==='c'?D.S.filter(x=>(clubById(x.s.c)||{}).putter&&roleOf(x.s.t)!=='putt').length:0;return n?` Putter użyty poza greenem: ${n}.`:''};
+/* karta rundy w HUB: statystyka i putty jednej rundy */
+function stKarta(r){const D=stDane([r]);if(!D.S.length)return '';const all=stDane(stRundy()).S;
+  return `<h3>Moje uderzenia w tej rundzie</h3><div class="st-g${ui.stc?'':' j'}"><div>${stTabela(D,'c','stc',all)}<p class="muted small" style="margin:8px 0 0">Kliknij kij albo liczbę, żeby zobaczyć te uderzenia.${stPutter(D,'c')}</p></div>${stLista(D,'c','stc',true)}</div><h3>Moje putty w tej rundzie</h3>${stPutty(D)}`}
+function stPasek(all){const Z=ui.stZ||'all',chip=(a,on,t)=>`<button class="chip" ${a} aria-pressed="${on}">${t}</button>`;return `<div class="st-r" role="group" aria-label="Zakres rund">${chip('data-act="stZakres" data-k="all"',Z==='all','Wszystkie rundy')}${[5,10].filter(k=>all.length>k).map(k=>chip(`data-act="stZakres" data-k="${k}"`,Z===String(k),'Ostatnie '+k)).join('')}${all.map(v=>chip(`data-act="stRunda" data-id="${esc(v.id)}"`,Array.isArray(Z)&&Z.includes(v.id),stData(v.date)+' '+esc(stKrotka(v.course))+(v._part?' (przerwana)':''))).join('')}</div>`}
+function renderStats(){const all=stRundy();if(!all.length)return '<h2>Statystyka uderzeń</h2><div class="empty">Brak uderzeń do pokazania. Statystyka obejmuje rundy zakończone, potwierdzone dziewiątki i uderzenia z rund przerwanych.</div>';
+  const vs=stZakres(all),D=stDane(vs),m=ui.stM||'c',S=D.S,N=S.length,G=stGrupy(S,m),wr=D.n>1.01;
+  if(!ui.sts||!G.some(x=>x.k===ui.sts.k))ui.sts={k:G.slice().sort((a,b)=>stBil(a.a)-stBil(b.a))[0].k,g:null,n:0};
+  const dol=D.H.length;
+  return `<h2>Statystyka uderzeń</h2>${stPasek(all)}
+  <section class="st-k st-s"><div class="st-d"><b>${N}</b><span>${plU(N)}, ${dol} ${plN(dol,'dołek','dołki','dołków')}${wr?', '+Math.round(N/D.n)+' na rundę':''}</span></div>
+    <div class="st-o">${SYM.map((x,g)=>{const c=S.filter(y=>y.s.g===g).length;return `<div style="flex:${Math.max(c,N*.085)} 1 0"><i style="background:${GCOL[g]}"></i><b>${c}</b><span>${x}</span><small>${pct(c,N)}</small></div>`}).join('')}</div>
+    <div class="st-n"><div><b>${pct(stOk(S),N)}</b><span>ocena 0 lub lepsza</span></div><div><b>${stZn(stBil(S)/(wr?D.n:1))}</b><span>suma ocen${wr?' na rundę':''}</span></div></div></section>
+  <div class="st-g"><section class="st-k"><div class="st-h2"><h3>Ile czym gram i jak oceniam</h3><div class="st-sg">${[['c','Według kija'],['t','Według rodzaju']].map(x=>`<button data-act="stTryb" data-k="${x[0]}" aria-pressed="${m===x[0]}">${x[1]}</button>`).join('')}</div></div>${stTabela(D,m,'sts')}<p class="muted small" style="margin:8px 0 0">Dotknij kija albo liczby przy ocenie, żeby zobaczyć te uderzenia. Runda to 18 dołków.${stPutter(D,m)}</p></section>
+  <div class="st-k st-3">${stScena(vs,D,m)}${stLista(D,m,'sts')}</div></div>
+  <section class="st-k"><h3>Moje putty</h3>${stPutty(D)}</section>`}
+/* uderzenie → dołek na mapie */
+function stIdz(el){const id=el.dataset.id,no=+el.dataset.no,i=+el.dataset.i,r=S.rounds[id];if(!r||!hvLayoutFor(r.courseId,no))return;
+  HV.st=hvBuild({mode:'runda',rid:id,no,courseId:r.courseId,ro:!HUB&&hvLocked(r)});if(!HUB)HV.view='widok';HV.st.sel=i;
+  if(HUB&&el.dataset.w==='stc'&&krNaKarcie()){render();const e=document.getElementById('hvRoot');if(e)e.scrollIntoView({block:'center',behavior:'smooth'});return}
+  if(HUB){if(ui.view!=='stdolek')ui.stW=ui.view;ui.view='stdolek';ui.stD=id;render();const a=document.getElementById('app');if(a)a.scrollIntoView({block:'start'});return}
+  const s=document.getElementById('scr');ui.stY=s?s.scrollTop:0;ui.view0=ui.view;ui.view='rmap';ui.rmap=id;ui.rmapNo=0;ui.rmapPo=0;ui.rmapZ=ui.view0==='analysis'?'analysis':'stats';render();goTop()}
+function stWroc(){if(!ui.rmapZ)return false;ui.view=ui.rmapZ;ui.rmapZ=null;render();const s=document.getElementById('scr');if(s)s.scrollTop=ui.stY||0;return true}
+function renderStDolek(){const r=S.rounds[ui.stD];return `<div class="st-b"><button class="btn" data-act="stBack">← Wróć do ${ui.stW==='anu'?'analizy':ui.stW==='por'?'porównania':'statystyki'}</button>${r?`<b>${esc(stKrotka(r.course))} ${stData(r.date)}</b>`:''}</div>${r?renderHoleView(r):'<div class="empty">Nie ma takiej rundy.</div>'}`}
+
+/* ---------- golf-v38: scena 3D (dane dla scena3d.js) i ANALIZA UDERZEŃ ---------- */
+const S3={lot:null,el:null,trwa:false,blad:'',key:'',cfg:null,pam:{},po:null};
+const S3W={tee:'tee',tee3:'atak',fw:'atak',rough:'atak',fwb:'atak',lay:'lay',fwbl:'lay',rec:'lay',pitch:'pitch',chip:'chip',sand:'sand',putt:'putt'},S3N={tee:'Z tee',atak:'Atak',lay:'Lay-up',pitch:'Pitch',chip:'Chip',sand:'Bunker',putt:'Putt'};
+const s3w=t=>S3W[t]||({tee:'tee',app:'atak',rec:'lay',short:'chip',sand:'sand',putt:'putt'})[roleOf(t)]||'atak';
+const s3nom=c=>{const k=clubById(c);return k&&k.m>0?k.m:0},s3d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const s3znak=rid=>{const r=S.rounds[rid];return r?(r.updated||0)+'|'+Object.entries(hvPosOf(rid)).map(([k,v])=>k+':'+(v&&v.zm||'')).join()+'|'+(hvHasLayouts(r)?1:0):''};
+function s3St(rid,no,drzewa){HV.bezDrzew=!drzewa;try{return hvBuild({mode:'runda',rid,no,courseId:S.rounds[rid].courseId,ro:true})}finally{HV.bezDrzew=false}}
+/* układ gry → układ zdjęcia: x na wschód, y na południe, środek greenu = 0,0 */
+const s3I=G=>p=>{const q=G.Ti(p);return [q[0],-q[1]]};
+const s3Os=(B0,line)=>{const L=[B0].concat(line.slice(1)),o=[];for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i],n=Math.max(1,Math.floor(s3d(a,b)));for(let k=0;k<n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}o.push(L[L.length-1]);return o};
+const s3kurs=(a,b)=>Math.atan2(b[0]-a[0],-(b[1]-a[1])),s3sat=(r,no)=>hvSat({courseId:r.courseId,no});
+const s3cel=(CL,B0,F,par)=>par>3?CL.reduce((m,p)=>Math.abs(s3d(p,B0)-210)<Math.abs(s3d(m,B0)-210)?p:m,CL[0]):F;
+/* uderzenia i dołki jednej rundy; liczone raz, do zmiany rundy albo pozycji */
+function s3Runda(rid){const z=s3znak(rid),P0=S3.pam[rid];if(P0&&P0.z===z)return P0;const r=S.rounds[rid],US=[],DO=[],sv=hvSaved(rid);
+  r.holes.forEach(h=>{if(!h.shots.length||!hvLayoutFor(r.courseId,h.no))return;const st=s3St(rid,h.no,false),G=st.G;if(!G)return;
+    const I=s3I(G),B=st.balls.map(b=>[b.x,b.y]),F=st.flag,CL=s3Os(B[0],G.line),zap=sv.has(h.no),FW=G.obj.filter(o=>o.k==='fairway'&&o.p).map(o=>o.p),BU=G.obj.filter(o=>o.k==='bunker'&&o.p).map(o=>o.p),WA=G.obj.filter(o=>o.k==='water'&&o.p).map(o=>o.p),inneTee=!!(st.curTee&&st.curTee!==st.teeName);
+    const cel=s3cel(CL,B[0],F,h.par),dc=s3d(cel,B[0])||1,ux=(cel[0]-B[0][0])/dc,uy=(cel[1]-B[0][1])/dc;let ok=0,n=0;if(h.par>3)for(let f=110;f<246;f+=9)for(const v of [-12,-6,0,6,12]){n++;const p=[B[0][0]+ux*f-uy*v,B[0][1]+uy*f+ux*v];if(FW.some(q=>hvInPoly(p,q)))ok++}let wo=0,wn=0;if(h.par>3&&WA.length)for(let f=60;f<246;f+=15)for(const v of [-55,-40,-25,25,40,55]){wn++;const p=[B[0][0]+ux*f-uy*v,B[0][1]+uy*f+ux*v];if(WA.some(q=>hvInPoly(p,q)))wo++}
+    DO.push({r:rid,h:h.no,par:h.par,len:h.len||Math.round(st.len),sv:zap,ma:!!s3sat(r,h.no),fw:n?ok/n:0,wa:wn?wo/wn:0});
+    h.shots.forEach((s,i)=>{const a=B[i],e=B[i+1]||F,L=s3d(a,e),nx=h.shots[i+1]||null,vw=s3w(s.t),pp=vw==='putt',nst=nx&&s3w(nx.t)==='putt'?puttSteps(nx):null,sm=st.shots[i];let aim=F;
+      if(vw==='tee'||vw==='lay'){const da=s3d(a,F),q=CL.filter(p=>s3d(p,F)<da);if(q.length){const c=Math.max(L,60);aim=q.reduce((m,p)=>Math.abs(s3d(p,a)-c)<Math.abs(s3d(m,a)-c)?p:m,q[0])}}
+      const dx=aim[0]-a[0],dy=aim[1]-a[1],d=Math.hypot(dx,dy)||1,vx=e[0]-a[0],vy=e[1]-a[1];let ok=1;
+      if(s.m!=null&&!(i===0&&inneTee)){const ny=!nx?null:nst!=null?nst*HV_KROK:nx.m!=null?nx.m:null;if(ny!=null){const t=Math.max(15,.15*s.m);if(L>s.m+ny+t||L<Math.abs(s.m-ny)-t)ok=0}}if(sm&&sm.water)ok=0;
+      US.push({r:rid,h:h.no,i:i+1,t:s.t,vw,c:s.c,g:s.g,m:s.m??null,f:(vx*dx+vy*dy)/d,b:(dx*vy-dy*vx)/d,L,d:s3d(a,F),k:vw==='tee'?({hit:1,L:2,R:3}[h.fir]||0):0,x:st.balls[i+1]&&st.balls[i+1].moved?1:0,s:zap?1:0,ok,p:!nx||s3w(nx.t)==='putt'?1:0,z:!nx?0:nst,v:nx&&['chip','pitch','sand'].includes(s3w(nx.t))?1:0,u:pp?puttSteps(s):null,e:pp&&(i===0||s3w(h.shots[i-1].t)!=='putt')?1:0,S:I(a),q:s3kurs(I(a),I(aim)),w:vw==='sand'&&BU.some(q=>hvInPoly(a,q))?1:0,
+        full:zap&&ok&&['tee','tee3','fw','rough','lay'].includes(s.t)&&(s.t==='tee'||s.t==='lay'||(s.m||0)>=.85*(s3nom(s.c)||999))?1:0})})});
+  return S3.pam[rid]={z,US,DO}}
+const s3Dane=ids=>{const o={US:[],DO:[]};(ids||stRundy().map(v=>v._src||v.id)).filter((x,i,a)=>S.rounds[x]&&a.indexOf(x)===i).forEach(id=>{const q=s3Runda(id);o.US.push(...q.US);o.DO.push(...q.DO)});return o};
+/* drzewa w pasie uderzenia: do wyboru tła bez drzew na linii */
+function s3Pas(G,a,b,l){const d=s3d(a,b)||1,ux=(b[0]-a[0])/d,uy=(b[1]-a[1])/d;return G.crowns.filter(c=>{const x=c.x-a[0],y=c.y-a[1],f=x*ux+y*uy;return f>-6&&f<l&&Math.abs(-x*uy+y*ux)<5}).length}
+function s3Korytarz(s){const k=s.r+'_'+s.h+'_'+s.i,z=s3znak(s.r),p=S3.pam['k'+k];if(p&&p[0]===z)return p[1];const st=s3St(s.r,s.h,true),a=[st.balls[s.i-1].x,st.balls[s.i-1].y],n=s.vw==='lay'?s3Pas(st.G,a,st.balls[s.i]?[st.balls[s.i].x,st.balls[s.i].y]:st.flag,Math.min(s.L,170)):s3Pas(st.G,a,st.flag,Math.min(s.d,170));S3.pam['k'+k]=[z,n];return n}
+function s3Tla(zr,DO){const A=DO.filter(d=>d.par>3&&d.ma).sort((a,b)=>b.fw-a.fw).slice(0,8);A.forEach(d=>{if(d.tr==null){const st=s3St(d.r,d.h,true),B=[st.balls[0].x,st.balls[0].y],c=s3cel(s3Os(B,st.G.line),B,st.flag,d.par),q=s3d(c,B)||1,ux=(c[0]-B[0])/q,uy=(c[1]-B[1])/q;d.tr=st.G.crowns.filter(t=>{const x=t.x-B[0],y=t.y-B[1],f=x*ux+y*uy;return f>8&&f<200&&Math.abs(-x*uy+y*ux)<13}).length}});return A.sort((a,b)=>(b.fw-b.tr*.01)-(a.fw-a.tr*.01)).slice(0,5).map(d=>({r:d.r,h:d.h}))}
+/* świat jednego dołka: obrysy, drzewa, piłki i zdjęcie w układzie zdjęcia */
+const S3K={fairway:'f',green:'g',bunker:'b',water:'w',tee:'t',waste:'s',pathA:'p'},S3T={'Żółte':'#f2c21a','Złote':'#e9b91e','Czerwone':'#d3231a','Białe':'#ffffff','Czarne':'#20242a','Niebieskie':'#2b6fd6','Zielone':'#2c9a4b','Srebrne':'#cbd5e1'};
+function s3Swiat(rid,no){const r=S.rounds[rid],st=s3St(rid,no,true),G=st.G,h=st.h,I=s3I(G),B=st.balls.map(b=>[b.x,b.y]),F=st.flag,CL=s3Os(B[0],G.line),R10=CL.filter((p,i)=>i%10===0).concat([F]),bl=p=>{let m=1e9;for(const q of R10){const d=(p[0]-q[0])**2+(p[1]-q[1])**2;if(d<m)m=d}return Math.sqrt(m)},o=[],ZL=[];
+  G.obj.forEach(q=>{const k=S3K[q.k];if(!k||!q.p)return;const kr=Math.max(1,Math.floor(q.p.length/20));if(k!=='s'){const xs=q.p.map(p=>p[0]),ys=q.p.map(p=>p[1]);ZL.push([q.p,Math.min(...xs)-1.5,Math.max(...xs)+1.5,Math.min(...ys)-1.5,Math.max(...ys)+1.5])}if(q.p.filter((p,i)=>i%kr===0).every(p=>bl(p)>150))return;o.push([k,q.p.flatMap(I)])});
+  const zaj=new Set(),T=[];G.crowns.map((c,i)=>[hvRnd(i+7),c]).sort((a,b)=>a[0]-b[0]).forEach(([,c])=>{const k=Math.floor(c.x/5.6)+'_'+Math.floor(c.y/5.6);if(zaj.has(k)||ZL.some(z=>c.x>z[1]&&c.x<z[2]&&c.y>z[3]&&c.y<z[4]&&hvInPoly([c.x,c.y],z[0])))return;zaj.add(k);T.push([bl([c.x,c.y]),I([c.x,c.y])])});T.sort((a,b)=>a[0]-b[0]);
+  const s=s3sat(r,no),ig=/^belek/.test(r.courseId||''),m=+String(r.date||'').slice(5,7);
+  return {r:rid,h:no,par:h.par,len:h.len||Math.round(st.len),sv:hvSaved(rid).has(no),sat:[s.x,s.y,s.w,s.h],src:s.src||s.plik,fl:I(F),b:B.map(I),aim:I(s3cel(CL,B[0],F,h.par)),o,tr:T.slice(0,1500).flatMap(t=>t[1]),sh:h.shots.map((x,i)=>[x.t,x.c,x.g,x.m??null,puttSteps(x),st.shots[i]?st.shots[i].pk:0,s3w(x.t)]),ig,jes:!ig&&(m===10||m===11),tk:S3T[st.curTee]||'#f2c21a'}}
+
+/* element sceny i wczytanie silnika dopiero przy pierwszym użyciu */
+function s3El(){if(S3.el)return S3.el;const e=document.createElement('section');e.className='s3';e.setAttribute('aria-label','Scena 3D');
+  e.innerHTML=`<canvas data-s="g" aria-hidden="true"></canvas><canvas data-s="c" class="s3c" tabindex="0" role="img" aria-label="Lot piłek nad dołkiem"></canvas>
+  <div class="s3t"><span data-s="tloT">Wczytuję teren…</span><button type="button" data-s="tlo">Inne tło</button></div>
+  <div class="s3k" role="group" aria-label="Kamera"><button type="button" data-kam="gracz">Od gracza</button><button type="button" data-kam="flaga">Przy fladze</button><button type="button" data-kam="dron">Z drona</button><button type="button" data-kam="gora">Z góry</button></div>
+  <div class="s3l"><div class="s3p" aria-live="polite"><b data-s="capT"></b><span data-s="capS"></span></div><div class="s3g"><button type="button" class="go" data-s="go"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path data-s="goI" d="M2 1l11 6-11 6z" fill="currentColor"></path></svg><span data-s="goT">Po kolei</span></button><button type="button" data-s="all">Wszystkie</button><button type="button" data-s="pd" hidden>Pokaż na dołku</button></div></div>`;return S3.el=e}
+const s3Skrypt=u=>new Promise((ok,nie)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{e.remove();nie(new Error(u))};document.head.appendChild(e)});
+async function s3Start(){if(S3.lot||S3.trwa)return;S3.trwa=true;S3.blad='';
+  try{window.GOLF3D_TEL=!HUB;if(!window.THREE)await s3Skrypt('./three.min.js?v=r128');if(!window.GOLF3D)await s3Skrypt('./scena3d.js?v='+APP_VER);
+    const e=s3El();s3Slot(e);S3.lot=window.GOLF3D({el:e,sy:SYM.map((x,i)=>i===4?'−\u2060−':x),typ:typeName,kij:clubShort,nom:s3nom,nazwa:id=>stKrotka((S.rounds[id]||{}).course),dane:s3Dane,tla:s3Tla,korytarz:s3Korytarz,swiat:s3Swiat,znak:s3znak});
+    S3.lot.na((L,sel)=>{if(S3.po)S3.po(L,sel)},s=>stIdz({dataset:{id:s.r,no:s.h,i:s.i-1,w:krNaKarcie()?'stc':'sts'}}),()=>krDalej());S3.key='';if(!S3.lot.dziala){S3.lot=S3.el=null;window.GOLF3D=null;S3.blad='Ta przeglądarka nie pokazuje grafiki 3D. Reszta działa bez niej.'}}
+  catch(x){S3.blad='Scena 3D nie wczytała się. Sprawdź internet i spróbuj ponownie, reszta działa bez niej.'}
+  S3.trwa=false;s3Po()}
+function s3Slot(e){const m=document.getElementById('s3slot');if(m&&e.parentNode!==m){m.innerHTML='';m.appendChild(e)}return m}
+/* po każdym render(): scena wraca na swoje miejsce, a widok zmienia się tylko przy nowym wyborze */
+function s3Po(){const m=document.getElementById('s3slot');if(!m){if(S3.lot)S3.lot.stop();anrFoto();return}
+  if(S3.lot){s3Slot(S3.el);const c=S3.cfg;if(!c)return;if(S3.key!==c.key){S3.key=c.key;S3.lot.pokaz(c.o)}else S3.lot.ruszaj();return}
+  if(S3.blad){m.innerHTML=`<div class="s3x"><p>${S3.blad}</p><button class="btn" data-act="s3On">Spróbuj ponownie</button></div>`;return}
+  if(HUB||ui.s3on){m.innerHTML='<div class="s3x"><p>Wczytuję scenę 3D…</p></div>';s3Start();return}
+  m.innerHTML='<button class="s3on" data-act="s3On"><svg width="22" height="22" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="currentColor"></path></svg><span><b>Pokaż lot 3D</b><small>te uderzenia na prawdziwym dołku</small></span></button>'}
+const s3Ustaw=(o,po)=>{S3.cfg={o,key:JSON.stringify([o.v,o.zr,o.k,o.tyt,o.ident,(o.zr||[]).map(s3znak)])};S3.po=po||null};
+
+/* ---------- ANALIZA UDERZEŃ: gdzie tracę i co ćwiczyć ---------- */
+const AN_KO=[['a','Green nietrafiony w regulacji'],['c','Kolejne uderzenia przy greenie'],['b','Dalsze straty przed greenem'],['p','Kary'],['d','Putty ponad dwa na dołek']],AN_SH=['chip','pitch','sand'];
+const anS=a=>a.reduce((x,y)=>x+y,0),anMed=a=>{const b=a.slice().sort((x,y)=>x-y),n=b.length;return n?(n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2):null};
+function anLicz(vs){const D=stDane(vs),H=D.H.map(({r,h})=>{const q=holeStats(h);if(!q)return null;const sh=h.shots,P=sh.filter(s=>s3w(s.t)==='putt').length,K=sh.filter(s=>AN_SH.includes(s3w(s.t))).length,e=sh.length-P-K+Math.min(K,1)-(h.par-2),a=e>=1?1:0,fp=sh.find(s=>s3w(s.t)==='putt');return {r,h,ov:q.strokes-h.par,a,b:e-a,c:Math.max(0,K-1),d:P-2,p:h.pen||0,P,fp:fp&&puttSteps(fp)!=null?{st:puttSteps(fp),n:P,g:fp.g}:null}}).filter(Boolean),o={D,H,n:H.length/18};AN_KO.forEach(([k])=>o[k]=anS(H.map(x=>x[k])));o.ov=anS(H.map(x=>x.ov));return o}
+const anDo=(D,w,c)=>{const a=[];D.H.forEach(({h})=>{const k=h.shots.findIndex(s=>s3w(s.t)===w&&(!c||c(s)));if(k>=0)a.push(h.shots.length-k)});return {n:a.length,v:a.length?anS(a)/a.length:0}};
+function anTematy(q,US){const S0=q.D.S,G=w=>S0.filter(x=>s3w(x.s.t)===w),nx=x=>x.h.shots[x.i+1]||null,FP=q.H.map(x=>x.fp).filter(Boolean),lp=FP.filter(x=>x.st>=10),sp=FP.filter(x=>x.st<10),p3=a=>a.filter(x=>x.n>2).length,dr=x=>(clubById(x.c)||{}).kind==='driver',te=G('tee').filter(x=>dr(x.s)),at=G('atak');
+  const rk=US.filter(s=>s.vw==='atak'&&s.s&&s.x&&s.ok&&s.m!=null&&s.g<4),kr=rk.filter(s=>s.f-s.d<-10).length,fi=k=>q.H.filter(x=>x.h.par>3&&x.h.fir===k),fir=fi('hit').length+fi('L').length+fi('R').length;
+  const poP=a=>{const y=a.map(nx).filter(z=>z&&s3w(z.t)==='putt').map(puttSteps).filter(z=>z!=null);return [['Putt do 3 kroków',y.filter(z=>z<=3).length],['Putt 4-9 kroków',y.filter(z=>z>3&&z<10).length],['Putt 10 i więcej',y.filter(z=>z>=10).length],['Znów przy greenie',a.map(nx).filter(z=>z&&AN_SH.includes(s3w(z.t))).length]]},od=(lo,hi)=>at.filter(x=>x.s.m!=null&&x.s.m>=lo&&x.s.m<hi);
+  const T=[
+   {id:'atak',v:'atak',t:'Atak na green',a:at,d:anDo(q.D,'atak'),fk:rk.length>=5?`Z ${rk.length} ataków ustawionych przez Ciebie na mapie ${kr} skończyło się ponad 10 m przed flagą.`:'',cw:kr>rk.length/2&&rk.length>=10?'Jeden kij dłużej niż dziś.':'Pewny kontakt, środek greenu.',dh:'Według odległości do flagi',de:[['do 99 m',0,100],['100-129 m',100,130],['130-159 m',130,160],['160 m i więcej',160,999]].map(z=>{const b=od(z[1],z[2]);return [z[0],b.length,'ocena 0 lub lepsza: '+stOk(b)]})},
+   ...[['chip','Chip','Odległość: putt do 3 kroków.','Co zostało po chipie'],['pitch','Pitch','Najpierw pewne trafienie w green.','Co zostało po pitchu'],['sand','Bunker przy greenie','Wyjście na green pierwszym uderzeniem.','Co zostało po bunkrze']].map(x=>({id:x[0],v:x[0],t:x[1],a:G(x[0]),d:anDo(q.D,x[0]),cw:x[2],dh:x[3],de:poP(G(x[0]))})),
+   {id:'putt',v:'putt',t:'Pierwszy putt z 10+ kroków',a:lp.map(x=>({s:{g:x.g}})),d:{n:lp.length,v:lp.length?anS(lp.map(x=>x.n))/lp.length:0},put:1,fk:lp.length?`3 putty lub więcej: ${p3(lp)} z ${lp.length} dołków. Z bliższej odległości: ${p3(sp)} z ${sp.length}.`:'',cw:'Długość putta z 10-20 kroków.',fs:s=>s.e&&s.u>=10,dh:'Pierwszy putt, 3 putty lub więcej',de:[['do 3 kroków',0,4],['4-9 kroków',4,10],['10-15 kroków',10,16],['16 i więcej',16,999]].map(z=>{const b=FP.filter(x=>x.st>=z[1]&&x.st<z[2]);return [z[0],b.length,'3+ na '+p3(b)]})},
+   {id:'lay',v:'lay',t:'Lay-up i wyjścia',a:G('lay'),d:anDo(q.D,'lay'),cw:'Bezpieczny kij i cel.',dh:'Ocena',de:SYM.map((s,i)=>['Ocena '+s,G('lay').filter(x=>x.s.g===i).length])},
+   {id:'tee',v:'tee',k:te.length?te[0].s.c:'',t:'Driver z tee',a:te,d:anDo(q.D,'tee',dr),fk:fir?`Pudła: w prawo ${fi('R').length}, w lewo ${fi('L').length} (dołków z zapisem: ${fir}).`:'',cw:'',dh:'Kierunek z tee, dołki',de:[['W lewo',fi('L')],['Fairway',fi('hit')],['W prawo',fi('R')]].map(z=>[z[0],z[1].length,z[1].length?'śr. '+stZn(anS(z[1].map(x=>x.ov-x.p))/z[1].length)+' nad par bez kar':''])}];
+  T.forEach(t=>t.b=stBil(t.a)/q.n);const L=T.filter(t=>t.a.length).sort((a,b)=>a.b-b.b),te0=L.find(t=>t.id==='tee');if(te0)te0.cw=te0.b>-.05?'Utrzymać, tu nie tracisz.':L[0]===te0?'Tu tracisz najwięcej: najpierw kierunek, potem długość.':'Kierunek przed długością.';return L}
+const anPas=a=>`<span class="an-p">${[0,1,2,3,4].map(g=>{const n=a.filter(x=>x.s.g===g).length;return n?`<i title="${SYM[g]}: ${n} z ${a.length}" style="flex:${n} 1 0;background:${GCOL[g]}"></i>`:''}).join('')}</span>`;
+const stIds=vs=>vs.map(v=>v._src||v.id),stFs=vs=>{const Z=new Set(vs.flatMap(v=>v.holes.filter(h=>h.shots.length).map(h=>(v._src||v.id)+'|'+h.no)));return s=>Z.has(s.r+'|'+s.h)};
+function anLista(L,sel){const w=document.getElementById('anWsc'),e=document.getElementById('anUd');if(w)w.textContent='W scenie '+L.length+(w.dataset.n?' z '+w.dataset.n+(L.length<+w.dataset.n?' (ustawione piłki)':''):'');if(!e||!S3.lot)return;
+  e.innerHTML=L.map((s,i)=>{const o=S3.lot.opis(s);return `<button data-act="anUd" data-i="${i}" aria-pressed="${i===sel}"><b><i style="border-color:${S3.lot.kolor(s)};${s.x?'background:'+S3.lot.kolor(s):''}"></i>${esc(o[0])}</b>${esc(o[1])}</button>`}).join('');const z=e.querySelector('[aria-pressed=true]');if(z)e.scrollLeft=z.offsetLeft-e.offsetLeft-60}
+function renderAnu(){const all=stRundy();if(!all.length)return '<h2>Analiza uderzeń</h2><div class="empty">Brak uderzeń do pokazania.</div>';
+  const vs=stZakres(all),q=anLicz(vs);if(!q.H.length)return '<h2>Analiza uderzeń</h2>'+stPasek(all)+'<div class="empty">Brak dołków z wynikiem w tym zakresie.</div>';
+  const ids=stIds(vs),fs0=stFs(vs),US=s3Dane(ids).US.filter(fs0),T=anTematy(q,US),t=T.find(x=>x.id===ui.anTe)||T[0];ui.anTe=t.id;const wr=q.n>1.01,nr=wr?' na rundę':'',mx=Math.max(...AN_KO.map(([k])=>q[k]),.01),dm=Math.max(1,...t.de.map(d=>d[1])),kl=v=>v<-.049?'neg':v>.049?'pos':'';
+  T.forEach(x=>{if(!wr)x.b=stBil(x.a)});
+  const kj=P().clubs.filter(c=>!c.putter).map(c=>{const a=US.filter(s=>s.c===c.id&&s.full),g=a.filter(s=>s.g<3);return a.length?{c,n:g.length,v:g.length?Math.round(anMed(g.map(s=>Math.round(s.L)))):null,a:Math.round(anMed(a.map(s=>Math.round(s.L)))),an:a.length}:null}).filter(Boolean),KI=kj.some(k=>k.c.id===ui.anKi)?ui.anKi:null,driv=KI&&(clubById(KI)||{}).kind==='driver';
+  const v=KI?(driv?'tee':'atak'):t.v,naz=(KI?(driv?'Z tee':'Atak na green')+', '+clubShort(KI):t.t)+', '+(vs.length===all.length?'wszystkie rundy':vs.length<4?vs.map(x=>stKrotka(x.course)).join(', '):vs.length+' '+plN(vs.length,'runda','rundy','rund'));
+  s3Ustaw({v,zr:ids,k:KI||t.k||'',fs:s=>fs0(s)&&(KI||!t.fs||t.fs(s)),tyt:naz,ident:'an'+t.id+(KI||'')+(ui.stZ||'')},anLista);
+  return `<h2>Analiza uderzeń</h2>${stPasek(all)}<div class="st-r an-t" role="group" aria-label="Rodzaj uderzenia">${T.map(x=>`<button class="chip" data-act="anTe" data-k="${x.id}" aria-pressed="${x.id===t.id&&!KI}">${x.t} <b class="${kl(x.b)}">${stZn(x.b)}</b></button>`).join('')}</div>
+  <div class="an-g"><div class="an-l"><section class="st-k"><h3>Gdzie tracę: ${stZn(q.ov/(wr?q.n:1))}${nr}</h3>${AN_KO.map(([k,n])=>[n,q[k]]).sort((a,b)=>b[1]-a[1]).map(([n,w])=>`<div class="an-s"><span>${n}</span><b>${stZn(w/(wr?q.n:1))}</b><span class="an-b"><i style="width:${Math.max(0,w/mx*100)}%"></i></span></div>`).join('')}<p class="muted small" style="margin:10px 0 0">${q.H.length} ${plN(q.H.length,'dołek','dołki','dołków')}, ${q.D.S.length} ${plU(q.D.S.length)}, ${q.p} ${plN(q.p,'kara','kary','kar')}. Suma daje wynik ponad par.</p></section>
+   <section class="st-k an-c"><h3>Co ćwiczyć</h3>${T.map((x,i)=>`<button class="an-w" data-act="anTe" data-k="${x.id}" aria-pressed="${x.id===t.id&&!KI}"><span class="nr">${i+1}</span><b>${x.t}</b><b class="${kl(x.b)}">${stZn(x.b)}</b>${anPas(x.a)}<small>${x.a.length} ${x.put?plN(x.a.length,'putt','putty','puttów')+', śr. '+stLiczba(x.d.v)+' putta':plU(x.a.length)+', śr. '+stLiczba(x.d.v)+' do dołka'} (${x.d.n} doł.)</small></button>`).join('')}<p class="muted small" style="margin:8px 0 0">Liczba po prawej: suma Twoich ocen${nr}. Kliknięcie zmienia scenę.</p></section></div>
+  <div class="an-r"><div class="s3s" id="s3slot"></div><section class="st-k"><div class="st-h2"><h3>${KI?esc(clubShort(KI))+', '+(driv?'z tee':'atak na green'):t.t}</h3><span class="muted small" id="anWsc" data-n="${KI?US.filter(s=>s.c===KI&&s.vw===v).length:t.a.length}"></span></div>${KI?'':`${t.fk?`<p>${t.fk}</p>`:''}${t.cw?`<p><b>Ćwicz:</b> ${t.cw}</p>`:''}<h4>${t.dh}</h4><div class="an-d">${t.de.filter(d=>d[1]).map(d=>`<span>${d[0]}</span><span class="v"><i style="width:${d[1]/dm*46}%"></i><b>${d[1]}</b><small>${d[2]||'z '+t.a.length}</small></span>`).join('')}</div>`}<div class="an-u" id="anUd"></div><p class="muted small" style="margin:8px 0 0">Pełne kółko: miejsce ustawione przez Ciebie na mapie. Puste: miejsce umowne z zapisu.</p></section></div></div>
+  ${kj.length?`<section class="st-k"><h3>Ile lecą kije</h3><div class="scroll an-ks"><table class="st-t an-k"><thead><tr><th>Kij</th><th>Udane</th><th>Wszystkie</th><th>Ustawienia</th><th>Różnica</th></tr></thead><tbody>${kj.map(k=>`<tr class="${KI===k.c.id?'on':''}"><td><button class="st-kij" data-act="anKi" data-k="${esc(k.c.id)}" aria-pressed="${KI===k.c.id}">${esc(k.c.short)}</button></td><td>${k.v==null?'<span class="ze">brak</span>':(k.n>=5?`<b>${k.v} m</b>`:k.v+' m')} <small>(${k.n})</small></td><td>${k.a} m <small>(${k.an})</small></td><td>${k.c.m>0?k.c.m+' m':'–'}</td><td>${k.n>=5&&k.c.m>0?`<b class="${k.v-k.c.m<-5?'neg':''}">${k.v>k.c.m?'+':''}${stLiczba(k.v-k.c.m,0)} m</b>`:'<small>mało danych</small>'}</td></tr>`).join('')}</tbody></table></div><p class="muted small" style="margin:8px 0 0">Mediana długości z mapy, tylko dołki z ustawionymi piłkami; w nawiasie liczba uderzeń. Udane: ocena 0 lub lepsza. Kliknij kij, żeby zobaczyć jego uderzenia w scenie.</p></section>`:''}`}
+/* telefon: zakładka Analiza ma trzy części */
+const anGora=()=>HUB?(ui.stara?'<div class="st-b"><button class="btn" data-act="staraBack">← Wróć do analizy rund</button></div>':''):`<div class="st-sg an-sg">${[['ud','Uderzenia'],['ru','Rundy'],['ok','Okresy']].map(x=>`<button data-act="anT" data-k="${x[0]}" aria-pressed="${(ui.anT||'ud')===x[0]||x[0]==='ru'&&ui.anT==='stare'}">${x[1]}</button>`).join('')}</div>`;
+/* scena w STATYSTYCE: uderzenia wybranego kija, rodzaju albo oceny */
+function stScena(vs,D,m){const A=ui.sts,W=D.S.filter(x=>stKlucz(x,m)===A.k&&(A.g==null||x.s.g===A.g)),n=Object.keys(S3N).map(v=>[v,W.filter(x=>s3w(x.s.t)===v).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);if(!n.length)return '';if(!n.some(x=>x[0]===A.v))A.v=n[0][0];const fs0=stFs(vs);
+  s3Ustaw({v:A.v,zle:1,zr:stIds(vs),k:m==='c'?A.k:'',fs:s=>fs0(s)&&(m==='c'||s.t===A.k)&&(A.g==null||s.g===A.g),tyt:stNaz(A.k,m)+(A.g!=null?', ocena '+SYM[A.g]:'')+(m==='c'?', '+S3N[A.v].toLowerCase():''),ident:'st'+m+A.k+A.g+(ui.stZ||'')},null);
+  return `<div class="s3s s3m" id="s3slot"></div>${n.length>1?`<div class="chips st-v" role="group" aria-label="Rodzaj uderzenia w scenie">${n.map(x=>`<button class="chip" data-act="stWid" data-k="${x[0]}" aria-pressed="${A.v===x[0]}">${S3N[x[0]]} ${x[1]}</button>`).join('')}</div>`:''}`}
+
+/* ---------- golf-v39: KARTA RUNDY z przelotem 3D, ANALIZA RUND, PORÓWNANIE OKRESÓW ---------- */
+const AN_KOL={a:'#257de0',c:'#f47230',b:'#00b894',p:'#f2a600',d:'#ee7fac'};
+const krKl=o=>o<0?'k0':o===0?'k1':o===1?'k2':o===2?'k3':'k4';
+const krPowod=x=>[x.a?'green nietrafiony':'',x.b>0?x.b+' '+plN(x.b,'dodatkowe','dodatkowe','dodatkowych')+' przed greenem':'',x.c?x.c+' '+plN(x.c,'kolejne','kolejne','kolejnych')+' przy greenie':'',x.p?'kara +'+x.p:'',x.P>2?x.P+' '+plN(x.P,'putt','putty','puttów'):''].filter(Boolean).join(', ');
+const krNaKarcie=()=>ui.view==='roundcard'||!!ui.anrK&&(ui.view==='anr'||ui.view==='analysis'&&ui.anT==='ru'),krRunda=()=>S.rounds[ui.krR];
+/* dołki rundy, które scena może pokazać, i wybrany dołek */
+const krMa=(r,no)=>!!hvLayoutFor(r.courseId,no)&&!!s3sat(r,no),krSv=(r,no)=>krMa(r,no)&&hvSaved(r.id).has(no);
+function krWybor(r,q){if(ui.krR!==r.id){ui.krR=r.id;ui.krNo=null;ui.krC=false;ui.krI=null}
+  if(!ui.krNo||!r.holes.some(h=>h.no===ui.krNo)){const S0=q.H.slice().sort((a,b)=>b.ov-a.ov||b.c-a.c),x=S0.find(x=>krSv(r,x.h.no))||q.H.find(x=>krMa(r,x.h.no))||q.H[0];ui.krNo=x?x.h.no:1}return ui.krNo}
+function krScena(r){const w=ui.krW||'dolek',n=', '+stKrotka(r.course)+' '+stData(r.date);
+  if(w==='dolek')return s3Ustaw({v:'dolek',r:r.id,h:ui.krNo,lot:!!ui.krC,cam:ui.krC&&S3.lot&&S3.cfg&&(S3.cfg.o||{}).lot?S3.lot.kam():'',i:ui.krI||null,ruch:ui.krC?'cicho':'',zr:[r.id],ident:'kr'+r.id+'|'+ui.krNo+'|'+(ui.krC?1:0)+'|'+(ui.krI||'')});
+  const dr=P().clubs.find(c=>c.kind==='driver');s3Ustaw({v:w,zr:[r.id],k:w==='tee'&&dr?dr.id:'',tyt:({tee:'Driver z tee',atak:'Ataki na green',chip:'Chipy'})[w]+n,ident:'kr'+w})}
+/* przelot całej rundy: po dołku od razu następny, bez przebudowy strony */
+function krDalej(){const r=S.rounds[ui.krR];if(!ui.krC||!r||!document.getElementById('krPas'))return;const n=r.holes.find(h=>h.no>ui.krNo&&holeStats(h)&&krSv(r,h.no));if(!n){ui.krC=false;render();return}
+  ui.krNo=n.no;ui.krI=null;document.querySelectorAll('#krPas [data-no]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.no===n.no));krScena(r);S3.key=S3.cfg.key;S3.lot.pokaz(S3.cfg.o)}
+function krGora(r,tyt,btn){const t=roundTotals(r),q=anLicz([r]),all=anLicz(stRundy()),d=t.strokes-t.par,n=q.D.S.length;if(q.H.length)krWybor(r,q);const w=ui.krW||'dolek',ma=q.H.some(x=>krSv(r,x.h.no)),mapa=q.H.some(x=>krMa(r,x.h.no));if(q.H.length)krScena(r);
+  const kp=[['Fairway',t.firH?t.fir+' z '+t.firH:'–'],['Green w regulacji',t.girH?t.gir+' z '+t.girH:'–'],['Putty',t.puttH?t.putts:'–'],['Up &amp; down',t.udH?t.ud+' z '+t.udH:'–'],['Kary',t.pen]],hc=[t.pts!=null?['Stableford netto',t.pts]:null,t.net!=null?['wynik netto',t.net]:null,t.ch!=null?['handicap gry',t.ch+(t.approx?'≈':'')]:null,t.diff!=null?['wynik do HCP',fmt0(t.diff)]:null].filter(Boolean);
+  const mx=Math.max(1,...AN_KO.map(([k])=>Math.max(q[k],all.n?all[k]/all.n*q.n:0))),dr=q.H.slice().sort((a,b)=>b.ov-a.ov||b.c-a.c).filter(x=>x.ov>1).slice(0,4);
+  return `<section class="st-k kr-h">${tyt||btn?`<div class="kr-r"><h3>${tyt}</h3><div class="rc-pickbtns">${btn}</div></div>`:''}<div class="kr-t"><div class="kr-n">${esc(stKrotka(r.course))}, ${stData(r.date)}</div><div class="muted small">${esc(r.course||'')}${r.tee&&r.tee.name?', tee '+esc(r.tee.name):''}, ${t.played} ${plN(t.played,'dołek','dołki','dołków')}${n?', '+n+' '+plU(n):''}</div></div>
+   <div class="kr-w"><b>${t.played?t.strokes:'–'}</b><em class="${d<0?'pos':d>0?'neg':''}">${t.played?fmtPar(d):''}</em></div><div class="st-n">${kp.map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div>
+   ${hc.length?`<div class="kr-c muted small">${hc.map(x=>x[0]+' <b>'+x[1]+'</b>').join(' · ')}</div>`:''}</section>${ui.cardPick&&btn?krLista(r):''}
+  ${q.H.length&&mapa?`<div class="st-r kr-z" role="group" aria-label="Co pokazuje scena">${[['dolek','Dołek po dołku'],['krC'],['tee','Driver'],['atak','Ataki na green'],['chip','Chipy']].map(x=>x[0]==='krC'?(ma?`<button class="chip" data-act="krC" aria-pressed="${!!ui.krC}">Przelot całej rundy</button>`:''):`<button class="chip" data-act="krW" data-k="${x[0]}" aria-pressed="${w===x[0]&&!ui.krC}" ${!ma&&(x[0]==='atak'||x[0]==='chip')?'disabled':''}>${x[1]}</button>`).join('')}</div><div class="s3s kr-s" id="s3slot"></div>`:''}
+  ${q.H.length?`<div class="kr-p" id="krPas" role="group" aria-label="Dołki">${r.holes.map(h=>{const x=q.H.find(y=>y.h.no===h.no),s=x?null:holeStats(h),ov=x?x.ov:s?s.strokes-h.par:null;return `<button class="${ov==null?'kx':krKl(ov)}" data-act="krNo" data-no="${h.no}" aria-pressed="${w==='dolek'&&h.no===ui.krNo}" ${x&&hvLayoutFor(r.courseId,h.no)?'':'disabled'} aria-label="Dołek ${h.no}, par ${h.par}${ov==null?'':', wynik '+(ov+h.par)}"><small>${h.no}</small><b>${ov==null?'–':ov+h.par}</b><small>par ${h.par}</small></button>`}).join('')}</div>
+  <div class="kr-2"><section class="st-k"><h3>Co zadecydowało o wyniku</h3>${AN_KO.map(([k,nz])=>[k,nz,q[k]]).sort((a,b)=>b[2]-a[2]).map(([k,nz,v])=>`<div class="an-s"><span>${nz}</span><b>${v>0?'+':''}${stLiczba(v,0)}</b><span class="an-b"><i style="width:${Math.max(0,v/mx*100)}%"></i>${all.n>1.01?`<u style="left:${Math.min(99.5,Math.max(0,all[k]/all.n*q.n/mx*100))}%"></u>`:''}</span></div>`).join('')}${all.n>1.01?`<p class="muted small" style="margin:10px 0 0">Kreska: Twoja średnia z ${stRundy().length} rund.</p>`:''}</section>
+   <section class="st-k"><h3>Najdroższe dołki</h3>${dr.map(x=>`<button class="kr-d" data-act="krNo" data-no="${x.h.no}" ${hvLayoutFor(r.courseId,x.h.no)?'':'disabled'}><b>Dołek ${x.h.no}</b><span class="muted">par ${x.h.par}, wynik ${x.ov+x.h.par}</span><b class="neg">+${x.ov}</b><small>${krPowod(x)}</small></button>`).join('')||'<p class="muted small">Żaden dołek nie kosztował więcej niż jedno uderzenie ponad par.</p>'}${dr.length?'<p class="muted small" style="margin:8px 0 0">Kliknij dołek, żeby go zobaczyć.</p>':''}</section></div>`:''}`}
+/* po zapisaniu piłek w HUB scena od razu pokazuje ten dołek */
+function krPoZapisie(st){const r=S.rounds[st.rid];if(!krNaKarcie()||!r||ui.krR!==r.id||!document.getElementById('krPas'))return;ui.krNo=st.no;ui.krW='dolek';ui.krC=false;ui.krI=null;
+  document.querySelectorAll('#krPas [data-no]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.no===st.no));document.querySelectorAll('.kr-z .chip').forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed',b.dataset.k==='dolek')});krScena(r);s3Po()}
+const krLista=r=>`<div class="rc-picklist">${myRounds().map(x=>{const t=roundTotals(x);return `<button class="chip" data-act="cardSel" data-id="${x.id}" aria-pressed="${x.id===r.id}">${stData(x.date)} · ${esc(stKrotka(x.course))} · <b>${t.played?t.strokes:'–'}</b>${t.played<x.holes.length?` <small>(${t.played}/${x.holes.length})</small>`:''}</button>`}).join('')}</div>`;
+const krSek=h=>h?`<section class="hcard">${h}</section>`:'';
+/* karta rundy: w HUB z mapą 2D do ustawiania piłek, na telefonie z przejściem do mapy rundy */
+function krKarta(r,tyt,btn){const D=stDane([r]);let sts='';if(D.S.length){const h=stKarta(r),i=h.indexOf('<h3>',5);sts=HUB?krSek(h.slice(0,i))+krSek(h.slice(i)):h.split(/(?=<h3>)/).map(x=>`<section class="st-k">${x}</section>`).join('')}
+  const map=HUB?krSek(renderHoleView(r)||'<h3>Dołek po dołku, uderzenia</h3>'+holeFlow(r)):hvHasLayouts(r)?`<button class="btn kr-m" data-act="krMapa" data-id="${esc(r.id)}">Mapa rundy: dołek po dołku, ustawianie piłek</button>`:'';
+  return krGora(r,tyt,btn)+map+sts+`<details class="st-k kr-x" ${ui.krX?'open':''}><summary data-act="krX">Karta wyników, komentarz i rodzaje uderzeń</summary>${ui.krX?roundCard(r)+(HUB?'':holeFlow(r)):''}</details>`}
+
+/* ---------- ANALIZA RUND ---------- */
+const S3F={};
+function anrDolek(rid){const D=s3Runda(rid).DO.filter(d=>d.par>3&&d.ma).sort((a,b)=>(b.fw+.35*b.wa)-(a.fw+.35*a.wa)).slice(0,6);return D.length?D[0].h:(s3Runda(rid).DO.find(d=>d.ma)||{}).h||null}
+/* ujęcia 3D do pocztówek: po kolei, w tle; do tego czasu widać zdjęcie z góry */
+async function anrFoto(){if(S3.foto||(!HUB&&!S3.lot))return;const tu=()=>!document.getElementById('s3slot')&&!!document.querySelector('.ar-p img');if(!tu())return;S3.foto=true;
+  try{if(!S3.lot)await s3Start();if(S3.lot)for(const im of [...document.querySelectorAll('.ar-p img[data-rid]')]){const id=im.dataset.rid,no=+im.dataset.no,k=id+'|'+no+'|'+s3znak(id);if(!no||S3F[k])continue;if(!tu())break;const u=await S3.lot.foto(id,no,560,280,tu);if(!u){if(!tu())break;continue}S3.key='';S3F[k]=u;const e=document.querySelector(`.ar-p img[data-rid="${id}"]`);if(e)e.src=u}}catch(e){}S3.foto=false}
+const anrPasek=(x,mx)=>AN_KO.map(([k,n])=>x[k]>0?`<i title="${n}: ${x[k]}" style="flex:0 0 calc(${x[k]/mx*100}% - 2px);background:${AN_KOL[k]}">${x[k]}</i>`:'').join('');
+function renderAnr(){if(ui.anrK&&S.rounds[ui.anrK]){const r=S.rounds[ui.anrK];return `<div class="st-b"><button class="btn" data-act="anrBack">← Wróć do analizy rund</button></div>`+krKarta(r,'','')}
+  const all=stRundy().filter(v=>v.holes.some(h=>holeStats(h)));if(!all.length)return '<h2>Analiza rund</h2><div class="empty">Brak rund do pokazania.</div>';
+  const Z=[5,10,20].includes(+ui.arZ)&&all.length>+ui.arZ?+ui.arZ:0,vs=Z?all.slice(0,Z):all,A=vs.map(v=>({v,q:anLicz([v]),t:roundTotals(v)})),q=anLicz(vs),N=q.H.length,mx=Math.max(1,...A.map(x=>AN_KO.reduce((s,[k])=>s+Math.max(0,x.q[k]),0))),pp=[3,4,5].map(p=>{const h=q.H.filter(x=>x.h.par===p);return [p,h.length,h.length?anS(h.map(x=>x.ov))/h.length:0]}).filter(p=>p[1]),pm=Math.max(...pp.map(p=>p[2]),.5)*1.15,roz=[['Par lub lepiej',x=>x.ov<=0],['Bogey',x=>x.ov===1],['Double',x=>x.ov===2],['Triple i gorzej',x=>x.ov>2]].map(x=>[x[0],q.H.filter(x[1]).length]),rm=Math.max(...roz.map(x=>x[1]),1),T=k=>anS(A.map(x=>x.t[k])),z=(a,b)=>b?a+' z '+b:'–',krotkie=A.some(x=>x.t.played!==18);
+  const kal=A.map(x=>({v:x.v,c:calib(x.v)})).filter(x=>x.c.n);
+  return `<h2>Analiza rund</h2>${all.length>5?`<div class="st-r">${[['','Wszystkie rundy'],['5','Ostatnie 5'],['10','Ostatnie 10'],['20','Ostatnie 20']].filter(x=>!x[0]||all.length>+x[0]).map(x=>`<button class="chip" data-act="arZ" data-k="${x[0]}" aria-pressed="${String(Z||'')===x[0]}">${x[1]}</button>`).join('')}</div>`:''}
+  <div class="ar-p">${A.slice(0,10).map(x=>{const id=x.v._src||x.v.id,no=anrDolek(id),k=id+'|'+no+'|'+s3znak(id),sat=no?s3sat(S.rounds[id],no):null;return `<button data-act="anrK" data-id="${esc(id)}">${no?`<img data-rid="${esc(id)}" data-no="${no}" src="${esc(S3F[k]||sat.src||sat.plik)}" alt="" onerror="this.style.visibility='hidden'" onload="this.style.visibility=''">`:'<span class="ar-b"></span>'}<div><b>${x.t.strokes} <i>${fmtPar(x.t.strokes-x.t.par)}</i></b><span>${esc(stKrotka(x.v.course))}</span><small>${stData(x.v.date)}${x.t.played!==18?', '+x.t.played+' '+plN(x.t.played,'dołek','dołki','dołków'):''}</small></div></button>`}).join('')}</div>
+  <section class="st-k"><h3>Z czego składa się wynik ponad par</h3><div class="ar-l">${AN_KO.map(([k,n])=>`<span><i style="background:${AN_KOL[k]}"></i>${n}</span>`).join('')}</div><div class="ar-s">${A.slice().reverse().map(x=>`<div><span>${stData(x.v.date)} ${esc(stKrotka(x.v.course))}</span><div class="r">${anrPasek(x.q,mx)}</div><b>${stZn(x.q.ov).replace(/,0$/,'')}</b></div>`).join('')}</div><p class="muted small" style="margin:10px 0 0">Jeden pasek to jedna runda, liczby to uderzenia.${A.some(x=>x.q.d<0)?' Gdy puttów było mniej niż dwa na dołek, wynik jest niższy niż suma pasków.':''}${krotkie?' Uwaga: nie wszystkie mają 18 dołków.':''} Kliknij rundę u góry, żeby otworzyć jej kartę.</p></section>
+  <div class="kr-2"><section class="st-k"><h3>Na jakich dołkach tracę</h3>${pp.map(p=>`<div class="an-s"><span>Par ${p[0]} <small class="muted">(${p[1]} ${plN(p[1],'dołek','dołki','dołków')})</small></span><b>${p[2]>0?'+':''}${stLiczba(p[2],2)} na dołek</b><span class="an-b"><i style="width:${Math.max(0,p[2]/pm*100)}%"></i></span></div>`).join('')}</section>
+  <section class="st-k"><h3>Wyniki na dołkach</h3>${roz.map(p=>`<div class="an-s"><span>${p[0]}</span><b>${p[1]} z ${N}</b><span class="an-b"><i style="width:${p[1]/rm*100}%"></i></span></div>`).join('')}</section></div>
+  <section class="st-k"><h3>Rundy obok siebie</h3><div class="scroll"><table class="st-p ar-t"><thead><tr><th>Runda</th><th>Wynik</th><th>Fairway</th><th>Green w reg.</th><th>Putty</th><th>Up &amp; down</th><th>Kary</th></tr></thead><tbody>${A.map(x=>`<tr><td>${stData(x.v.date)} ${esc(stKrotka(x.v.course))}</td><td><b>${x.t.strokes}</b></td><td>${z(x.t.fir,x.t.firH)}</td><td>${z(x.t.gir,x.t.girH)}</td><td>${x.t.puttH?x.t.putts:'–'}</td><td>${z(x.t.ud,x.t.udH)}</td><td>${x.t.pen}</td></tr>`).join('')}<tr class="rz"><td><b>Razem</b> <small>wynik, putty i kary na 18 dołków</small></td><td><b>${stLiczba(T('strokes')/T('played')*18)}</b></td><td>${z(T('fir'),T('firH'))}</td><td>${z(T('gir'),T('girH'))}</td><td>${T('puttH')?stLiczba(T('putts')/T('puttH')*18):'–'}</td><td>${z(T('ud'),T('udH'))}</td><td>${stLiczba(T('pen')/T('played')*18)}</td></tr></tbody></table></div></section>
+  ${kal.length?`<details class="st-k kr-x"><summary>Czy moje oceny zgadzają się z wynikiem</summary><div class="scroll"><table class="st-p"><thead><tr><th>Runda</th><th>Wynik bez kar</th><th>Suma ocen</th><th>Różnica</th></tr></thead><tbody>${kal.map(x=>`<tr><td>${stData(x.v.date)} ${esc(stKrotka(x.v.course))}</td><td>${stLiczba(x.c.tgt,0)}</td><td>${stLiczba(x.c.bil)}</td><td><b class="${Math.abs(x.c.diff)>3?'neg':''}">${stZn(x.c.diff)}</b></td></tr>`).join('')}</tbody></table></div><p class="muted small">Wynik bez kar: par minus liczba uderzeń. Różnica stale powyżej +3 znaczy, że oceny są za łagodne, stale poniżej −3, że za surowe.</p></details>`:''}
+  <p style="margin:16px 0 0"><button class="btn ghost" data-act="stara">Dotychczasowa analiza (trend, rodzaj × kij, wersje kryteriów)</button></p>`}
+
+/* ---------- PORÓWNANIE OKRESÓW ---------- */
+const OK_NAZ={gap:'Według przerwy w grze',pol:'Połowa na pół',p5:'Ostatnie 5 i 5 wcześniejszych'};
+function okPodzial(all,t){const c=all.slice().reverse(),o={};if(t==='p5'){all.slice(0,5).forEach(v=>o[v.id]='B');all.slice(5,10).forEach(v=>o[v.id]='A');return o}
+  let i=Math.floor(c.length/2);if(t==='gap'){let m=0;for(let k=1;k<c.length;k++){const d=(new Date(c[k].date)-new Date(c[k-1].date))/864e5;if(d>m){m=d;i=k}}}c.forEach((v,k)=>o[v.id]=k<i?'A':'B');return o}
+const okRundy=()=>stRundy().filter(v=>v.holes.some(h=>holeStats(h)));
+function okStan(all){const z=all.map(v=>v.id).join();if(!ui.okA||ui.okZ!==z){ui.okZ=z;const c=all.slice().reverse();let m=0;for(let k=1;k<c.length;k++)m=Math.max(m,(new Date(c[k].date)-new Date(c[k-1].date))/864e5);ui.okT=m>=14?'gap':all.length>=10?'p5':'pol';ui.okA=okPodzial(all,ui.okT)}return ui.okA}
+function renderAok(){const all=okRundy();if(all.length<2)return '<h2>Porównanie okresów</h2><div class="empty">Do porównania potrzebne są co najmniej dwie rundy.</div>';
+  const M=okStan(all),vA=all.filter(v=>M[v.id]==='A'),vB=all.filter(v=>M[v.id]==='B'),A=anLicz(vA),B=anLicz(vB),ok=A.n>0&&B.n>0,US=v=>v.length?s3Dane(stIds(v)).US.filter(stFs(v)):[],uA=US(vA),uB=US(vB),dr=P().clubs.filter(c=>c.kind==='driver').map(c=>c.id),sm=(vs,k)=>anS(vs.map(v=>roundTotals(v)[k]));
+  let W=[];if(ok){const ch=D=>{const c=D.S.filter(x=>s3w(x.s.t)==='chip');return [c.filter(x=>{const n=x.h.shots[x.i+1];return n&&s3w(n.t)==='putt'&&puttSteps(n)!=null&&puttSteps(n)<=3}).length,c.length]},lp=q=>{const a=q.H.map(x=>x.fp).filter(x=>x&&x.st>=10);return [a.filter(x=>x.n>2).length,a.length]},ln=(t,a,b,na,nb,d)=>({t,x:stZn(a),y:stZn(b),na,nb,r:b-a,rr:stZn(b-a),d}),pc=(t,a,b,d)=>{const p=a[1]?a[0]/a[1]*100:null,s=b[1]?b[0]/b[1]*100:null;return {t,x:a[1]?pct(...a):'–',y:b[1]?pct(...b):'–',na:a[0]+' z '+a[1],nb:b[0]+' z '+b[1],r:p==null||s==null?0:s-p,rr:p==null||s==null?'–':(Math.round(s-p)>0?'+':'')+stLiczba(Math.round(s-p),0)+' pkt',d}};
+    W=[ln('Ponad par na rundę',A.ov/A.n,B.ov/B.n,A.H.length+' doł.',B.H.length+' doł.',-1),...AN_KO.map(([k,n])=>({...ln(n,A[k]/A.n,B[k]/B.n,A[k],B[k],-1),sk:1})),pc('Fairway',[sm(vA,'fir'),sm(vA,'firH')],[sm(vB,'fir'),sm(vB,'firH')],1),pc('Green w regulacji',[sm(vA,'gir'),sm(vA,'girH')],[sm(vB,'gir'),sm(vB,'girH')],1),pc('Chip na putt do 3 kroków',ch(A.D),ch(B.D),1),pc('3 putty z 10+ kroków',lp(A),lp(B),-1),pc('Uderzenia z oceną 0 lub lepszą',[stOk(A.D.S),A.D.S.length],[stOk(B.D.S),B.D.S.length],1)];
+    const dl=u=>u.filter(s=>dr.includes(s.c)&&s.full&&s.g<3).map(s=>Math.round(s.L)),a=dl(uA),b=dl(uB);if(a.length&&b.length){const x=Math.round(anMed(a)),y=Math.round(anMed(b));W.push({t:'Driver, udane, mediana',x:x+' m',y:y+' m',na:a.length+' ud.',nb:b.length+' ud.',r:y-x,rr:(y>x?'+':'')+stLiczba(y-x,0)+' m',d:1})}}
+  const kl=w=>/^[+−]?0(,0)?( pkt| m)?$/.test(w.rr)?'':w.r*w.d>0?'pos':'neg',v=ui.okV||'tee',mn=Math.min(A.n,B.n);
+  if(ok){const zr=stIds(vA.concat(vB)),fA=stFs(vA),fB=stFs(vB);s3Ustaw({v,zr,k:v==='tee'&&dr[0]?dr[0]:'',ab:r=>vA.some(x=>(x._src||x.id)===r)?'A':'B',fs:s=>fA(s)||fB(s),tyt:({tee:'Driver z tee',atak:'Ataki na green',chip:'Chipy'})[v]+': A i B',ident:'ok'+v+vA.map(x=>x.id)+'/'+vB.map(x=>x.id)})}
+  return `<h2>Porównanie okresów</h2><div class="kr-2 ok-g"><div><section class="st-k"><h3>Okresy</h3><div class="chips" style="margin-bottom:10px">${[['gap',true],['pol',true],['p5',all.length>=7]].filter(x=>x[1]).map(x=>`<button class="chip" data-act="okT" data-k="${x[0]}" aria-pressed="${ui.okT===x[0]}">${OK_NAZ[x[0]]}</button>`).join('')}</div>
+   ${all.slice().reverse().map(x=>`<div class="ok-r"><span>${stData(x.date)} ${esc(stKrotka(x.course))}, <b>${roundTotals(x).strokes}</b></span><span class="ok-b">${['A','B',''].map(k=>`<button class="o${k||'N'}" data-act="okR" data-id="${esc(x.id)}" data-k="${k}" aria-pressed="${(M[x.id]||'')===k}">${k||'bez'}</button>`).join('')}</span></div>`).join('')}
+   ${ok&&mn<3?`<p class="ok-u">Okres ${A.n<=B.n?'A':'B'} ma ${mn<=1.01?'tylko 1 rundę':stLiczba(mn,mn%1?1:0)+' rundy'}. Różnice mogą być przypadkiem albo wynikać z pola.</p>`:''}</section>
+   ${ok?`<section class="st-k"><h3>Największe zmiany w wyniku</h3>${W.filter(w=>w.sk).sort((a,b)=>Math.abs(b.r)-Math.abs(a.r)).slice(0,3).map(w=>`<div class="kr-d"><b>${w.t}</b><span></span><b class="${kl(w)}">${w.rr} na rundę</b><small>A ${w.x} (${w.na}), B ${w.y} (${w.nb})</small></div>`).join('')}</section>`:''}</div>
+   <section class="st-k"><h3>Co się zmieniło</h3>${ok?`<div class="scroll"><table class="st-p ok-t"><thead><tr><th>Wskaźnik</th><th>A</th><th>B</th><th>Zmiana</th></tr></thead><tbody>${W.map(w=>`<tr><td>${w.t}</td><td>${w.x} <small>(${w.na})</small></td><td>${w.y} <small>(${w.nb})</small></td><td><b class="${kl(w)}">${w.rr}</b></td></tr>`).join('')}</tbody></table></div><p class="muted small" style="margin:8px 0 0">W nawiasie liczba uderzeń lub dołków. Zielone: lepiej w okresie B.</p>`:'<p class="muted">Przypisz co najmniej jedną rundę do A i jedną do B.</p>'}</section></div>
+  ${ok?`<div class="ok-w"><div class="st-r kr-z" role="group" aria-label="Uderzenia w scenie">${[['tee','Driver'],['atak','Ataki na green'],['chip','Chipy']].map(x=>`<button class="chip" data-act="okV" data-k="${x[0]}" aria-pressed="${v===x[0]}">${x[1]}</button>`).join('')}</div><span class="ar-l ok-l"><span><i style="background:#3f9bff"></i>okres A</span><span><i style="background:#ff8a1f"></i>okres B</span></span></div><div class="s3s" id="s3slot"></div>`:''}`}
+
 function render(){
   const ps=$('#playerSel');if(ps){ps.innerHTML=S.settings.players.map(p=>`<option value="${esc(p.id)}" ${p.id===S.settings.activePlayer?'selected':''}>${esc(playerLabel(p))}</option>`).join('');ps.hidden=S.settings.players.length<2&&ui.view!=='settings'}
-  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===(ui.view==='rmap'?'round':ui.view)?'page':'false'));
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===(ui.view==='rmap'?(ui.rmapZ||'round'):ui.view)?'page':'false'));
+  {const pb=document.querySelector('#tabs [data-v=compare]');if(pb)pb.style.display=S.settings.players.length<2&&ui.view!=='compare'?'none':''}
   const app=$('#app');document.documentElement.classList.toggle('wpis',!HUB&&((ui.view==='round'&&!!curRound()&&!ui.card&&rStatus(curRound())==='open')||ui.view==='rmap'));document.documentElement.classList.toggle('rmap',!HUB&&ui.view==='rmap');document.documentElement.classList.toggle('pelny',!HUB&&ui.view==='rmap'&&!!ui.rmapPo);
-  app.innerHTML=ui.view==='round'?renderRound():ui.view==='analysis'?renderAnalysis():ui.view==='compare'?renderCompare():ui.view==='roundcard'?renderRoundCardView():ui.view==='holemap'?renderHolemapView():ui.view==='maps'?renderMaps():ui.view==='rmap'?renderRoundMap():renderSettings();if(ui.view==='settings')setSub(app);
-  if(ui.view==='analysis'||ui.view==='compare'||ui.view==='roundcard')hubKarty(app);
-  hvMount();hvThumbs();
+  app.innerHTML=ui.view==='round'?renderRound():ui.view==='stats'?renderStats():ui.view==='stdolek'?renderStDolek():ui.view==='analysis'?anGora()+(HUB?renderAnalysis():({ud:renderAnu,ru:renderAnr,ok:renderAok})[ui.anT||'ud']?.()??renderAnalysis()):ui.view==='anu'?renderAnu():ui.view==='anr'?renderAnr():ui.view==='por'?renderAok():ui.view==='compare'?renderCompare():ui.view==='roundcard'?renderRoundCardView():ui.view==='holemap'?renderHolemapView():ui.view==='maps'?renderMaps():ui.view==='rmap'?renderRoundMap():renderSettings();if(ui.view==='settings')setSub(app);
+  if(ui.view==='analysis'||ui.view==='compare'||ui.view==='stdolek')hubKarty(app);
+  hvMount();hvThumbs();s3Po();
 }
 if(ui.rid&&(!S.rounds[ui.rid]||roundPlayer(S.rounds[ui.rid])!==P().id))ui.rid=null;
 window.__GOLF_RUNDA__=id=>{if(id&&id!==ui.cardRid){ui.cardRid=id;ui.cardType=null;render()}};

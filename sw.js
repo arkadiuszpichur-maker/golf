@@ -1,12 +1,14 @@
 // Service worker aplikacji Golf – tryb offline.
 // Po każdej zmianie index.html podbij numer wersji, żeby telefon pobrał nową wersję.
-const WERSJA = 'golf-v36';
+const WERSJA = 'golf-v39';
 // golf-v18: wycinki zdjęć dołków (sat/…) w osobnej, trwałej pamięci – nie kasowane przy zmianie wersji
 const SAT_CACHE = 'golf-sat';
 const PLIKI = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
+// golf-v38: silnik sceny 3D – dodatek; brak tych plików nie blokuje instalacji nowej wersji
+const DODATKI = ['./three.min.js?v=r128', './scena3d.js?v=' + WERSJA];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(WERSJA).then(c => c.addAll(PLIKI)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(WERSJA).then(c => c.addAll(PLIKI).then(() => Promise.all(DODATKI.map(u => c.add(u).catch(() => {}))))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {

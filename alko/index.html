@@ -142,6 +142,7 @@ body[data-ekran="wpis"] #zapiszBar{display:block}
 .dni14{margin-top:14px;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px}
 .dni14 div{height:30px;border-radius:7px;background:var(--brak)}
 .dni14 div.poza{background:transparent;box-shadow:inset 0 0 0 1.5px #B6BED6}
+.dni14 div.dzis{box-shadow:inset 0 0 0 2.5px var(--akcja)}
 .mies12{margin-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .mies12 div{min-height:54px;padding:6px 4px;border-radius:12px;background:var(--brak);text-align:center;font-size:12px;line-height:16px;font-weight:700;color:var(--pom)}
 .mies12 div b{display:block;font-size:14px;font-weight:800;color:var(--tekst)}
@@ -364,6 +365,8 @@ const REPO_DOMYSLNE = 'arkadiuszpichur-maker/alko-dane';
 const ODSTEP_POBRANIA_MS = 60000;                              // minimalny odstęp automatycznego pobrania stanu z komputera
 const { gramy, pl, plDzien, plKrotka, plPelna, plus, roznica } = L;
 // ALKO-T3: kolory dawek na telefonie (A2). Progi zostają z komputera (skala.progi_g), kolory przypisane do kolejnych progów.
+// PC7 (A2): paleta i wypełnienie z komputera (slowniki.json: ustawienia.kalendarz.kolory_dawek / wypelnienie); stałe niżej
+// to tylko zapas dla telefonu, który nie dostał jeszcze nowych danych. Aktualizuje je dawki() przy każdym rysowaniu.
 const DAWKI = ['#FFE08A', '#FFC764', '#FFA466', '#FF8377'], WYPELNIENIE = [35, 44, 56, 100];
 const MIES_D = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
 const DNI_PELNE = ['poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota', 'niedziela'];
@@ -386,6 +389,15 @@ function uuid() {
 }
 const $ = id => document.getElementById(id);
 const esc = s => String(s === null || s === undefined ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// PC7 (C3): liczba i jednostka (g, ml) nie rozdzielają się przy zawijaniu (np. „(20 g dziennie)”): twarda spacja we wszystkim, co się rysuje
+const NB = /(\d) (g|ml)(?![\p{L}\d])/gu;
+function nbsp(w) {
+  const t = w.nodeType === 3 ? [w] : [];
+  if (w.nodeType === 1) { const tw = document.createTreeWalker(w, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) t.push(n); }
+  t.forEach(n => { NB.lastIndex = 0; if (NB.test(n.nodeValue)) { NB.lastIndex = 0; n.nodeValue = n.nodeValue.replace(NB, '$1\u00a0$2'); } });
+}
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(nbsp))).observe(document.body, { childList: true, subtree: true });
+nbsp(document.body);
 
 // ====== zakres dat wydarzenia: wzorzec z ALKO-PC6 (Od, Do, liczba dni, przyciski do przodu) ======
 function zakresZDo(od, do_) { if (!do_ || do_ < od) do_ = od; return { od, do: do_, n: roznica(od, do_) + 1 }; }
@@ -397,7 +409,7 @@ function zakresSzybki(od, rodzaj) {
     const o = w === 5 ? od : plus(od, 5 - w);
     return { od: o, do: plus(o, 1), n: 2 };
   }
-  const przod = { '1 dzień': 0, '7 dni': 7, '14 dni': 14 }[rodzaj];
+  const przod = { '1 dzień': 0, '+7 dni': 7, '+14 dni': 14, '7 dni': 7, '14 dni': 14 }[rodzaj];   // PC7 C4: „+7 dni”, „+14 dni”
   return zakresOdDni(od, przod + 1);
 }
 function przesunDo(od, do_, rodzaj) {
@@ -433,6 +445,8 @@ const dniLicz = n => (n === 1 ? 'dzień' : 'dni');
 
 // ====== kolory dawek (kalendarz, szczegóły dnia, statystyki) ======
 function dawka(g, skala) {                                           // {tlo, wys (% wysokości pola), s} albo null dla dnia bez alkoholu
+  if (skala && skala.kolory_dawek && skala.kolory_dawek.length === 4) skala.kolory_dawek.forEach((k, i) => { DAWKI[i] = k; });
+  if (skala && skala.wypelnienie && skala.wypelnienie.length === 4) skala.wypelnienie.forEach((k, i) => { WYPELNIENIE[i] = k; });
   if (!g || g <= 0) return null;
   if (!skala || !skala.progi_g) return { tlo: '#C9D0E6', wys: 44, s: 0 };           // bez skali z komputera: neutralnie
   const s = Math.min(Math.max(L.stopien(g, skala.progi_g), 1), 4);
@@ -575,7 +589,7 @@ function zapiszWpis() {
 
 // ====== ekran WYDARZENIE (w menu WIĘCEJ) ======
 const E = { od: dzis(), do: dzis() };
-const SZYBKIE = ['1 dzień', 'Weekend', '7 dni', '14 dni'], PRZESUN = ['−7 d', '+7 d', '+1 mies.'];
+const SZYBKIE = ['1 dzień', 'Weekend', '+7 dni', '+14 dni'], PRZESUN = ['−7 d', '+7 d', '+1 mies.'];
 function ustawZakres(z) { E.od = z.od; E.do = z.do; $('eOd').value = z.od; $('eDo').value = z.do; $('eN').value = z.n; $('eOpis').textContent = opisZakresu(z.od, z.do); $('ePoraBlok').style.display = z.n === 1 ? '' : 'none'; }
 function przyciski(id, lista, fun) { const B = $(id); B.innerHTML = ''; lista.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = t; b.onclick = () => fun(t); B.appendChild(b); }); }
 function rysujWydarzenie() {
@@ -796,6 +810,11 @@ function rysujGlowna(s, u) {                                       // karta gł�
     const akt = idx === i, txt = (i === 2 && bardzo) ? `<b>Bardzo wysokie</b>, powyżej ${L.iloscTxt(p.wysokie_g)} g` : `<b>${n}</b><br>${o}`;
     return `<div class="a${i}" style="${i === 2 ? 'text-align:right;' : ''}">${akt ? txt : txt.replace(/<\/?b>/g, '')}</div>`;
   }).join('');
+  if (s.dni === 0) {                                                 // PC7 (C1): brak zakończonego dnia i wpisu w okresie
+    $('sGlowna').innerHTML = '<div class="duza"><span class="liczba" style="font-size:36px;line-height:44px">Brak danych</span></div>'
+      + '<div class="opisy">W tym okresie nie ma jeszcze zakończonego dnia ani wpisu. Dzisiejszy dzień bez wpisu liczy się dopiero po dodaniu wpisu albo gdy się skończy.</div>';
+    return;
+  }
   $('sGlowna').innerHTML =
     `<div class="duza"><span class="liczba">${s.g_dzien === null ? '-' : pl(s.g_dzien, 1) + ' g'}</span><span class="podp">średnio dziennie</span></div>`
     + `<div class="opisy">Wypite: ${pl(s.gramy, 1)} g w ${s.dni} ${dniTxt(s.dni)} (${plKrotka(s.od)}-${plKrotka(s.do)})<br>`
@@ -810,7 +829,7 @@ function rysujDni(P, D, s, u, dz) {                                // „Dzień 
   let h;
   if (okr.rodzaj === 'Rok') {
     const rok = Number(okr.od.slice(0, 4)), sumy = [];
-    for (let m = 1; m <= 12; m++) sumy.push(L.sumaMiesiaca(D, rok, m).gramy);
+    for (let m = 1; m <= 12; m++) { const p = L.pierwszyMiesiaca(rok, m), s = u.data_startu; const k = L.ostatniMiesiaca(rok, m); sumy.push(L.sumaZakresu(D, s && s > p ? s : p, k > dz ? dz : k).gramy); }
     const mx = Math.max(1, ...sumy);
     h = '<div class="mies12">' + sumy.map((g, i) => {
       const m = i + 1, poza = L.ostatniMiesiaca(rok, m) < start || L.pierwszyMiesiaca(rok, m) > dz;
@@ -822,8 +841,10 @@ function rysujDni(P, D, s, u, dz) {                                // „Dzień 
     for (const w of D.wpisy) if (w.data >= okr.od && w.data <= okr.do) dzienne.set(w.data, (dzienne.get(w.data) || 0) + Number(w.gramy));
     const kaf = [];
     for (let d = okr.od; d <= okr.do; d = plus(d, 1)) {
+      // PC7 (C1): dzisiejszy dzień bez wpisu nie jest jeszcze liczony – obrys z niebieską ramką
       const g = dzienne.get(d) || 0, poza = d < start || d > dz, kl = (!poza && g > 0) ? dawka(g, skala) : null;
-      kaf.push(`<div class="${poza ? 'poza' : ''}" title="${esc(plKrotka(d))}${poza ? '' : ': ' + pl(g, 0) + ' g'}"${kl ? ` style="background:${kl.tlo}"` : ''}></div>`);
+      const dzisPusty = d === dz && d >= start && g === 0;
+      kaf.push(`<div class="${poza || dzisPusty ? 'poza' : ''}${dzisPusty ? ' dzis' : ''}" title="${esc(plKrotka(d))}${poza ? '' : ': ' + pl(g, 0) + ' g'}"${kl ? ` style="background:${kl.tlo}"` : ''}></div>`);
     }
     const et = skala && skala.etykiety ? etykietyLegendy(skala) : [];
     h = `<div class="dni14">${kaf.join('')}</div>`
@@ -843,6 +864,7 @@ function rysujWykresTygodni(P, D) {
   const hpx = v => Math.max(3, Math.round(v / mx * 130));
   let h = '<div class="wyk" role="img" aria-label="Wykres 12 tygodni, g czystego alkoholu na tydzień">';
   tyg.forEach(t => {
+    if (t.przed_startem) { h += `<div class="k" title="${esc(plKrotka(t.od))}-${esc(plKrotka(t.do))}: przed startem śledzenia"></div>`; return; }   // PC7 C2: puste, bez „0” i słupka
     const wOkr = t.od <= okr.do && t.do >= okr.od;
     const kolor = (gran !== null && t.gramy > gran) ? '#FF8377' : (wOkr ? '#2B3FD6' : '#B9C2F2');
     h += `<div class="k" title="${esc(plKrotka(t.od))}-${esc(plKrotka(t.do))}"><span class="v">${pl(t.gramy, 0)}</span><div class="s" style="height:${hpx(t.gramy)}px;background:${kolor}"></div></div>`;

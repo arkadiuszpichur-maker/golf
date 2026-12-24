@@ -7,7 +7,7 @@
 
 const GESTOSC = 0.789;
 const PORY = ['dopołudnie', 'popołudnie', 'wieczór'];
-const ETYKIETY_PORY = { 'dopołudnie': 'RANO', 'popołudnie': 'POPOŁUDNIE', 'wieczór': 'WIECZÓR' };
+const ETYKIETY_PORY = { 'dopołudnie': 'DOPOŁUDNIE', 'popołudnie': 'POPOŁUDNIE', 'wieczór': 'WIECZÓR' };
 const MIESIACE = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
 const SKROTY_MIESIECY = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
 const DNI_SK = ['pn', 'wt', 'śr', 'cz', 'pt', 'sb', 'nd'];
@@ -196,7 +196,10 @@ function sumaZakresu(D, a, b) {                                           // alk
 }
 const sumaMiesiaca = (D, rok, mies) => sumaZakresu(D, pierwszyMiesiaca(rok, mies), ostatniMiesiaca(rok, mies));
 const sumaDnia = (D, d) => sumaZakresu(D, d, d).gramy;
-function sumaTygodnia(D, dzis) { return sumaZakresu(D, pon(dzis), dzis).gramy; }   // bieżący tydzień pon-niedz do dziś
+function sumaTygodnia(D, dzis) {                                          // bieżący tydzień do dziś, od startu śledzenia
+  const start = (D.ustawienia || {}).data_startu, p = pon(dzis);
+  return sumaZakresu(D, start && start > p ? start : p, dzis).gramy;
+}
 
 // ====== szczegóły dnia (okno pod kalendarzem) ======
 function szczegolyDnia(D, dzien, kal) {
@@ -232,7 +235,12 @@ function okresSasiedni(okr, kierunek, dzis) {                             // kot
   const n = plus(okr.do, 1);
   return n <= dzis ? n : null;
 }
-function zakresEfektywny(od, do_, dzis, start) { return { a: maks(start, od), b: min(dzis, do_) }; }
+// PC7 (C1), jak alko.koniec_zakonczonych: dzisiejszy dzień BEZ wpisu jeszcze się nie liczy (średnia, liczba dni, dni bez alkoholu)
+function koniecZakonczonych(D, b, dzis) {
+  if (b >= dzis && !D.wpisy.some(w => w.data === dzis)) return plus(dzis, -1);
+  return b;
+}
+function zakresEfektywny(od, do_, dzis, start, D) { return { a: maks(start, od), b: D ? koniecZakonczonych(D, min(dzis, do_), dzis) : min(dzis, do_) }; }
 function poziomWho(g, p) {
   if (g === null || g === undefined || Number.isNaN(g) || g <= 0) return 'bez alkoholu';
   if (g <= p.niskie_g) return POZIOMY_WHO[0];
@@ -244,7 +252,7 @@ function brakUstawien(u) {                                                // tel
   return !u || !u.data_startu || !u.progi || !u.kalendarz || u.min_dni_porownania === undefined;
 }
 function statystykiOkresu(D, od, do_, dzis) {
-  const u = D.ustawienia, { a, b } = zakresEfektywny(od, do_, dzis, u.data_startu);
+  const u = D.ustawienia, { a, b } = zakresEfektywny(od, do_, dzis, u.data_startu, D);
   const dni = b >= a ? roznica(a, b) + 1 : 0;
   const dzienne = new Map();
   if (dni) for (const w of D.wpisy) if (w.data >= a && w.data <= b) dzienne.set(w.data, (dzienne.get(w.data) || 0) + Number(w.gramy));
@@ -270,14 +278,14 @@ function porownanie(D, gDzienTy) {                                        // „
   }
   return wiersze;
 }
-function tygodnieDo(D, koniec, n = 12) {
-  const p = pon(koniec), pierwszy = plus(p, -7 * (n - 1)), wyn = [];
+function tygodnieDo(D, koniec, n = 12, dzis = null) {
+  const p = pon(koniec), pierwszy = plus(p, -7 * (n - 1)), wyn = [], start = (D.ustawienia || {}).data_startu;
   const dz = new Map();
-  for (const w of D.wpisy) if (w.data >= pierwszy && w.data <= plus(p, 6)) dz.set(w.data, (dz.get(w.data) || 0) + Number(w.gramy));
+  for (const w of D.wpisy) if (w.data >= pierwszy && w.data <= plus(p, 6) && (!start || w.data >= start) && (!dzis || w.data <= dzis)) dz.set(w.data, (dz.get(w.data) || 0) + Number(w.gramy));
   for (let i = 0; i < n; i++) {
     const o = plus(pierwszy, 7 * i), k = plus(o, 6);
     let g = 0; for (const [d, v] of dz) if (d >= o && d <= k) g += v;
-    wyn.push({ od: o, do: k, gramy: r2(g) });
+    wyn.push({ od: o, do: k, gramy: r2(g), przed_startem: !!start && k < start });   // PC7 (C2): tydzień w całości przed startem
   }
   return wyn;
 }
@@ -285,12 +293,12 @@ function tygodnieDo(D, koniec, n = 12) {
 function przeglad(D, rodzaj, kotwica, dzis) {
   const okr = okres(rodzaj, kotwica, dzis);
   const s = statystykiOkresu(D, okr.od, okr.do, dzis);
-  return { okres: okr, stat: s, odniesienia: porownanie(D, s.g_dzien), tygodnie: tygodnieDo(D, min(okr.do, dzis), 12),
+  return { okres: okr, stat: s, odniesienia: porownanie(D, s.g_dzien), tygodnie: tygodnieDo(D, min(okr.do, dzis), 12, dzis),
     dzis: sumaDnia(D, dzis), tydzien: sumaTygodnia(D, dzis), pop: okresSasiedni(okr, -1, dzis), nast: okresSasiedni(okr, 1, dzis) };
 }
 
 root.ALKOL = { GESTOSC, PORY, ETYKIETY_PORY, MIESIACE, SKROTY_MIESIECY, DNI_SK, OKRESY,
   utc, iso, plus, roznica, dow, pon, dniMiesiaca, pierwszyMiesiaca, ostatniMiesiaca, miesiacOd, plDzien, plKrotka, plPelna, dzisLokalnie, siatka,
   r2, gramy, pl, iloscTxt, etykietaMiejsca, zlozDane, stopien, kalendarz, sumaZakresu, sumaMiesiaca, sumaDnia, sumaTygodnia,
-  szczegolyDnia, okres, okresSasiedni, zakresEfektywny, poziomWho, brakUstawien, statystykiOkresu, porownanie, tygodnieDo, przeglad };
+  szczegolyDnia, okres, okresSasiedni, zakresEfektywny, koniecZakonczonych, poziomWho, brakUstawien, statystykiOkresu, porownanie, tygodnieDo, przeglad };
 })(typeof self !== 'undefined' ? self : this);
