@@ -16,7 +16,7 @@
 :root{
   --tlo:#EDF0F7;--karta:#FFFFFF;--tekst:#141B34;--pom:#4D5674;--linia:#E3E7F1;--akcja:#2B3FD6;--wyjazd:#CBD3FF;
   --akcja-jasna:#DDE2FF;--akcja-ciemna:#1D2C9E;--poza:#E3E7F1;--brak:#DDE2EF;--zero:#E3F2EA;
-  --d1:#FFE08A;--d2:#FFC764;--d3:#FFA466;--d4:#FF8377;
+  --d1:#FFEB99;--d2:#FFBE3D;--d3:#FF8B3D;--d4:#FF6470;--d5:#C07BF0;
   --nav:#141B34;--nav-akt:#2E3860;--nav-tekst:#C9D0E6;
   --nav-h:68px;--nav-d:max(10px,calc(env(safe-area-inset-bottom) - 12px));
   --font:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -90,6 +90,7 @@ body[data-ekran="wpis"] #zapiszBar{display:block}
 .dz{position:relative;grid-row:1;z-index:1;height:68px;min-width:0;overflow:hidden;padding:0;border:0;border-radius:12px;background:var(--karta);color:var(--tekst);text-align:center}
 .dz.inny{background:var(--poza)}
 .dz.inny .nr{color:#56607F}
+.dz.kol .nr{color:var(--tekst)}
 .dz.wyj{background:transparent}
 .dz .wyp{position:absolute;left:0;right:0;bottom:0}
 .dz .nr{position:absolute;left:0;right:0;top:6px;font-size:13px;line-height:16px;font-weight:700;white-space:nowrap}
@@ -97,9 +98,9 @@ body[data-ekran="wpis"] #zapiszBar{display:block}
 .dz .kr{position:absolute;left:6px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--tekst);box-shadow:0 0 0 1.5px #fff}
 .dz.dl .kr{left:4px;top:3px;width:6px;height:6px}
 .dz .ring{position:absolute;inset:0;border-radius:12px;pointer-events:none}
-.dz.dzis .ring{box-shadow:inset 0 0 0 2px var(--akcja)}
-.dz.wyb .ring{box-shadow:inset 0 0 0 3px var(--tekst)}
-.dz.wyb.dzis .ring{box-shadow:inset 0 0 0 3px var(--tekst),inset 0 0 0 5px var(--akcja)}
+.dz.dzis .ring{box-shadow:inset 0 0 0 2px var(--akcja),inset 0 0 0 4px #fff}
+.dz.wyb .ring{box-shadow:inset 0 0 0 3px var(--tekst),inset 0 0 0 5px #fff}
+.dz.wyb.dzis .ring{box-shadow:inset 0 0 0 3px var(--tekst),inset 0 0 0 5px var(--akcja),inset 0 0 0 7px #fff}
 .pt{grid-row:1;z-index:0;background:var(--wyjazd)}
 .pt.p1{border-top-left-radius:12px}.pt.p2{border-top-right-radius:12px}
 .pasek{min-height:18px;line-height:18px;background:var(--wyjazd);color:var(--akcja-ciemna);font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;min-width:0;padding:0 8px;align-self:start}
@@ -134,7 +135,7 @@ body[data-ekran="wpis"] #zapiszBar{display:block}
 .opisy{margin-top:14px;font-size:14px;line-height:20px;color:var(--pom)}
 .malo{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:12px;background:#FFF1C9;color:#5E4300;font-size:13px;font-weight:700;line-height:18px}
 .skala{position:relative;margin-top:22px;height:12px;display:grid;gap:3px}
-.skala .s1{border-radius:6px 0 0 6px;background:#A9E3C2}.skala .s2{background:var(--d2)}.skala .s3{border-radius:0 6px 6px 0;background:var(--d4)}
+.skala .s1{border-radius:6px 0 0 6px;background:#A9E3C2}.skala .s2{background:#FFC764}.skala .s3{border-radius:0 6px 6px 0;background:#FF8377}
 .skala .znacznik{position:absolute;top:-5px;width:22px;height:22px;margin-left:-11px;border:5px solid var(--tekst);border-radius:50%;background:#fff}
 .skala-op{margin-top:10px;display:grid;gap:3px;font-size:12px;line-height:16px;color:var(--pom)}
 .skala-op b{font-weight:800;color:var(--tekst)}
@@ -153,7 +154,8 @@ body[data-ekran="wpis"] #zapiszBar{display:block}
 .wiersze b{font-weight:800;white-space:nowrap}
 .wyk{position:relative;margin-top:18px;height:150px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:end}
 .wyk .k{display:flex;flex-direction:column;align-items:center;gap:3px}
-.wyk .v{font-size:11px;line-height:14px;font-weight:700}
+/* PC8 (E3): liczba nad słupkiem na tle karty, nad linią granicy – linia jej nie przecina */
+.wyk .v{position:relative;z-index:2;padding:0 2px;border-radius:4px;background:var(--karta);font-size:11px;line-height:14px;font-weight:700}
 .wyk .s{width:100%;border-radius:7px}
 .wyk .gr-l{position:absolute;left:0;right:0;border-top:2px dashed #7681A3;pointer-events:none}
 .wyk .gr-t{position:absolute;left:0;padding:0 4px 0 0;background:var(--karta);font-size:12px;font-weight:700;color:var(--pom);pointer-events:none}
@@ -357,17 +359,18 @@ if (!self.ALKOL) { document.body.insertAdjacentHTML('afterbegin', '<p style="pad
 const L = self.ALKOL;
 // ====== stałe ======
 const SCHEMAT = 1;                        // wersja_schematu zdarzeń i plików; nowsza w slowniki.json => „Zaktualizuj aplikację”
-const WERSJA_APLIKACJI = 4;
+const WERSJA_APLIKACJI = 5;
 const PORY = ['dopołudnie', 'popołudnie', 'wieczór'];
 const PORY_ET = { 'dopołudnie': 'Dopołudnie', 'popołudnie': 'Popołudnie', 'wieczór': 'Wieczór' };
 const KLUCZ = 'alko-v1', API = 'https://api.github.com';        // klucz pamięci bez zmian: token, kolejka i niewysłane wpisy przetrwają aktualizację
 const REPO_DOMYSLNE = 'arkadiuszpichur-maker/alko-dane';
 const ODSTEP_POBRANIA_MS = 60000;                              // minimalny odstęp automatycznego pobrania stanu z komputera
 const { gramy, pl, plDzien, plKrotka, plPelna, plus, roznica } = L;
-// ALKO-T3: kolory dawek na telefonie (A2). Progi zostają z komputera (skala.progi_g), kolory przypisane do kolejnych progów.
-// PC7 (A2): paleta i wypełnienie z komputera (slowniki.json: ustawienia.kalendarz.kolory_dawek / wypelnienie); stałe niżej
-// to tylko zapas dla telefonu, który nie dostał jeszcze nowych danych. Aktualizuje je dawki() przy każdym rysowaniu.
-const DAWKI = ['#FFE08A', '#FFC764', '#FFA466', '#FF8377'], WYPELNIENIE = [35, 44, 56, 100];
+// PC8 (A1–A3): skala dawek z komputera (slowniki.json: ustawienia.kalendarz: progi_g, kolory_dawek, etykiety); pole dnia
+// wypełnione w całości. Stałe niżej to zapas dla telefonu z danymi sprzed PC8 (cztery kolory) – wtedy stara skala
+// z pamięci jest pomijana, żeby nie mieszać starych progów z nowymi kolorami.
+const DAWKI = ['#FFEB99', '#FFBE3D', '#FF8B3D', '#FF6470', '#C07BF0'], PROGI_DAWEK = [0, 20, 40, 60, 100];
+const ETYKIETY_DAWEK = ['0 g', 'do 20 g', '20-40 g', '40-60 g', '60-100 g', 'powyżej 100 g'];
 const MIES_D = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
 const DNI_PELNE = ['poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota', 'niedziela'];
 
@@ -444,16 +447,16 @@ const dniTxt = n => (n === 1 ? 'dniu' : 'dniach');
 const dniLicz = n => (n === 1 ? 'dzień' : 'dni');
 
 // ====== kolory dawek (kalendarz, szczegóły dnia, statystyki) ======
-function dawka(g, skala) {                                           // {tlo, wys (% wysokości pola), s} albo null dla dnia bez alkoholu
-  if (skala && skala.kolory_dawek && skala.kolory_dawek.length === 4) skala.kolory_dawek.forEach((k, i) => { DAWKI[i] = k; });
-  if (skala && skala.wypelnienie && skala.wypelnienie.length === 4) skala.wypelnienie.forEach((k, i) => { WYPELNIENIE[i] = k; });
+const nowaSkala = skala => !!(skala && skala.kolory_dawek && skala.kolory_dawek.length === 5);
+function dawka(g, skala) {                                           // {tlo, s} albo null dla dnia bez alkoholu
+  if (nowaSkala(skala)) skala.kolory_dawek.forEach((k, i) => { DAWKI[i] = k; });
   if (!g || g <= 0) return null;
-  if (!skala || !skala.progi_g) return { tlo: '#C9D0E6', wys: 44, s: 0 };           // bez skali z komputera: neutralnie
-  const s = Math.min(Math.max(L.stopien(g, skala.progi_g), 1), 4);
-  return { tlo: DAWKI[s - 1], wys: WYPELNIENIE[s - 1], s };
+  if (!skala || !skala.progi_g) return { tlo: '#C9D0E6', s: 0 };                  // bez skali z komputera: neutralnie
+  const s = Math.min(Math.max(L.stopien(g, nowaSkala(skala) ? skala.progi_g : PROGI_DAWEK), 1), 5);
+  return { tlo: DAWKI[s - 1], s };
 }
-function etykietyLegendy(skala) {                                     // krótkie etykiety z komputera: „do 10”, „10-20”, „powyżej 40”
-  return (skala.etykiety || []).map((t, i) => (i === 0 ? String(t) : String(t).replace(/–/g, '-').replace(/ g$/, '')));
+function etykietyLegendy(skala) {                                     // „0 g”, „do 20 g”, „20-40 g”, … „powyżej 100 g”
+  return (nowaSkala(skala) && skala.etykiety ? skala.etykiety : ETYKIETY_DAWEK).map(t => String(t).replace(/–/g, '-'));
 }
 
 // ====== ekran WPIS ======
@@ -670,7 +673,7 @@ function rysujKalendarz() {
       b.className = 'dz' + (kl ? ' kol' : '') + (wWyjezdzie ? ' wyj' : '') + (etyk.length > 2 ? ' dl' : '') + (d === dz ? ' dzis' : '') + (d === K.wyb ? ' wyb' : '') + ((Number(d.slice(5, 7)) !== K.mies || Number(d.slice(0, 4)) !== K.rok) ? ' inny' : '');
       b.style.gridColumn = String(i + 1);
       b.setAttribute('aria-label', plPelna(d) + (g > 0 ? `, ${pl(g, 0)} g czystego alkoholu` : '') + (ev.length ? ', wydarzenie: ' + ev.map(e => e.nazwa).join(', ') : ''));
-      b.innerHTML = (kl ? `<span class="wyp" style="height:${kl.wys}%;background:${kl.tlo}"></span>` : '')
+      b.innerHTML = (kl ? `<span class="wyp" style="height:100%;background:${kl.tlo}"></span>` : '')
         + `<span class="nr">${esc(etyk)}</span>` + (ev.length ? '<span class="kr"></span>' : '')
         + (g > 0 ? `<span class="gr">${pl(g, 0)} g</span>` : '<span class="gr"></span>') + '<span class="ring"></span>';
       b.onclick = () => { K.wyb = d; rysujKalendarz(); const s = $('kSzczegoly'); if (s.scrollIntoView) s.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
@@ -692,7 +695,7 @@ function rysujKalendarz() {
   const leg = $('kLegenda');
   if (skala && skala.etykiety) {
     const et = etykietyLegendy(skala);
-    leg.innerHTML = et.slice(1).map((t, i) => `<span><i style="background:${DAWKI[Math.min(i, 3)]}"></i>${esc(t)}</span>`).join('')
+    leg.innerHTML = et.slice(1).map((t, i) => `<span><i style="background:${DAWKI[Math.min(i, 4)]}"></i>${esc(t)}</span>`).join('')
       + '<span><i style="background:var(--wyjazd)"></i>wyjazd</span><span><i class="kr2"></i>wydarzenie</span>';
   } else {
     leg.innerHTML = '<span>Kolory dni pojawią się po zsynchronizowaniu danych z komputera.</span>';
@@ -848,7 +851,7 @@ function rysujDni(P, D, s, u, dz) {                                // „Dzień 
     }
     const et = skala && skala.etykiety ? etykietyLegendy(skala) : [];
     h = `<div class="dni14">${kaf.join('')}</div>`
-      + '<div class="leg" style="margin:12px 0 0">' + et.map((t, i) => `<span><i style="background:${i === 0 ? 'var(--brak)' : DAWKI[Math.min(i - 1, 3)]}"></i>${esc(t)}</span>`).join('')
+      + '<div class="leg" style="margin:12px 0 0">' + et.map((t, i) => `<span><i style="background:${i === 0 ? 'var(--brak)' : DAWKI[Math.min(i - 1, 4)]}"></i>${esc(t)}</span>`).join('')
       + '<span><i style="background:transparent;box-shadow:inset 0 0 0 1.5px #B6BED6"></i>poza zakresem</span></div>';
   }
   h += `<div class="wiersze"><div><span>Dni bez alkoholu</span><b>${s.dni_bez} z ${s.dni_okres}</b></div>`
