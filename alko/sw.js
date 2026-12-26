@@ -1,5 +1,5 @@
 // Service worker aplikacji ALKO – tryb offline. Po każdej zmianie index.html podbij WERSJA, żeby telefon pobrał nową wersję.
-const WERSJA = 'alko-v6';
+const WERSJA = 'alko-v7';
 const PLIKI = ['./', './index.html', './logika.js', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './manrope-latin.woff2', './manrope-latin-ext.woff2'];
 
 self.addEventListener('install', e => {
