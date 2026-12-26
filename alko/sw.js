@@ -2,7 +2,7 @@
 // Zasady: komplet plików jednej wersji w jednej pamięci, pobierany z sieci z pominięciem pamięci podręcznej HTTP
 // (GitHub Pages wysyła max-age=600); albo cały komplet, albo nic (stara wersja działa dalej). Nowa wersja czeka na
 // „Odśwież” albo na następne uruchomienie. Zapytania do GitHub API nie są przechwytywane.
-const WERSJA = 'alko-v8';
+const WERSJA = 'alko-v9';
 const NR = WERSJA.split('-v')[1];
 const PLIKI = ['./', './index.html', './wersja.js?w=' + NR, './logika.js?w=' + NR, './manifest.webmanifest', './icon-180.png',
   './icon-192.png', './icon-512.png', './manrope-latin.woff2', './manrope-latin-ext.woff2'];

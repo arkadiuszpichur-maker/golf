@@ -569,7 +569,7 @@ const SYM=['!','+','0','−','−−'];
 const GCOL=['var(--g0)','var(--g1)','var(--g2)','var(--g3)','var(--g4)'];
 const LS='golf-shotlog-v1';
 const $=s=>document.querySelector(s);
-const APP_VER='golf-v41'; // = WERSJA w sw.js – podbijać razem
+const APP_VER='golf-v42'; // = WERSJA w sw.js – podbijać razem
 const HUB=(()=>{try{return window.self!==window.top}catch(e){return true}})();document.documentElement.classList.add(HUB?'hub':'tel');
 /* golf-v30: na telefonie okno się nie przewija. Przewija się tylko #scr, a pasek zakładek leży pod nim jako część układu */
 if(!HUB){const s=document.createElement('div');s.id='scr';document.body.insertBefore(s,document.body.firstChild);
@@ -770,6 +770,13 @@ function normalize(s){
     if(na&&K(na.si)==='7,17,9,3,15,13,1,11,5,14,18,4,10,2,8,16,6,12'){na.si=[7,17,9,1,15,13,3,11,5,14,18,4,10,2,8,16,6,12];na.note='Pary, SI i długości: karta klubu (12.12.2026). CR i slope z portali.';
       const L={'e-nat-bk':[535,186,378,520,175,326,421,383,438,344,157,512,390,479,482,200,367,340],'e-nat-wh':[507,129,360,454,167,286,367,364,387,311,142,490,336,467,461,173,359,326],'e-nat-ye':[495,116,294,414,146,274,352,300,371,300,134,476,305,449,447,138,320,280],'e-nat-rdk':[444,92,280,382,140,264,323,273,340,282,100,468,272,372,434,109,296,249]};
       (na.tees||[]).forEach(t=>{if(L[t.id]){t.lens=L[t.id];t.len=t.lens.reduce((p,q)=>p+q,0)}});seedAdd=true}}
+  if(!s.wro9V42){const c=s.courses.find(x=>x.id==='wroclaw-gc-9');   // golf-v42: małe pole Wrocław: pary, SI i długości z map klubu, CR/slope PZG dla 2 × 9 (dlatego holes:18)
+    if(c){s.wro9V42=1;const Z=[125,122,128,244,96,255,274,102,128],R=[92,98,102,233,84,235,256,82,102],sum=a=>a.reduce((p,q)=>p+q,0);
+      c.n=9;c.pars=[3,3,3,4,3,4,4,3,3];c.si=[7,6,5,3,9,2,1,8,4];c.note='Pary, SI i długości: mapy dołków klubu (07.2026). CR i slope: PZG, Małe Pole 18 (2x9), 2021.';c.tees=c.tees||[];
+      [['e-w9-ye','Żółte','M',58.4,89,Z],['e-w9-rd','Czerwone','M',58.2,86,R],['e-w9-yek','Żółte','K',59.2,102,Z],['e-w9-rdk','Czerwone','K',58.8,99,R]].forEach(([id,name,g,cr,slope,lens])=>{
+        const re=name==='Żółte'?/^(żół|zol|zoł|yel)/i:/^(czerw|red)/i;let t=c.tees.find(x=>re.test((x.name||'').trim())&&(x.g||'M')===g);if(!t){if(g==='K')return;t={id,name};c.tees.push(t)}
+        t.g=g;t.cr=cr;t.slope=slope;t.lens=lens.slice();t.len=sum(lens);t.holes=18});
+      seedAdd=true}}
   if(seedAdd&&s.players&&s.updated)s.updated=Date.now();
   if(!s.puttGroups)s.puttGroups=[{id:'pg1',name:'Krótkie'},{id:'pg2',name:'Średnie'},{id:'pg3',name:'Długie'}];
   if(!s.puttBuckets||s.puttBuckets.some(b=>!('max' in b))){const old=s.puttBuckets||[];const mx=[1,3,5,8,12,15,20,null],dg=['pg1','pg1','pg2','pg2','pg3','pg3','pg3','pg3'];
