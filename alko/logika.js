@@ -110,6 +110,7 @@ function zlozDane(src) {
 // ====== kalendarz (alko.kalendarz_miesiaca) ======
 function stopien(g, progi) {                                              // 0 = bez alkoholu; 1..n wg progów z komputera
   if (!g || g <= 0) return 0;
+  g = Math.round(g * 1e6) / 1e6;             // PC8 (A2): wartość dokładna, usuwany tylko błąd dodawania (jak alko.stopien)
   let s = 1;
   for (const p of progi.slice(1)) if (g > p) s++;
   return s;
