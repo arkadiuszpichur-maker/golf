@@ -539,6 +539,11 @@ html.pelny #hvRoot .hv-modal{overflow-y:auto;padding-top:70px;padding-bottom:20p
 @media (max-width:760px){.kr-p{grid-template-columns:repeat(9,minmax(0,1fr))}.kr-w b{font-size:2.6rem}.kr-h{gap:10px 24px}.ar-p{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -14px 0;padding:0 14px 4px}.ar-p button{flex:0 0 66%;scroll-snap-align:center}.ar-s>div{grid-template-columns:1fr auto}.ar-s .r{grid-column:1/-1;grid-row:2}#app .ok-t td small{display:block}.ok-w .st-r{flex:1 1 100%}#app .ok-t td:first-child,#app .ar-t td:first-child{white-space:normal}#app .ok-t td,#app .ok-t th{padding-left:4px;padding-right:4px}#app .ar-t td,#app .ar-t th{padding:7px 2px;font-size:.8rem;white-space:normal}#app .ar-t th{font-size:.68rem}#app .ar-t td:not(:first-child){white-space:nowrap}#app .ar-t small{font-size:.68rem}}
 .kr-x .rc-big-btn{min-width:0;max-width:100%}.kr-x .rc-leg>span,.kr-x .rc-key{min-width:0;max-width:100%;flex-wrap:wrap;white-space:normal}
 @media (max-width:385px){#app .ar-t td,#app .ar-t th{padding:7px 1px}#app .ar-t td{font-size:.76rem}}
+/* golf-v40 */
+.kr-cz{flex:0 1 auto;max-width:100%}.kr-n b{font-size:1.75rem;margin-left:10px}.kr-n em{font-style:normal;font-size:1.1rem}
+.kr-h+.rcard{margin-top:12px}.kr-pr{margin-top:20px}.kr-pr .kr-d:first-of-type{border-top:0}button.ch{border:0;background:none;padding:0;cursor:pointer}button.ch:hover b{outline:2px solid var(--green);outline-offset:1px}
+html.hub .s3s:has(>.s3on){display:inline-block;background:none;min-height:0;max-width:420px}html.hub .s3on{min-height:42px;padding:6px 16px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px}html.hub .s3on:hover{border-color:var(--green)}html.hub .s3on small{display:none}html.hub .s3on b{font-size:.95rem}html.hub .s3on svg{width:15px;height:15px}
+@media (max-width:760px){.kr-h+.rcard .rc-big-btn{font-size:.9rem;letter-spacing:0}.rcard .rc-key{flex-wrap:wrap;min-width:0;max-width:100%}.kr-cz{flex:1 1 100%}.kr-cz button{flex:1;padding:0 4px;font-size:.86rem}}
 </style>
 </head>
 <body>
@@ -564,7 +569,7 @@ const SYM=['!','+','0','−','−−'];
 const GCOL=['var(--g0)','var(--g1)','var(--g2)','var(--g3)','var(--g4)'];
 const LS='golf-shotlog-v1';
 const $=s=>document.querySelector(s);
-const APP_VER='golf-v39'; // = WERSJA w sw.js – podbijać razem
+const APP_VER='golf-v41'; // = WERSJA w sw.js – podbijać razem
 const HUB=(()=>{try{return window.self!==window.top}catch(e){return true}})();document.documentElement.classList.add(HUB?'hub':'tel');
 /* golf-v30: na telefonie okno się nie przewija. Przewija się tylko #scr, a pasek zakładek leży pod nim jako część układu */
 if(!HUB){const s=document.createElement('div');s.id='scr';document.body.insertBefore(s,document.body.firstChild);
@@ -1542,7 +1547,7 @@ function rcInfo(r){const hs=r.holes.map(h=>({h,s:holeStats(h)})).filter(x=>x.s);
     ss:`<b>Sand save</b>${part('udane',ss.filter(x=>x.s.ss),'pos')}${part('nieudane',ss.filter(x=>!x.s.ss),'neg')}`,
     scr:`<b>Scrambling</b> <small class="muted">(dołki bez GIR)</small>${part('par lub lepiej',sc.filter(x=>x.s.strokes<=x.h.par),'pos')}${part('powyżej par',sc.filter(x=>x.s.strokes>x.h.par),'neg')}`,
     putt:`<b>Putty</b>${part('1 putt',pu(1),'pos')}${part('2 putty',pu(2))}${part('3 i więcej',pu(3),'neg')}${part('bez putta',pu(0))}`}}
-function roundCard(r){
+function roundCard(r,o){const K=!!o,sc=K?(ui.krS==null?HUB:ui.krS):!!ui.sc;o=o||{};
   const t=roundTotals(r),V=P().values,dist=[0,0,0,0,0],bt={};let n=0,bs=0;
   r.holes.forEach(h=>h.shots.forEach(x=>{n++;dist[x.g]++;bs+=V[x.g];const e=bt[x.t]||(bt[x.t]={n:0,sum:0});e.n++;e.sum+=V[x.g]}));
   const d=t.strokes-t.par;const info=rcInfo(r);
@@ -1551,7 +1556,7 @@ function roundCard(r){
   const half=f=>hs.filter(x=>x.s&&f(x.h)).reduce((a,x)=>[a[0]+x.s.strokes,a[1]+x.h.par],[0,0]);
   const out=half(h=>h.no<=9),inn=half(h=>h.no>9);
   const strip=hs.map(({h,s})=>{if(!s)return `<div class="ch"><span>${h.no}</span><b class="hx">–</b><small>PAR ${h.par}</small></div>`;const dd=s.strokes-h.par;
-    return `<div class="ch" title="Dołek ${h.no}, par ${h.par}: ${s.strokes} (${fmtPar(dd)})${h.pen?', kary '+h.pen:''}${s.putts!=null?', putty '+s.putts:''}"><span>${h.no}</span><b class="${holeCls(dd)}">${s.strokes}</b><small>PAR ${h.par}${h.pen?' <i class="cpen">K</i>':''}</small></div>`}).join('');
+    const kl=K&&hvLayoutFor(r.courseId,h.no);return `<${kl?`button data-act="krDo" data-id="${esc(r.id)}" data-no="${h.no}"`:'div'} class="ch" title="Dołek ${h.no}, par ${h.par}: ${s.strokes} (${fmtPar(dd)})${h.pen?', kary '+h.pen:''}${s.putts!=null?', putty '+s.putts:''}${kl?'. Kliknij, żeby zobaczyć na mapie':''}"><span>${h.no}</span><b class="${holeCls(dd)}">${s.strokes}</b><small>PAR ${h.par}${h.pen?' <i class="cpen">K</i>':''}</small></${kl?'button':'div'}>`}).join('');
   const L=Object.entries(bt).map(([k,e])=>({k,...e}));
   const neg=L.filter(x=>x.sum<0).sort((a,b)=>a.sum-b.sum).slice(0,5),pos=L.filter(x=>x.sum>0).sort((a,b)=>b.sum-a.sum).slice(0,3);
   const mx=Math.max(0.5,...L.map(x=>Math.abs(x.sum)));
@@ -1559,7 +1564,7 @@ function roundCard(r){
   const worstH=hs.filter(x=>x.s).map(x=>({no:x.h.no,par:x.h.par,d:x.s.strokes-x.h.par})).sort((a,b)=>b.d-a.d||a.no-b.no).filter(x=>x.d>=2).slice(0,3);
   const ring=(k,a,b,lab)=>`<div class="cring" data-ri="${k}" tabindex="0">${cRing(a,b,lab).replace(/^<div class="cring">|<\/div>$/g,'')}</div>`;
   return `<div class="rcard">
-  <div class="rc-head"><div class="rc-course">${esc(r.course||'Bez nazwy')}</div><div class="rc-date">${esc(r.date)}${r.tee&&r.tee.name?' · tee '+esc(r.tee.name):''}${t.played<r.holes.length?` · ${t.played}/${r.holes.length} doł.`:''}</div></div>
+  ${K?'':`<div class="rc-head"><div class="rc-course">${esc(r.course||'Bez nazwy')}</div><div class="rc-date">${esc(r.date)}${r.tee&&r.tee.name?' · tee '+esc(r.tee.name):''}${t.played<r.holes.length?` · ${t.played}/${r.holes.length} doł.`:''}</div></div>`}
   <div class="rc-top">
     <div class="rc-score">
       <div class="rc-big"><span>${t.played?t.strokes:'–'}</span><em class="${d<0?'pos':d>0?'neg':''}">${t.played?fmtPar(d):''}</em></div>
@@ -1572,11 +1577,11 @@ function roundCard(r){
   </div>
   <div class="rc-sec"><div class="rc-h">Dołek po dołku</div>
     <div class="rc-strip" style="grid-template-columns:repeat(${r.holes.length},minmax(0,1fr))">${strip}</div>
-    <div class="rc-leg">${out[1]?`<span>Pierwsza 9: <b>${out[0]}</b> (${fmtPar(out[0]-out[1])})</span>`:''}${inn[1]?`<span>Druga 9: <b>${inn[0]}</b> (${fmtPar(inn[0]-inn[1])})</span>`:''}${worstH.length?`<span class="rc-worst">Najgorsze dołki: ${worstH.map(x=>`<b>#${x.no}</b> PAR ${x.par} <b class="neg">(${fmtPar(x.d)})</b>`).join(', ')}</span>`:''}
+    <div class="rc-leg">${out[1]?`<span>Pierwsza 9: <b>${out[0]}</b> (${fmtPar(out[0]-out[1])})</span>`:''}${inn[1]?`<span>Druga 9: <b>${inn[0]}</b> (${fmtPar(inn[0]-inn[1])})</span>`:''}${worstH.length&&!K?`<span class="rc-worst">Najgorsze dołki: ${worstH.map(x=>`<b>#${x.no}</b> PAR ${x.par} <b class="neg">(${fmtPar(x.d)})</b>`).join(', ')}</span>`:''}
       <span class="rc-key"><i class="hb"></i>birdie+ <i class="hp"></i>par <i class="h1"></i>bogey <i class="h2"></i>double <i class="h3"></i>triple+</span></div>
   </div>
-  <div class="rc-scbtn"><button class="btn rc-big-btn" data-act="toggleSC" aria-expanded="${!!ui.sc}">Szczegółowa karta wyników ${ui.sc?'▲':'▼'}</button></div>
-  ${ui.sc?`<div class="rc-sc" id="rcSC">${scTable(r)}</div>`:''}
+  <div class="rc-scbtn"><button class="btn rc-big-btn" data-act="${K?'krS':'toggleSC'}" aria-expanded="${sc}">Szczegółowa karta wyników ${sc?'▲':'▼'}</button></div>
+  ${sc?`<div class="rc-sc" id="rcSC">${scTable(r)}</div>`:''}${o.srodek||''}
   ${n?`<div class="rc-sec"><div class="rc-h">Bilans ocen</div>
     <div class="rc-bil"><b class="${bs>0?'pos':bs<0?'neg':''}">${fmt(bs,1)}</b> <span>· ocenionych uderzeń ${n}</span></div>
     <div class="rc-cols">
@@ -1981,15 +1986,18 @@ function act(e){
     case 'stWiecej':{const a=ui[el.dataset.w];if(a)a.n=1;render();break;}
     case 'stShot':stIdz(el);break;
     case 'stWid':if(ui.sts)ui.sts.v=el.dataset.k;render();break;
-    case 'krNo':{const r=krRunda(),no=+el.dataset.no;if(!r)break;ui.krNo=no;ui.krC=false;ui.krI=null;ui.krW='dolek';
-      if(HUB&&hvLayoutFor(r.courseId,no)&&!(HV.st&&HV.st.dirty)&&!(HV.st&&HV.st.rid===r.id&&HV.st.no===no))HV.st=hvBuild({mode:'runda',rid:r.id,no,courseId:r.courseId,ro:false});
-      render();if(el.classList.contains('kr-d')){const m=document.getElementById('s3slot');if(m)m.scrollIntoView({block:'center',behavior:'smooth'})}break}
+    case 'krNo':{const r=krRunda(),no=+el.dataset.no;if(!r)break;ui.krNo=no;ui.krC=false;ui.krI=null;ui.krW='dolek';render();break}
     case 'krW':ui.krW=el.dataset.k;ui.krC=false;ui.krI=null;render();break;
-    case 'krC':{const r=krRunda();if(!r)break;ui.krC=!ui.krC;ui.krW='dolek';ui.krI=null;if(ui.krC){const h=r.holes.find(h=>holeStats(h)&&krSv(r,h.no));if(h)ui.krNo=h.no;if(!HUB)ui.s3on=true}render();break}
-    case 'krX':ui.krX=!ui.krX;e.preventDefault();render();break;
+    case 'krC':{const r=krRunda();if(!r)break;ui.krC=!ui.krC;ui.krW='dolek';ui.krI=null;if(ui.krC){const h=r.holes.find(h=>holeStats(h)&&krSv(r,h.no));if(h)ui.krNo=h.no}render();break}
+    case 'krT':ui.krT=el.dataset.k;ui.krC=false;ui.cardPick=false;ui.stc=null;render();break;
+    case 'krS':ui.krS=el.getAttribute('aria-expanded')!=='true';render();break;
+    case 'krDo':{const r=S.rounds[el.dataset.id],no=+el.dataset.no;if(!r)break;ui.krNo=no;
+      if(!HUB){const s=document.getElementById('scr');ui.stY=s?s.scrollTop:0;ui.rmapZ='analysis';ui.view='rmap';ui.rmapPo=0;ui.rmap=r.id;ui.rmapNo=no;HV.st=null;render();goTop();break}
+      if(HV.st&&HV.st.dirty&&HV.st.rid===r.id&&HV.st.no!==no)toast('Najpierw potwierdź piłki na dołku '+HV.st.no);else if(!(HV.st&&HV.st.rid===r.id&&HV.st.no===no))HV.st=hvBuild({mode:'runda',rid:r.id,no,courseId:r.courseId,ro:false});
+      ui.krT='pilki';render();document.getElementById('app').scrollIntoView({block:'start'});break}
     case 'krMapa':{const s=document.getElementById('scr');ui.stY=s?s.scrollTop:0;ui.rmapZ='analysis';ui.view='rmap';ui.rmapPo=0;ui.rmap=el.dataset.id;ui.rmapNo=ui.krNo||0;HV.st=null;render();goTop();break}
-    case 'krOtw':ui.card=false;ui.view='analysis';ui.anT='ru';ui.anrK=el.dataset.id;ui.stc=null;render();goTop();break;
-    case 'anrK':ui.anrK=el.dataset.id;ui.stc=null;ui.krX=false;ui.krW='dolek';ui.krC=false;HV.st=null;render();goTop();{const a=document.getElementById('app');if(HUB&&a)a.scrollIntoView({block:'start'})}break;
+    case 'krOtw':ui.card=false;ui.view='analysis';ui.anT='ru';ui.anrK=el.dataset.id;ui.krT='wynik';ui.stc=null;render();goTop();break;
+    case 'anrK':ui.anrK=el.dataset.id;ui.stc=null;ui.krT='wynik';ui.krW='dolek';ui.krC=false;HV.st=null;render();goTop();{const a=document.getElementById('app');if(HUB&&a)a.scrollIntoView({block:'start'})}break;
     case 'anrBack':if(HV.st&&HV.st.dirty&&!ask(el,'anrb','Pozycje na tym dołku nie są zapisane. Wyjść bez zapisu?',{ok:'Wyjdź bez zapisu',danger:true,onOk:()=>{HV.st=null;ui.anrK=null;render();goTop()}}))break;HV.st=null;ui.anrK=null;render();goTop();break;
     case 'arZ':ui.arZ=el.dataset.k;render();break;
     case 'stara':ui.stara=1;if(HUB)ui.view='analysis';else ui.anT='stare';render();goTop();break;
@@ -2106,7 +2114,7 @@ function act(e){
     case 'review':ui.review=ui.review===el.dataset.id?null:el.dataset.id;render();break;
     case 'toggleSC':ui.sc=!ui.sc;render();if(ui.sc){const e=document.getElementById('rcSC');if(e)e.scrollIntoView({block:'nearest',behavior:'smooth'})}break;
     case 'cardPick':ui.cardPick=!ui.cardPick;render();break;
-    case 'cardSel':{const id=el.dataset.id;ui.cardRid=id;ui.stc=null;ui.cardPick=false;ui.cardType=null;ui.sc=false;render();goTop();
+    case 'cardSel':{const id=el.dataset.id;ui.cardRid=id;ui.stc=null;ui.cardPick=false;ui.krC=false;ui.cardType=null;ui.sc=false;render();goTop();
       if(HUB)try{window.parent.postMessage({isStreamlitMessage:true,type:'streamlit:setComponentValue',value:id,dataType:'json'},'*')}catch(e){}break;}
     case 'cardAll':if(HUB)try{window.parent.postMessage({isStreamlitMessage:true,type:'streamlit:setComponentValue',value:'lista:'+Date.now(),dataType:'json'},'*')}catch(e){}break;
     case 'thAll':ui.thAll=ui.thAll===el.dataset.k?null:el.dataset.k;render();break;
@@ -2390,9 +2398,9 @@ function hvSend(st,zm){if(!HUB)return hvSendPhone(st,zm);const dane=hvDane(st);c
   /* golf-v16: zmiana odległości dopiero po zapisie w HUB (HUB przeładowuje ramkę); przy odrzuceniu dane w ramce zostają bez zmian */
   const val={akcja:'pozycje',runda:st.rid,dolek:st.no,dane,ts:Date.now()};if(dyst.length)val.dystanse=dyst;
   try{window.parent.postMessage({isStreamlitMessage:true,type:'streamlit:setComponentValue',value:val,dataType:'json'},'*')}catch(e){}
-  st.dirty=false;const pr=hvProgress(st);if(zm.length)toast('Wysłano do HUB zmianę odległości: '+zm.length);krPoZapisie(st);
+  st.dirty=false;const pr=hvProgress(st);if(zm.length)toast('Wysłano do HUB zmianę odległości: '+zm.length);if(krNaKarcie())ui.krNo=st.no;
   const hb=document.querySelector(`.hv-hb[data-hvno="${st.no}"]`);if(hb)hb.classList.add('ok');
-  if(pr.n>=pr.all){hvBar();toast('Rozstawienie całej rundy potwierdzone ('+pr.all+'/'+pr.all+')')}
+  if(pr.n>=pr.all){hvBar();toast('Rozstawienie całej rundy potwierdzone ('+pr.all+'/'+pr.all+'). Teraz możesz ją zatwierdzić')}
   else{toast('Dołek '+st.no+' zapisany – teraz dołek '+pr.next+' ('+pr.n+'/'+pr.all+')');const nb=document.querySelector(`.hv-hb[data-hvno="${pr.next}"]`);if(nb)setTimeout(()=>nb.click(),250);else hvBar()}}
 
 /* ---------- rysowanie ---------- */
@@ -2764,7 +2772,7 @@ function hvHolesRound(r,no){if(!HUB){const sv=hvSaved(r.id);return `<div class="
 /* karta rundy: sekcja widoku dołka (dane w window.__GOLF__) */
 function renderHoleView(r){if(!hvHasLayouts(r))return '';
   let no=(HV.st&&HV.st.rid===r.id&&HV.st.mode==='runda')?HV.st.no:null;
-  if(!no){const h=r.holes.find(h=>holeStats(h)&&hvLayoutFor(r.courseId,h.no));no=h?h.no:null}
+  if(!no){const sv=hvSaved(r.id),f=h=>holeStats(h)&&hvLayoutFor(r.courseId,h.no),h=(HUB&&sv.size&&r.holes.find(h=>f(h)&&!sv.has(h.no)))||r.holes.find(f);no=h?h.no:null}
   if(!no)return '';
   if(!HV.st||HV.st.rid!==r.id||HV.st.no!==no||HV.st.mode!=='runda')HV.st=hvBuild({mode:'runda',rid:r.id,no,courseId:r.courseId,ro:(!HUB&&hvLocked(r))||ui.view==='holemap'});
   return HUB?`<h3>Widok dołka</h3>${hvZatwHtml(r)}<div id="hvRoot">${hvShell(HV.st,hvHolesRound(r,no))}</div>`:`<div id="hvRoot" class="tm${HV.st.ro?' ro':''}">${hvShell(HV.st,hvHolesRound(r,no))}</div><div style="margin-top:12px">${hvZatwHtml(r)}</div>`}
@@ -2970,7 +2978,7 @@ function renderStats(){const all=stRundy();if(!all.length)return '<h2>Statystyka
 /* uderzenie → dołek na mapie */
 function stIdz(el){const id=el.dataset.id,no=+el.dataset.no,i=+el.dataset.i,r=S.rounds[id];if(!r||!hvLayoutFor(r.courseId,no))return;
   HV.st=hvBuild({mode:'runda',rid:id,no,courseId:r.courseId,ro:!HUB&&hvLocked(r)});if(!HUB)HV.view='widok';HV.st.sel=i;
-  if(HUB&&el.dataset.w==='stc'&&krNaKarcie()){render();const e=document.getElementById('hvRoot');if(e)e.scrollIntoView({block:'center',behavior:'smooth'});return}
+  if(HUB&&el.dataset.w==='stc'&&krNaKarcie()){ui.krT='pilki';render();document.getElementById('app').scrollIntoView({block:'start'});return}
   if(HUB){if(ui.view!=='stdolek')ui.stW=ui.view;ui.view='stdolek';ui.stD=id;render();const a=document.getElementById('app');if(a)a.scrollIntoView({block:'start'});return}
   const s=document.getElementById('scr');ui.stY=s?s.scrollTop:0;ui.view0=ui.view;ui.view='rmap';ui.rmap=id;ui.rmapNo=0;ui.rmapPo=0;ui.rmapZ=ui.view0==='analysis'?'analysis':'stats';render();goTop()}
 function stWroc(){if(!ui.rmapZ)return false;ui.view=ui.rmapZ;ui.rmapZ=null;render();const s=document.getElementById('scr');if(s)s.scrollTop=ui.stY||0;return true}
@@ -3032,7 +3040,7 @@ function s3Slot(e){const m=document.getElementById('s3slot');if(m&&e.parentNode!
 function s3Po(){const m=document.getElementById('s3slot');if(!m){if(S3.lot)S3.lot.stop();anrFoto();return}
   if(S3.lot){s3Slot(S3.el);const c=S3.cfg;if(!c)return;if(S3.key!==c.key){S3.key=c.key;S3.lot.pokaz(c.o)}else S3.lot.ruszaj();return}
   if(S3.blad){m.innerHTML=`<div class="s3x"><p>${S3.blad}</p><button class="btn" data-act="s3On">Spróbuj ponownie</button></div>`;return}
-  if(HUB||ui.s3on){m.innerHTML='<div class="s3x"><p>Wczytuję scenę 3D…</p></div>';s3Start();return}
+  if(ui.s3on||krNaKarcie()&&ui.krT==='lot'){m.innerHTML='<div class="s3x"><p>Wczytuję scenę 3D…</p></div>';s3Start();return}
   m.innerHTML='<button class="s3on" data-act="s3On"><svg width="22" height="22" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="currentColor"></path></svg><span><b>Pokaż lot 3D</b><small>te uderzenia na prawdziwym dołku</small></span></button>'}
 const s3Ustaw=(o,po)=>{S3.cfg={o,key:JSON.stringify([o.v,o.zr,o.k,o.tyt,o.ident,(o.zr||[]).map(s3znak)])};S3.po=po||null};
 
@@ -3062,11 +3070,11 @@ function renderAnu(){const all=stRundy();if(!all.length)return '<h2>Analiza uder
   const kj=P().clubs.filter(c=>!c.putter).map(c=>{const a=US.filter(s=>s.c===c.id&&s.full),g=a.filter(s=>s.g<3);return a.length?{c,n:g.length,v:g.length?Math.round(anMed(g.map(s=>Math.round(s.L)))):null,a:Math.round(anMed(a.map(s=>Math.round(s.L)))),an:a.length}:null}).filter(Boolean),KI=kj.some(k=>k.c.id===ui.anKi)?ui.anKi:null,driv=KI&&(clubById(KI)||{}).kind==='driver';
   const v=KI?(driv?'tee':'atak'):t.v,naz=(KI?(driv?'Z tee':'Atak na green')+', '+clubShort(KI):t.t)+', '+(vs.length===all.length?'wszystkie rundy':vs.length<4?vs.map(x=>stKrotka(x.course)).join(', '):vs.length+' '+plN(vs.length,'runda','rundy','rund'));
   s3Ustaw({v,zr:ids,k:KI||t.k||'',fs:s=>fs0(s)&&(KI||!t.fs||t.fs(s)),tyt:naz,ident:'an'+t.id+(KI||'')+(ui.stZ||'')},anLista);
+  const kijeT=kj.length?`<section class="st-k"><h3>Ile lecą kije</h3><div class="scroll an-ks"><table class="st-t an-k"><thead><tr><th>Kij</th><th>Udane</th><th>Wszystkie</th><th>Ustawienia</th><th>Różnica</th></tr></thead><tbody>${kj.map(k=>`<tr class="${KI===k.c.id?'on':''}"><td><button class="st-kij" data-act="anKi" data-k="${esc(k.c.id)}" aria-pressed="${KI===k.c.id}">${esc(k.c.short)}</button></td><td>${k.v==null?'<span class="ze">brak</span>':(k.n>=5?`<b>${k.v} m</b>`:k.v+' m')} <small>(${k.n})</small></td><td>${k.a} m <small>(${k.an})</small></td><td>${k.c.m>0?k.c.m+' m':'–'}</td><td>${k.n>=5&&k.c.m>0?`<b class="${k.v-k.c.m<-5?'neg':''}">${k.v>k.c.m?'+':''}${stLiczba(k.v-k.c.m,0)} m</b>`:'<small>mało danych</small>'}</td></tr>`).join('')}</tbody></table></div><p class="muted small" style="margin:8px 0 0">Mediana długości z mapy, tylko dołki z ustawionymi piłkami; w nawiasie liczba uderzeń. Udane: ocena 0 lub lepsza. Kliknij kij, żeby zobaczyć jego uderzenia w scenie.</p></section>`:'';
   return `<h2>Analiza uderzeń</h2>${stPasek(all)}<div class="st-r an-t" role="group" aria-label="Rodzaj uderzenia">${T.map(x=>`<button class="chip" data-act="anTe" data-k="${x.id}" aria-pressed="${x.id===t.id&&!KI}">${x.t} <b class="${kl(x.b)}">${stZn(x.b)}</b></button>`).join('')}</div>
   <div class="an-g"><div class="an-l"><section class="st-k"><h3>Gdzie tracę: ${stZn(q.ov/(wr?q.n:1))}${nr}</h3>${AN_KO.map(([k,n])=>[n,q[k]]).sort((a,b)=>b[1]-a[1]).map(([n,w])=>`<div class="an-s"><span>${n}</span><b>${stZn(w/(wr?q.n:1))}</b><span class="an-b"><i style="width:${Math.max(0,w/mx*100)}%"></i></span></div>`).join('')}<p class="muted small" style="margin:10px 0 0">${q.H.length} ${plN(q.H.length,'dołek','dołki','dołków')}, ${q.D.S.length} ${plU(q.D.S.length)}, ${q.p} ${plN(q.p,'kara','kary','kar')}. Suma daje wynik ponad par.</p></section>
-   <section class="st-k an-c"><h3>Co ćwiczyć</h3>${T.map((x,i)=>`<button class="an-w" data-act="anTe" data-k="${x.id}" aria-pressed="${x.id===t.id&&!KI}"><span class="nr">${i+1}</span><b>${x.t}</b><b class="${kl(x.b)}">${stZn(x.b)}</b>${anPas(x.a)}<small>${x.a.length} ${x.put?plN(x.a.length,'putt','putty','puttów')+', śr. '+stLiczba(x.d.v)+' putta':plU(x.a.length)+', śr. '+stLiczba(x.d.v)+' do dołka'} (${x.d.n} doł.)</small></button>`).join('')}<p class="muted small" style="margin:8px 0 0">Liczba po prawej: suma Twoich ocen${nr}. Kliknięcie zmienia scenę.</p></section></div>
-  <div class="an-r"><div class="s3s" id="s3slot"></div><section class="st-k"><div class="st-h2"><h3>${KI?esc(clubShort(KI))+', '+(driv?'z tee':'atak na green'):t.t}</h3><span class="muted small" id="anWsc" data-n="${KI?US.filter(s=>s.c===KI&&s.vw===v).length:t.a.length}"></span></div>${KI?'':`${t.fk?`<p>${t.fk}</p>`:''}${t.cw?`<p><b>Ćwicz:</b> ${t.cw}</p>`:''}<h4>${t.dh}</h4><div class="an-d">${t.de.filter(d=>d[1]).map(d=>`<span>${d[0]}</span><span class="v"><i style="width:${d[1]/dm*46}%"></i><b>${d[1]}</b><small>${d[2]||'z '+t.a.length}</small></span>`).join('')}</div>`}<div class="an-u" id="anUd"></div><p class="muted small" style="margin:8px 0 0">Pełne kółko: miejsce ustawione przez Ciebie na mapie. Puste: miejsce umowne z zapisu.</p></section></div></div>
-  ${kj.length?`<section class="st-k"><h3>Ile lecą kije</h3><div class="scroll an-ks"><table class="st-t an-k"><thead><tr><th>Kij</th><th>Udane</th><th>Wszystkie</th><th>Ustawienia</th><th>Różnica</th></tr></thead><tbody>${kj.map(k=>`<tr class="${KI===k.c.id?'on':''}"><td><button class="st-kij" data-act="anKi" data-k="${esc(k.c.id)}" aria-pressed="${KI===k.c.id}">${esc(k.c.short)}</button></td><td>${k.v==null?'<span class="ze">brak</span>':(k.n>=5?`<b>${k.v} m</b>`:k.v+' m')} <small>(${k.n})</small></td><td>${k.a} m <small>(${k.an})</small></td><td>${k.c.m>0?k.c.m+' m':'–'}</td><td>${k.n>=5&&k.c.m>0?`<b class="${k.v-k.c.m<-5?'neg':''}">${k.v>k.c.m?'+':''}${stLiczba(k.v-k.c.m,0)} m</b>`:'<small>mało danych</small>'}</td></tr>`).join('')}</tbody></table></div><p class="muted small" style="margin:8px 0 0">Mediana długości z mapy, tylko dołki z ustawionymi piłkami; w nawiasie liczba uderzeń. Udane: ocena 0 lub lepsza. Kliknij kij, żeby zobaczyć jego uderzenia w scenie.</p></section>`:''}`}
+   <section class="st-k an-c"><h3>Co ćwiczyć</h3>${T.map((x,i)=>`<button class="an-w" data-act="anTe" data-k="${x.id}" aria-pressed="${x.id===t.id&&!KI}"><span class="nr">${i+1}</span><b>${x.t}</b><b class="${kl(x.b)}">${stZn(x.b)}</b>${anPas(x.a)}<small>${x.a.length} ${x.put?plN(x.a.length,'putt','putty','puttów')+', śr. '+stLiczba(x.d.v)+' putta':plU(x.a.length)+', śr. '+stLiczba(x.d.v)+' do dołka'} (${x.d.n} doł.)</small></button>`).join('')}<p class="muted small" style="margin:8px 0 0">Liczba po prawej: suma Twoich ocen${nr}. Kliknięcie pokazuje szczegóły.</p></section></div>
+  <div class="an-r"><div class="s3s" id="s3slot"></div><section class="st-k"><div class="st-h2"><h3>${KI?esc(clubShort(KI))+', '+(driv?'z tee':'atak na green'):t.t}</h3><span class="muted small" id="anWsc" data-n="${KI?US.filter(s=>s.c===KI&&s.vw===v).length:t.a.length}"></span></div>${KI?'':`${t.fk?`<p>${t.fk}</p>`:''}${t.cw?`<p><b>Ćwicz:</b> ${t.cw}</p>`:''}<h4>${t.dh}</h4><div class="an-d">${t.de.filter(d=>d[1]).map(d=>`<span>${d[0]}</span><span class="v"><i style="width:${d[1]/dm*46}%"></i><b>${d[1]}</b><small>${d[2]||'z '+t.a.length}</small></span>`).join('')}</div>`}<div class="an-u" id="anUd"></div><p class="muted small" style="margin:8px 0 0">Pełne kółko: miejsce ustawione przez Ciebie na mapie. Puste: miejsce umowne z zapisu.</p></section>${HUB?kijeT:''}</div></div>${HUB?'':kijeT}`}
 /* telefon: zakładka Analiza ma trzy części */
 const anGora=()=>HUB?(ui.stara?'<div class="st-b"><button class="btn" data-act="staraBack">← Wróć do analizy rund</button></div>':''):`<div class="st-sg an-sg">${[['ud','Uderzenia'],['ru','Rundy'],['ok','Okresy']].map(x=>`<button data-act="anT" data-k="${x[0]}" aria-pressed="${(ui.anT||'ud')===x[0]||x[0]==='ru'&&ui.anT==='stare'}">${x[1]}</button>`).join('')}</div>`;
 /* scena w STATYSTYCE: uderzenia wybranego kija, rodzaju albo oceny */
@@ -3089,31 +3097,41 @@ function krScena(r){const w=ui.krW||'dolek',n=', '+stKrotka(r.course)+' '+stData
 /* przelot całej rundy: po dołku od razu następny, bez przebudowy strony */
 function krDalej(){const r=S.rounds[ui.krR];if(!ui.krC||!r||!document.getElementById('krPas'))return;const n=r.holes.find(h=>h.no>ui.krNo&&holeStats(h)&&krSv(r,h.no));if(!n){ui.krC=false;render();return}
   ui.krNo=n.no;ui.krI=null;document.querySelectorAll('#krPas [data-no]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.no===n.no));krScena(r);S3.key=S3.cfg.key;S3.lot.pokaz(S3.cfg.o)}
-function krGora(r,tyt,btn){const t=roundTotals(r),q=anLicz([r]),all=anLicz(stRundy()),d=t.strokes-t.par,n=q.D.S.length;if(q.H.length)krWybor(r,q);const w=ui.krW||'dolek',ma=q.H.some(x=>krSv(r,x.h.no)),mapa=q.H.some(x=>krMa(r,x.h.no));if(q.H.length)krScena(r);
-  const kp=[['Fairway',t.firH?t.fir+' z '+t.firH:'–'],['Green w regulacji',t.girH?t.gir+' z '+t.girH:'–'],['Putty',t.puttH?t.putts:'–'],['Up &amp; down',t.udH?t.ud+' z '+t.udH:'–'],['Kary',t.pen]],hc=[t.pts!=null?['Stableford netto',t.pts]:null,t.net!=null?['wynik netto',t.net]:null,t.ch!=null?['handicap gry',t.ch+(t.approx?'≈':'')]:null,t.diff!=null?['wynik do HCP',fmt0(t.diff)]:null].filter(Boolean);
-  const mx=Math.max(1,...AN_KO.map(([k])=>Math.max(q[k],all.n?all[k]/all.n*q.n:0))),dr=q.H.slice().sort((a,b)=>b.ov-a.ov||b.c-a.c).filter(x=>x.ov>1).slice(0,4);
-  return `<section class="st-k kr-h">${tyt||btn?`<div class="kr-r"><h3>${tyt}</h3><div class="rc-pickbtns">${btn}</div></div>`:''}<div class="kr-t"><div class="kr-n">${esc(stKrotka(r.course))}, ${stData(r.date)}</div><div class="muted small">${esc(r.course||'')}${r.tee&&r.tee.name?', tee '+esc(r.tee.name):''}, ${t.played} ${plN(t.played,'dołek','dołki','dołków')}${n?', '+n+' '+plU(n):''}</div></div>
-   <div class="kr-w"><b>${t.played?t.strokes:'–'}</b><em class="${d<0?'pos':d>0?'neg':''}">${t.played?fmtPar(d):''}</em></div><div class="st-n">${kp.map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div>
-   ${hc.length?`<div class="kr-c muted small">${hc.map(x=>x[0]+' <b>'+x[1]+'</b>').join(' · ')}</div>`:''}</section>${ui.cardPick&&btn?krLista(r):''}
-  ${q.H.length&&mapa?`<div class="st-r kr-z" role="group" aria-label="Co pokazuje scena">${[['dolek','Dołek po dołku'],['krC'],['tee','Driver'],['atak','Ataki na green'],['chip','Chipy']].map(x=>x[0]==='krC'?(ma?`<button class="chip" data-act="krC" aria-pressed="${!!ui.krC}">Przelot całej rundy</button>`:''):`<button class="chip" data-act="krW" data-k="${x[0]}" aria-pressed="${w===x[0]&&!ui.krC}" ${!ma&&(x[0]==='atak'||x[0]==='chip')?'disabled':''}>${x[1]}</button>`).join('')}</div><div class="s3s kr-s" id="s3slot"></div>`:''}
-  ${q.H.length?`<div class="kr-p" id="krPas" role="group" aria-label="Dołki">${r.holes.map(h=>{const x=q.H.find(y=>y.h.no===h.no),s=x?null:holeStats(h),ov=x?x.ov:s?s.strokes-h.par:null;return `<button class="${ov==null?'kx':krKl(ov)}" data-act="krNo" data-no="${h.no}" aria-pressed="${w==='dolek'&&h.no===ui.krNo}" ${x&&hvLayoutFor(r.courseId,h.no)?'':'disabled'} aria-label="Dołek ${h.no}, par ${h.par}${ov==null?'':', wynik '+(ov+h.par)}"><small>${h.no}</small><b>${ov==null?'–':ov+h.par}</b><small>par ${h.par}</small></button>`}).join('')}</div>
-  <div class="kr-2"><section class="st-k"><h3>Co zadecydowało o wyniku</h3>${AN_KO.map(([k,nz])=>[k,nz,q[k]]).sort((a,b)=>b[2]-a[2]).map(([k,nz,v])=>`<div class="an-s"><span>${nz}</span><b>${v>0?'+':''}${stLiczba(v,0)}</b><span class="an-b"><i style="width:${Math.max(0,v/mx*100)}%"></i>${all.n>1.01?`<u style="left:${Math.min(99.5,Math.max(0,all[k]/all.n*q.n/mx*100))}%"></u>`:''}</span></div>`).join('')}${all.n>1.01?`<p class="muted small" style="margin:10px 0 0">Kreska: Twoja średnia z ${stRundy().length} rund.</p>`:''}</section>
-   <section class="st-k"><h3>Najdroższe dołki</h3>${dr.map(x=>`<button class="kr-d" data-act="krNo" data-no="${x.h.no}" ${hvLayoutFor(r.courseId,x.h.no)?'':'disabled'}><b>Dołek ${x.h.no}</b><span class="muted">par ${x.h.par}, wynik ${x.ov+x.h.par}</span><b class="neg">+${x.ov}</b><small>${krPowod(x)}</small></button>`).join('')||'<p class="muted small">Żaden dołek nie kosztował więcej niż jedno uderzenie ponad par.</p>'}${dr.length?'<p class="muted small" style="margin:8px 0 0">Kliknij dołek, żeby go zobaczyć.</p>':''}</section></div>`:''}`}
-/* po zapisaniu piłek w HUB scena od razu pokazuje ten dołek */
-function krPoZapisie(st){const r=S.rounds[st.rid];if(!krNaKarcie()||!r||ui.krR!==r.id||!document.getElementById('krPas'))return;ui.krNo=st.no;ui.krW='dolek';ui.krC=false;ui.krI=null;
-  document.querySelectorAll('#krPas [data-no]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.no===st.no));document.querySelectorAll('.kr-z .chip').forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed',b.dataset.k==='dolek')});krScena(r);s3Po()}
+/* golf-v40: KARTA RUNDY w częściach: wynik na początku, mapa z piłkami, uderzenia i putty, lot 3D tylko na życzenie */
+const krCzesci=(r,q,D)=>[['wynik','Wynik'],hvHasLayouts(r)||D.S.length?['pilki',HUB?'Dołki i piłki':'Mapa']:null,D.S.length?['ud',HUB?'Uderzenia i putty':'Uderzenia']:null,q.H.some(x=>krMa(r,x.h.no))?['lot','Lot 3D']:null].filter(Boolean);
+function krPrzyczyny(r,q){const all=anLicz(stRundy()),mx=Math.max(1,...AN_KO.map(([k])=>Math.max(q[k],all.n?all[k]/all.n*q.n:0))),dr=q.H.slice().sort((a,b)=>b.ov-a.ov||b.c-a.c).filter(x=>x.ov>1).slice(0,4);
+  return `<div class="rc-cols kr-pr"><div><div class="rc-h">Co zadecydowało o wyniku</div>${AN_KO.map(([k,nz])=>[k,nz,q[k]]).sort((a,b)=>b[2]-a[2]).map(([k,nz,v])=>`<div class="an-s"><span>${nz}</span><b>${v>0?'+':''}${stLiczba(v,0)}</b><span class="an-b"><i style="width:${Math.max(0,v/mx*100)}%"></i>${all.n>1.01?`<u style="left:${Math.min(99.5,Math.max(0,all[k]/all.n*q.n/mx*100))}%"></u>`:''}</span></div>`).join('')}${all.n>1.01?`<p class="muted small" style="margin:10px 0 0">Kreska: Twoja średnia z ${stRundy().length} rund.</p>`:''}</div>
+   <div><div class="rc-h">Najdroższe dołki</div>${dr.map(x=>`<button class="kr-d" data-act="krDo" data-id="${esc(r.id)}" data-no="${x.h.no}" ${hvLayoutFor(r.courseId,x.h.no)?'':'disabled'}><b>Dołek ${x.h.no}</b><span class="muted">par ${x.h.par}, wynik ${x.ov+x.h.par}</span><b class="neg">+${x.ov}</b><small>${krPowod(x)}</small></button>`).join('')||'<p class="muted small">Żaden dołek nie kosztował więcej niż jedno uderzenie ponad par.</p>'}</div></div>`}
+function krLot(r,q){const w=ui.krW||'dolek',ma=q.H.some(x=>krSv(r,x.h.no));krScena(r);
+  return `<div class="st-r kr-z" role="group" aria-label="Co pokazuje scena">${[['dolek','Dołek po dołku'],['krC'],['tee','Driver'],['atak','Ataki na green'],['chip','Chipy']].map(x=>x[0]==='krC'?(ma?`<button class="chip" data-act="krC" aria-pressed="${!!ui.krC}">Przelot całej rundy</button>`:''):`<button class="chip" data-act="krW" data-k="${x[0]}" aria-pressed="${w===x[0]&&!ui.krC}" ${!ma&&(x[0]==='atak'||x[0]==='chip')?'disabled':''}>${x[1]}</button>`).join('')}</div><div class="s3s kr-s" id="s3slot"></div>
+  <div class="kr-p" id="krPas" role="group" aria-label="Dołki">${r.holes.map(h=>{const x=q.H.find(y=>y.h.no===h.no),s=x?null:holeStats(h),ov=x?x.ov:s?s.strokes-h.par:null;return `<button class="${ov==null?'kx':krKl(ov)}" data-act="krNo" data-no="${h.no}" aria-pressed="${w==='dolek'&&h.no===ui.krNo}" ${x&&hvLayoutFor(r.courseId,h.no)?'':'disabled'} aria-label="Dołek ${h.no}, par ${h.par}${ov==null?'':', wynik '+(ov+h.par)}"><small>${h.no}</small><b>${ov==null?'–':ov+h.par}</b><small>par ${h.par}</small></button>`}).join('')}</div>`}
 const krLista=r=>`<div class="rc-picklist">${myRounds().map(x=>{const t=roundTotals(x);return `<button class="chip" data-act="cardSel" data-id="${x.id}" aria-pressed="${x.id===r.id}">${stData(x.date)} · ${esc(stKrotka(x.course))} · <b>${t.played?t.strokes:'–'}</b>${t.played<x.holes.length?` <small>(${t.played}/${x.holes.length})</small>`:''}</button>`}).join('')}</div>`;
 const krSek=h=>h?`<section class="hcard">${h}</section>`:'';
-/* karta rundy: w HUB z mapą 2D do ustawiania piłek, na telefonie z przejściem do mapy rundy */
-function krKarta(r,tyt,btn){const D=stDane([r]);let sts='';if(D.S.length){const h=stKarta(r),i=h.indexOf('<h3>',5);sts=HUB?krSek(h.slice(0,i))+krSek(h.slice(i)):h.split(/(?=<h3>)/).map(x=>`<section class="st-k">${x}</section>`).join('')}
-  const map=HUB?krSek(renderHoleView(r)||'<h3>Dołek po dołku, uderzenia</h3>'+holeFlow(r)):hvHasLayouts(r)?`<button class="btn kr-m" data-act="krMapa" data-id="${esc(r.id)}">Mapa rundy: dołek po dołku, ustawianie piłek</button>`:'';
-  return krGora(r,tyt,btn)+map+sts+`<details class="st-k kr-x" ${ui.krX?'open':''}><summary data-act="krX">Karta wyników, komentarz i rodzaje uderzeń</summary>${ui.krX?roundCard(r)+(HUB?'':holeFlow(r)):''}</details>`}
+function krKarta(r,tyt,btn){const D=stDane([r]),q=anLicz([r]),t=roundTotals(r),d=t.strokes-t.par;if(q.H.length)krWybor(r,q);else ui.krR=r.id;
+  const C=krCzesci(r,q,D),T=C.some(x=>x[0]===ui.krT)?ui.krT:'wynik';let w='';
+  if(T==='wynik')w=roundCard(r,{srodek:q.H.length?krPrzyczyny(r,q):''});
+  else if(T==='pilki')w=HUB?krSek(renderHoleView(r)||'<h3>Dołek po dołku, uderzenia</h3>'+holeFlow(r)):`${hvHasLayouts(r)?`<button class="btn kr-m" data-act="krMapa" data-id="${esc(r.id)}">Mapa rundy: dołek po dołku, ustawianie piłek</button>`:''}${D.S.length?holeFlow(r):''}`;
+  else if(T==='ud'){const h=stKarta(r),i=h.indexOf('<h3>',5);w=HUB?krSek(h.slice(0,i))+krSek(h.slice(i)):h.split(/(?=<h3>)/).map(x=>`<section class="st-k">${x}</section>`).join('')}
+  else w=krLot(r,q);
+  return `<section class="st-k kr-h">${tyt||btn?`<div class="kr-r"><h3>${tyt}</h3><div class="rc-pickbtns">${btn}</div></div>`:''}<div class="kr-t"><div class="kr-n">${esc(stKrotka(r.course))}, ${stData(r.date)}${T==='wynik'?'':` <b>${t.played?t.strokes:'–'}</b> <em class="${d<0?'pos':d>0?'neg':''}">${t.played?fmtPar(d):''}</em>`}</div><div class="muted small">${esc(r.course||'')}${r.tee&&r.tee.name?', tee '+esc(r.tee.name):''}, ${t.played} ${plN(t.played,'dołek','dołki','dołków')}${D.S.length?', '+D.S.length+' '+plU(D.S.length):''}</div></div>
+   ${C.length>1?`<div class="st-sg kr-cz" role="group" aria-label="Części karty">${C.map(x=>`<button data-act="krT" data-k="${x[0]}" aria-pressed="${T===x[0]}">${x[1]}</button>`).join('')}</div>`:''}</section>${ui.cardPick&&btn?krLista(r):''}${w}`}
+/* nowe dane z HUB bez przeładowania ramki: karta zostaje tam, gdzie była, a piłki w trakcie ustawiania nie giną */
+window.__GOLF_DANE__=g=>{const st=HV.st,naMapie=!!document.getElementById('hvRoot'),P0=(window.__GOLF__||{}).positions||{},od=new Date(Date.now()-6e4).toISOString();
+  /* golf-v41: dołek zapisany przed chwilą, którego te dane jeszcze nie mają */
+  g.positions=g.positions||{};for(const rid in P0)for(const no in P0[rid]){const a=P0[rid][no],b=(g.positions[rid]||{})[no];if(a&&a.zm>od&&!(b&&b.zm>=a.zm))(g.positions[rid]=g.positions[rid]||{})[no]=a}
+  window.__GOLF__=g;S.settings=normalize(g.settings);S.rounds=g.rounds;
+  if(st&&st.mode==='runda'){const r=S.rounds[st.rid],h=r&&r.holes.find(x=>x.no===st.no);if(h&&JSON.stringify(h.shots)===JSON.stringify(st.h.shots)){st.h=h;if(naMapie)return}
+    /* golf-v41: zmieniły się odległości na oglądanym dołku: zostaje ten sam dołek, a niezapisane piłki nie wracają */
+    else if(h){const n=hvBuild({mode:'runda',rid:st.rid,no:st.no,courseId:st.courseId,ro:st.ro});n.sel=st.sel<n.shots.length?st.sel:-1;
+      if(st.dirty&&st.shots&&n.shots.length===st.shots.length){st.h=h;st.shots.forEach((s,i)=>Object.assign(s,n.shots[i]));if(naMapie){hvDraw();return}}else HV.st=n}
+    else HV.st=null}
+  render()};
 
 /* ---------- ANALIZA RUND ---------- */
 const S3F={};
 function anrDolek(rid){const D=s3Runda(rid).DO.filter(d=>d.par>3&&d.ma).sort((a,b)=>(b.fw+.35*b.wa)-(a.fw+.35*a.wa)).slice(0,6);return D.length?D[0].h:(s3Runda(rid).DO.find(d=>d.ma)||{}).h||null}
 /* ujęcia 3D do pocztówek: po kolei, w tle; do tego czasu widać zdjęcie z góry */
-async function anrFoto(){if(S3.foto||(!HUB&&!S3.lot))return;const tu=()=>!document.getElementById('s3slot')&&!!document.querySelector('.ar-p img');if(!tu())return;S3.foto=true;
+async function anrFoto(){if(S3.foto||!S3.lot)return;const tu=()=>!document.getElementById('s3slot')&&!!document.querySelector('.ar-p img');if(!tu())return;S3.foto=true;
   try{if(!S3.lot)await s3Start();if(S3.lot)for(const im of [...document.querySelectorAll('.ar-p img[data-rid]')]){const id=im.dataset.rid,no=+im.dataset.no,k=id+'|'+no+'|'+s3znak(id);if(!no||S3F[k])continue;if(!tu())break;const u=await S3.lot.foto(id,no,560,280,tu);if(!u){if(!tu())break;continue}S3.key='';S3F[k]=u;const e=document.querySelector(`.ar-p img[data-rid="${id}"]`);if(e)e.src=u}}catch(e){}S3.foto=false}
 const anrPasek=(x,mx)=>AN_KO.map(([k,n])=>x[k]>0?`<i title="${n}: ${x[k]}" style="flex:0 0 calc(${x[k]/mx*100}% - 2px);background:${AN_KOL[k]}">${x[k]}</i>`:'').join('');
 function renderAnr(){if(ui.anrK&&S.rounds[ui.anrK]){const r=S.rounds[ui.anrK];return `<div class="st-b"><button class="btn" data-act="anrBack">← Wróć do analizy rund</button></div>`+krKarta(r,'','')}

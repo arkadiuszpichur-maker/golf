@@ -41,7 +41,16 @@ function siatka(rok, mies) {                                             // peł
 }
 
 // ====== liczby ======
-const r2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
+// T4: zaokrąglenie do 0,01 dokładnie jak round(x, 2) w Pythonie (na dokładnej wartości liczby, remis do parzystej),
+// żeby sumy na telefonie i na komputerze były takie same (np. 5 × 500 ml 5% = 98,62 g).
+function r2(x) {
+  if (!Number.isFinite(x)) return x;
+  const s = Math.abs(x).toFixed(30), k = s.indexOf('.');
+  const reszta = s.slice(k + 3), polowa = '5' + '0'.repeat(reszta.length - 1);
+  let n = Number(s.slice(0, k) + s.slice(k + 1, k + 3));
+  if (reszta > polowa || (reszta === polowa && n % 2 === 1)) n++;
+  return (x < 0 ? -n : n) / 100;
+}
 function gramy(ilosc, ml, proc) { return r2(Number(ilosc) * Number(ml) * Number(proc) / 100 * GESTOSC); }
 const pl = (x, n = 1) => (Math.round(x * 10 ** n) / 10 ** n).toFixed(n).replace('.', ',');
 function iloscTxt(q) {                                                    // jak alko.ilosc_txt: 3 -> "3", 0.5 -> "0,5"
@@ -87,24 +96,43 @@ function zlozDane(src) {
   const m = new Map();
   for (const w of (sn && sn.wpisy) || []) {
     m.set(w.id, { id: w.id, data: w.data, pora: w.pora, napoj_id: w.napoj_id || null, nazwa: w.nazwa, ilosc: w.ilosc, ml: w.ml,
-      procent: w.procent, okazja_id: w.okazja_id || null, miejsce_id: w.miejsce_id || null,
+      procent: w.procent, okazja_id: w.okazja_id || null, miejsce_id: w.miejsce_id || null, zmieniono: w.zmieniono || null,
       gramy: w.gramy !== undefined && w.gramy !== null ? Number(w.gramy) : gramy(w.ilosc, w.ml, w.procent) });
   }
-  for (const e of lokalne) {
-    if (e.typ !== 'wpis_dodany' || przetw.has(e.id)) continue;
-    const okId = e.kontekst === 'dom' || e.kontekst === 'auto' || !e.kontekst ? null : e.kontekst;
+  // miejsce jak alko._kontekst: miejsce wydarzenia, inaczej domyślne miejsce kategorii, inaczej dom
+  const dom = domId ? domId[0] : null;
+  const miejsceDla = okId => {
     const ev = okId ? wydarzenia.find(x => x.id === okId) : null;
-    // miejsce jak alko._kontekst: miejsce wydarzenia, inaczej domyślne miejsce kategorii, inaczej dom
-    const miejsce = (ev && (ev.miejsce_id || (kat.get(ev.kategoria_id) || {}).domyslne_miejsce_id)) || (domId ? domId[0] : null);
-    for (const l of e.linie) {
-      if (m.has(l.id)) continue;
-      m.set(l.id, { id: l.id, data: e.data, pora: e.pora, napoj_id: l.napoj_id || null, nazwa: l.opis, ilosc: l.ilosc, ml: l.ml,
-        procent: l.procent, okazja_id: okId, miejsce_id: miejsce, gramy: gramy(l.ilosc, l.ml, l.procent) });
-    }
+    return (ev && (ev.miejsce_id || (kat.get(ev.kategoria_id) || {}).domyslne_miejsce_id)) || dom;
+  };
+  // zdarzenia z telefonu w kolejności powstania: nowe wpisy, zmiany i usunięcia (ALKO-T4, B6)
+  for (const e of lokalne) {
+    if (przetw.has(e.id)) continue;
+    if (e.typ === 'wpis_dodany') {
+      const okId = e.kontekst === 'dom' || e.kontekst === 'auto' || !e.kontekst ? null : e.kontekst;
+      const miejsce = (!okId && e.miejsce_id) || miejsceDla(okId);
+      for (const l of e.linie) {
+        if (m.has(l.id)) continue;
+        m.set(l.id, { id: l.id, data: e.data, pora: e.pora, napoj_id: l.napoj_id || null, nazwa: l.opis, ilosc: l.ilosc, ml: l.ml,
+          procent: l.procent, okazja_id: okId, miejsce_id: miejsce, zmieniono: null, gramy: gramy(l.ilosc, l.ml, l.procent) });
+      }
+    } else if (e.typ === 'wpis_zmieniony') {
+      const w = m.get(e.wpis_id);
+      if (!w) continue;                                         // usunięty na komputerze: zostaje usunięty
+      const z = e.zmiany || {}, n = Object.assign({}, w);
+      for (const k of ['data', 'pora', 'napoj_id', 'ml', 'procent', 'ilosc']) if (k in z) n[k] = z[k];
+      if ('opis' in z) n.nazwa = z.opis;
+      if ('okazja_id' in z || 'miejsce_id' in z) {
+        if ('okazja_id' in z) n.okazja_id = z.okazja_id || null;
+        n.miejsce_id = z.miejsce_id || miejsceDla(n.okazja_id);
+      }
+      if ('ilosc' in z || 'ml' in z || 'procent' in z) n.gramy = gramy(n.ilosc, n.ml, n.procent);
+      m.set(e.wpis_id, n);
+    } else if (e.typ === 'wpis_usuniety') m.delete(e.wpis_id);
   }
   const wpisy = [...m.values()].filter(w => !cof.has(w.id));
   const u = sl.ustawienia || {};
-  return { wpisy, wydarzenia, miejsca, ustawienia: u, referencje: sl.referencje || [], przetworzone: przetw };
+  return { wpisy, wydarzenia, miejsca, domId: dom, miejsceDla, ustawienia: u, referencje: sl.referencje || [], przetworzone: przetw };
 }
 
 // ====== kalendarz (alko.kalendarz_miesiaca) ======

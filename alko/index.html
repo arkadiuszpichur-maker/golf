@@ -24,7 +24,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;background:var(--tlo)}
 body{margin:0;background:var(--tlo);color:var(--tekst);font:500 16px/1.35 var(--font);overflow-x:hidden;touch-action:manipulation;
-  padding:calc(18px + env(safe-area-inset-top)) 0 calc(var(--nav-h) + var(--nav-d) + 18px)}
+  padding:calc(6px + env(safe-area-inset-top)) 0 calc(var(--nav-h) + var(--nav-d) + 18px)}
 body[data-ekran="wpis"]{padding-bottom:calc(var(--nav-h) + var(--nav-d) + 18px + 68px)}
 button{font:inherit;color:inherit;cursor:pointer}
 input,select{font:inherit;color:inherit}
@@ -65,6 +65,19 @@ input::placeholder{color:#7C86A6;font-weight:500}
 .uwaga{display:none;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;margin:0 0 12px;padding:10px 14px;border:0;border-radius:16px;background:#FFF1C9;color:#5E4300;font-size:13px;font-weight:700;text-align:left;line-height:1.3}
 .uwaga.on{display:flex}
 .uwaga.err{background:#FFE3DF;color:#7A1A10}
+.wersja{margin:0 4px 8px;font-size:11px;line-height:14px;font-weight:600;color:#56607F;text-align:right}
+.nowa{display:none;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding:10px 10px 10px 16px;border-radius:18px;background:var(--akcja);color:#fff;font-size:15px;font-weight:800}
+.nowa.on{display:flex}
+.nowa button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:14px;background:#fff;color:var(--akcja);font-weight:800}
+button.sz-w{width:100%;align-items:center;min-height:52px;margin-top:8px;padding:6px 0 0;border:0;border-top:1px solid var(--linia);background:none;text-align:left;font-weight:500}
+.sz-w>div:first-child{flex:1;min-width:0}
+.sz-w svg{flex:none;align-self:center}
+body[data-ekran="edycja"]{padding-bottom:calc(var(--nav-h) + var(--nav-d) + 18px + 68px)}
+#edytBar{display:none;position:fixed;left:12px;right:12px;bottom:calc(var(--nav-d) + var(--nav-h) + 8px);max-width:496px;margin:0 auto;z-index:10}
+body[data-ekran="edycja"] #edytBar{display:block}
+body[data-ekran="edycja"] #toast{bottom:calc(var(--nav-d) + var(--nav-h) + 8px + 68px)}
+#bEdytZapisz{width:100%;height:60px;border:0;border-radius:20px;background:var(--akcja);color:#fff;font-size:18px;font-weight:800}
+#bEdytZapisz:disabled{background:#A7B0E8}
 #toast{position:fixed;left:12px;right:12px;bottom:calc(var(--nav-d) + var(--nav-h) + 8px);max-width:496px;margin:0 auto;background:var(--tekst);color:#fff;border-radius:16px;padding:12px 16px;z-index:20;display:none;text-align:center;font-weight:700;font-size:14px}
 body[data-ekran="wpis"] #toast{bottom:calc(var(--nav-d) + var(--nav-h) + 8px + 68px)}
 /* MENU DOLNE */
@@ -216,6 +229,8 @@ body[data-ekran="wpis"] #zapiszBar{display:block}
 </head>
 <body data-ekran="wpis">
 <main>
+  <div id="wersjaLinia" class="wersja"></div>
+  <div id="nowaWersja" class="nowa"><span id="nowaTxt"></span><button type="button" id="bOdswiez">Odśwież</button></div>
   <div id="zaktual" class="zaktual">Zaktualizuj aplikację: komputer publikuje nowszy format danych. Zamknij aplikację, otwórz ją ponownie przy włączonej sieci i zsynchronizuj. Zapisywanie jest wstrzymane.</div>
   <button type="button" id="uwaga" class="uwaga" aria-label="Stan synchronizacji, przejdź do ekranu Więcej"><span id="uwagaTxt"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 
@@ -257,6 +272,26 @@ body[data-ekran="wpis"] #zapiszBar{display:block}
     <div id="kSiatka"></div>
     <div class="karta" id="kSzczegoly" style="margin-top:9px"></div>
     <div class="leg" id="kLegenda"></div>
+  </section>
+
+  <section id="e-edycja" class="ekran">
+    <button type="button" class="wroc" data-do="kal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Kalendarz</button>
+    <div class="karta">
+      <h2>Edycja wpisu</h2>
+      <label for="dData">Data</label><input type="date" id="dData">
+      <label>Pora</label><div class="g3" id="dPora"></div>
+      <label>Miejsce lub wydarzenie</label><div class="g2" id="dKontekst"></div>
+      <select id="dInne" aria-label="Inne miejsce lub wydarzenie" style="margin-top:6px"></select>
+      <label for="dNapoj">Napój</label><select id="dNapoj"></select>
+      <label for="dIlosc">Ilość</label>
+      <div class="licz-wyd"><button type="button" id="dMinus" aria-label="Mniej">−</button>
+        <input id="dIlosc" type="number" inputmode="decimal" min="0" step="any">
+        <button type="button" id="dPlus" aria-label="Więcej">+</button></div>
+      <button type="button" class="btn sec" id="bEdytAnuluj" style="margin-top:18px">Anuluj</button>
+      <button type="button" class="btn red" id="bEdytUsun" style="margin-top:10px">Usuń wpis</button>
+      <div class="potw" id="dPotw"><span id="dPotwTxt"></span>
+        <div class="g2"><button type="button" class="btn red" id="bUsunTak">Tak, usuń</button><button type="button" class="btn sec" id="bUsunNie">Nie</button></div></div>
+    </div>
   </section>
 
   <section id="e-stat" class="ekran">
@@ -325,7 +360,7 @@ body[data-ekran="wpis"] #zapiszBar{display:block}
       <button type="button" class="btn red" id="bCofnij" style="margin-top:14px">Cofnij ostatni wpis</button>
       <div class="potw" id="cPotw"><span id="cPotwTxt"></span>
         <div class="g2"><button type="button" class="btn red" id="bCofnijTak">Tak, cofnij</button><button type="button" class="btn sec" id="bCofnijNie">Nie</button></div></div>
-      <p class="mala">Dotyczy tylko ostatniego wpisu dodanego na tym telefonie. Starsze wpisy edytujesz na komputerze.</p></div>
+      <p class="mala">Dotyczy tylko ostatniego wpisu dodanego na tym telefonie. Każdy wpis poprawisz albo usuniesz w Kalendarzu: wybierz dzień i dotknij wpisu.</p></div>
   </section>
 
   <section id="e-ust" class="ekran">
@@ -342,6 +377,7 @@ body[data-ekran="wpis"] #zapiszBar{display:block}
   </section>
 </main>
 <div id="toast"></div>
+<div id="edytBar"><button type="button" id="bEdytZapisz">Zapisz zmiany</button></div>
 <div id="zapiszBar"><button type="button" id="bZapisz"><span>Zapisz</span><span id="wRazem">Wybierz napój</span></button></div>
 <div class="dolne">
 <nav aria-label="Menu">
@@ -351,15 +387,16 @@ body[data-ekran="wpis"] #zapiszBar{display:block}
   <button type="button" data-e="wiecej"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>Więcej</button>
 </nav>
 </div>
-<script src="logika.js"></script>
+<script src="wersja.js?w=8"></script>
+<script src="logika.js?w=8"></script>
 <script>
 (function () {
 'use strict';
-if (!self.ALKOL) { document.body.insertAdjacentHTML('afterbegin', '<p style="padding:16px;color:#7f1d1d">Brakuje pliku logika.js. Otwórz aplikację przy włączonej sieci.</p>'); return; }
+if (!self.ALKOL || !self.ALKO_WERSJA) { document.body.insertAdjacentHTML('afterbegin', '<p style="padding:16px;color:#7f1d1d">Brakuje plików aplikacji. Otwórz aplikację przy włączonej sieci.</p>'); return; }
 const L = self.ALKOL;
 // ====== stałe ======
 const SCHEMAT = 1;                        // wersja_schematu zdarzeń i plików; nowsza w slowniki.json => „Zaktualizuj aplikację”
-const WERSJA_APLIKACJI = 5;
+const WERSJA = self.ALKO_WERSJA;            // {wersja, data} z wersja.js
 const PORY = ['dopołudnie', 'popołudnie', 'wieczór'];
 const PORY_ET = { 'dopołudnie': 'Dopołudnie', 'popołudnie': 'Popołudnie', 'wieczór': 'Wieczór' };
 const KLUCZ = 'alko-v1', API = 'https://api.github.com';        // klucz pamięci bez zmian: token, kolejka i niewysłane wpisy przetrwają aktualizację
@@ -377,7 +414,7 @@ const DNI_PELNE = ['poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', '
 // ====== stan lokalny (localStorage; token tylko tutaj) ======
 function nowyStan() {
   return { konfig: { token: '', repo: REPO_DOMYSLNE, dev: 'tel-' + Math.random().toString(36).slice(2, 8), api: '' },
-           slowniki: null, snapshot: null, kolejka: [], lokalne: [], cofniete: [], cofnieteEv: {}, ostatnia: '', blad: '' };
+           slowniki: null, snapshot: null, kolejka: [], lokalne: [], cofniete: [], cofnieteEv: {}, ostatnia: '', blad: '', zgloszona: '' };
 }
 let S = nowyStan();
 try { const j = localStorage.getItem(KLUCZ); if (j) S = Object.assign(nowyStan(), JSON.parse(j)); } catch (e) { /* pusty stan */ }
@@ -575,7 +612,7 @@ function jakOstatnio() {
 }
 function zablokowany() { return !!(S.slowniki && Number(S.slowniki.wersja_schematu) > SCHEMAT); }
 function zdarzenie(typ, reszta) { return Object.assign({ wersja_schematu: SCHEMAT, id: uuid(), typ, czas: new Date().toISOString(), urzadzenie: S.konfig.dev }, reszta); }
-function dodajZdarzenie(e) { S.kolejka.push(e); if (e.typ !== 'wpis_cofniety') S.lokalne.push(e); zapisz(); odswiezStan(); planujWysylke(); }
+function dodajZdarzenie(e) { S.kolejka.push(e); if (e.typ !== 'wpis_cofniety') S.lokalne.push(JSON.parse(JSON.stringify(e))); zapisz(); odswiezStan(); planujWysylke(); }
 function zapiszWpis() {
   if (zablokowany()) { toast('Zaktualizuj aplikację.'); return null; }
   const Ln = linieWpisu();
@@ -717,22 +754,13 @@ function nazwaDnia(d) {
   const r = d.slice(0, 4);
   return `${Number(d.slice(8, 10))} ${MIES_D[Number(d.slice(5, 7)) - 1]}${r !== dzis().slice(0, 4) ? ' ' + r : ''}, ${DNI_PELNE[L.dow(d)]}`;
 }
-// gramy poszczególnych linii bloku dnia (logika.js zwraca w liniach tylko ilość i ml; sumy liczone tu z tych samych wpisów i tym samym grupowaniem)
-function liniePoGramach(D, d, b) {
+// wpisy jednego bloku dnia (to samo grupowanie co w logika.js): każdy wpis osobno, żeby dało się go poprawić
+function wpisyBloku(D, d, b) {
   const pk = new Set(D.wydarzenia.filter(e => !e.domowa && e.data_od).map(e => e.id));
   const nazwaM = id => (id && D.miejsca.get(id)) || '';
   let kand = D.wpisy.filter(w => w.data === d && w.pora === b.pora && ((w.okazja_id && pk.has(w.okazja_id)) ? w.okazja_id : null) === b.okazja_id);
   if (b.miejsce && new Set(kand.map(w => w.miejsce_id || '')).size > 1) kand = kand.filter(w => L.etykietaMiejsca(nazwaM(w.miejsce_id)) === b.miejsce);
-  const agr = new Map();
-  for (const w of kand) {
-    const opis = (w.nazwa || '').trim() || '(bez opisu)';
-    const k = typeof w.napoj_id === 'string' && w.napoj_id ? w.napoj_id : opis.toLowerCase();
-    let e = agr.get(k);
-    if (!e) { e = { opis, ilosc: 0, ml: 0, g: 0 }; agr.set(k, e); }
-    e.ilosc += Number(w.ilosc); e.ml += Number(w.ilosc) * Number(w.ml); e.g += Number(w.gramy);
-  }
-  const v = [...agr.values()];
-  return v.length === b.napoje.length && v.every((e, i) => e.opis === b.napoje[i][0]) ? v : b.napoje.map(n => ({ opis: n[0], ilosc: n[1], ml: n[2], g: null }));
+  return kand;
 }
 function miejsceTxt(D, d, b) {                                     // „w domu”, „u znajomych”: nazwa miejsca z komputera (pusta, gdy to samo miejsce co wyjazd)
   if (!b.miejsce) return '';
@@ -752,9 +780,9 @@ function rysujSzczegoly(D, kal) {
   h += sz.wydarzenia.map(e => `<div class="sz-wyd">${esc(e.nazwa)}${e.jednodniowe ? (e.pora ? `<small>, ${esc((PORY_ET[e.pora] || '').toLowerCase())}</small>` : '') : `<small>, ${esc(plDzien(e.od) + ' - ' + plDzien(e.do))}</small>`}</div>`).join('');
   for (const b of sz.bloki) {
     const gdzie = [PORY_ET[b.pora] || 'Cały dzień', miejsceTxt(D, d, b)].filter(Boolean).join(', ');
-    for (const n of liniePoGramach(D, d, b)) {
-      h += `<div class="sz-w"><div><div class="co">${esc(L.iloscTxt(n.ilosc))} × ${esc(n.opis)} (${pl(n.ml, 0)} ml)</div><div class="gdzie">${esc(gdzie)}</div></div>`
-        + `<div class="gg">${n.g === null ? '' : pl(n.g, 1) + ' g'}</div></div>`;
+    for (const w of wpisyBloku(D, d, b)) {
+      h += `<button type="button" class="sz-w" data-w="${esc(w.id)}" aria-label="Edytuj wpis: ${esc(opisWpisu(w))}"><div><div class="co">${esc(opisWpisu(w))}</div><div class="gdzie">${esc(gdzie)}</div></div>`
+        + `<div class="gg">${pl(w.gramy, 1)} g</div>${SVG_DALEJ}</button>`;
     }
   }
   if (!sz.bloki.length && przed) h += `<p class="mala" style="margin:12px 0 0">Ten dzień jest przed rozpoczęciem śledzenia (${esc(plDzien(u.data_startu))}).</p>`;
@@ -762,11 +790,142 @@ function rysujSzczegoly(D, kal) {
   h += przyszly ? '<button type="button" class="btn sec" id="kDodaj">Dodaj wydarzenie</button>' : '<button type="button" class="btn" id="kDodaj">Dodaj wpis w tym dniu</button>';
   card.innerHTML = h;
   $('kDodaj').onclick = () => (d > dz ? otworzWydarzenie(d) : otworzWpis(d));
+  card.querySelectorAll('[data-w]').forEach(b => b.onclick = () => otworzEdycje(b.dataset.w));
 }
 function otworzWpis(d) {
   $('wData').value = d; W.kontekst = null; W.innyDzien = false; rysujKontekst(true); ekran('wpis');
 }
 function otworzWydarzenie(d) { ustawZakres(zakresZDo(d, d)); ekran('wyd'); }
+
+// ====== EDYCJA WPISU (ALKO-T4) ======
+const SVG_DALEJ = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2B3FD6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const opisWpisu = w => `${L.iloscTxt(w.ilosc)} × ${(w.nazwa || '').trim() || '(bez opisu)'} (${pl(Number(w.ilosc) * Number(w.ml), 0)} ml)`;
+let ED = null;      // {id, o: wpis przed edycją, data, pora, ctx, reczny, napoj: '' = bez zmiany}
+const ctxWpisu = (D, w) => w.okazja_id ? 'ev:' + w.okazja_id : ((!w.miejsce_id || w.miejsce_id === D.domId) ? 'dom' : 'm:' + w.miejsce_id);
+const miejsceNazwa = (D, id) => { const n = (D.miejsca.get(id) || '').trim(); return n ? n[0].toUpperCase() + n.slice(1) : 'Inne miejsce'; };
+function otworzEdycje(id) {
+  const D = dane(), w = D.wpisy.find(x => x.id === id);
+  if (!w) { toast('Tego wpisu już nie ma.'); return false; }
+  ED = { id, o: Object.assign({}, w), data: w.data, pora: w.pora, ctx: ctxWpisu(D, w), reczny: false, napoj: '' };
+  $('dData').value = w.data;
+  $('dIlosc').value = w.ilosc;
+  $('dPotw').style.display = 'none';
+  const N = $('dNapoj'); N.innerHTML = '';
+  const opcja = (v, t) => { const o = document.createElement('option'); o.value = v; o.textContent = t; N.appendChild(o); };
+  opcja('', `${w.nazwa || '(bez opisu)'} (${L.iloscTxt(w.ml)} ml, ${L.iloscTxt(w.procent)}%), obecny`);
+  slow().napoje.filter(n => !(n.id === w.napoj_id && n.ml === w.ml && n.procent === w.procent))
+    .forEach(n => opcja(n.id, `${n.nazwa} (${L.iloscTxt(n.ml)} ml, ${L.iloscTxt(n.procent)}%)`));
+  rysujEdycje(); ekran('edycja');
+  return true;
+}
+function autoKontekst() {                    // po zmianie daty lub pory: jak przy nowym wpisie, chyba że wybrano ręcznie
+  if (ED.reczny) return;
+  if (ED.data === ED.o.data && ED.pora === ED.o.pora) { ED.ctx = ctxWpisu(dane(), ED.o); return; }
+  const P = pasujace(ED.data, ED.pora);
+  ED.ctx = P.length ? 'ev:' + P[0].id : 'dom';
+}
+const wybranyNapoj = () => ED.napoj ? slow().napoje.find(n => n.id === ED.napoj) : null;
+function gramyEdycji() {
+  const n = wybranyNapoj() || ED.o, q = parseFloat(String($('dIlosc').value).replace(',', '.'));
+  return { q, g: q > 0 ? gramy(q, n.ml, n.procent) : 0 };
+}
+function sumaEdycji() { if (ED) $('bEdytZapisz').textContent = `Zapisz zmiany · ${pl(gramyEdycji().g)} g`; }
+function rysujEdycje() {
+  const D = dane();
+  const P_ = $('dPora'); P_.innerHTML = '';
+  const chip = (cel, klucz, tekst, wyb, fun) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'opt' + (wyb ? ' wyb' : ''); b.textContent = tekst; b.dataset.k = klucz; b.setAttribute('aria-pressed', wyb ? 'true' : 'false'); b.onclick = fun; cel.appendChild(b); };
+  PORY.forEach(p => chip(P_, p, PORY_ET[p], ED.pora === p, () => { ED.pora = p; autoKontekst(); rysujEdycje(); }));
+  const wybierz = k => { ED.ctx = k; ED.reczny = true; rysujEdycje(); };
+  const P = pasujace(ED.data, ED.pora), K_ = $('dKontekst'); K_.innerHTML = '';
+  P.forEach(e => chip(K_, 'ev:' + e.id, e.nazwa, ED.ctx === 'ev:' + e.id, () => wybierz('ev:' + e.id)));
+  if (ED.ctx.startsWith('ev:') && !P.some(e => 'ev:' + e.id === ED.ctx)) {
+    const e = D.wydarzenia.find(x => 'ev:' + x.id === ED.ctx);
+    chip(K_, ED.ctx, e ? e.nazwa : 'Wydarzenie z komputera', true, () => {});
+  }
+  if (ED.ctx.startsWith('m:')) chip(K_, ED.ctx, miejsceNazwa(D, ED.ctx.slice(2)), true, () => {});
+  chip(K_, 'dom', 'W domu', ED.ctx === 'dom', () => wybierz('dom'));
+  const S2 = $('dInne'); S2.innerHTML = '<option value="">Inne miejsce lub wydarzenie</option>';
+  const grupa = (nazwa, pozycje) => { if (!pozycje.length) return; const g = document.createElement('optgroup'); g.label = nazwa; pozycje.forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; g.appendChild(o); }); S2.appendChild(g); };
+  grupa('Miejsca', slow().miejsca.filter(x => x.id !== D.domId).map(x => ['m:' + x.id, miejsceNazwa(D, x.id)]));
+  grupa('Wydarzenia', D.wydarzenia.filter(e => !e.domowa && e.data_od && !P.some(p => p.id === e.id)).sort((a, b) => (a.data_od < b.data_od ? 1 : -1)).slice(0, 40)
+    .map(e => ['ev:' + e.id, `${e.nazwa} (${plKrotka(e.data_od)}${jednodn(e) ? '' : '-' + plKrotka(e.data_do)})`]));
+  S2.onchange = () => { if (S2.value) wybierz(S2.value); };
+  sumaEdycji();
+}
+function zmianyEdycji() {                     // tylko pola różne od wartości przed edycją
+  const D = dane(), o = ED.o, z = {}, n = wybranyNapoj(), q = gramyEdycji().q;
+  if (ED.data !== o.data) z.data = ED.data;
+  if (ED.pora !== o.pora) z.pora = ED.pora;
+  if (ED.ctx !== ctxWpisu(D, o)) {
+    z.okazja_id = ED.ctx.startsWith('ev:') ? ED.ctx.slice(3) : null;
+    z.miejsce_id = ED.ctx.startsWith('m:') ? ED.ctx.slice(2) : (ED.ctx === 'dom' ? D.domId : null);
+  }
+  if (n) { z.napoj_id = n.id; z.opis = n.nazwa; z.ml = n.ml; z.procent = n.procent; }
+  if (q !== Number(o.ilosc)) z.ilosc = q;
+  return z;
+}
+// wpis dodany na tym telefonie i jeszcze niewysyłany: poprawiamy go w kolejce (B2)
+const doPoprawienia = id => S.kolejka.find(e => e.typ === 'wpis_dodany' && !e.proba && e.linie.some(l => l.id === id));
+function uzgodnijKopie(e) {
+  const i = S.lokalne.findIndex(x => x.id === e.id);
+  if (!e.linie.length) { S.kolejka.splice(S.kolejka.indexOf(e), 1); if (i >= 0) S.lokalne.splice(i, 1); }
+  else if (i >= 0) S.lokalne[i] = JSON.parse(JSON.stringify(e));
+}
+function poZmianie() { zapisz(); odswiezStan(); odswiezDane(); planujWysylke(); }
+function zapiszEdycje() {
+  if (!ED) return false;
+  if (zablokowany()) { toast('Zaktualizuj aplikację.'); return false; }
+  const q = gramyEdycji().q;
+  if (!(q > 0)) { toast('Ilość musi być większa od zera. Aby skasować wpis, użyj „Usuń wpis”.'); return false; }
+  if (!ED.data) { toast('Podaj datę.'); return false; }
+  const D = dane(), o = D.wpisy.find(x => x.id === ED.id);
+  if (!o) { toast('Tego wpisu już nie ma.'); wrocDoKalendarza(ED.data); return false; }
+  const z = zmianyEdycji();
+  if (!Object.keys(z).length) { toast('Bez zmian.'); wrocDoKalendarza(ED.data); return true; }
+  const add = doPoprawienia(ED.id);
+  if (add) {
+    const n = Object.assign({}, o, z, z.opis !== undefined ? { nazwa: z.opis } : {});
+    const okazja = 'okazja_id' in z ? z.okazja_id : o.okazja_id;
+    const miejsce = okazja ? null : ('miejsce_id' in z ? z.miejsce_id : o.miejsce_id);
+    const meta = { data: n.data, pora: n.pora, kontekst: okazja || 'dom' };
+    if (miejsce && miejsce !== D.domId) meta.miejsce_id = miejsce;
+    const linia = { id: ED.id, napoj_id: n.napoj_id || null, opis: n.nazwa, ilosc: n.ilosc, ml: n.ml, procent: n.procent };
+    const inne = ['data', 'pora', 'kontekst', 'miejsce_id'].some(k => (meta[k] || null) !== (add[k] || null));
+    if (add.linie.length === 1) { add.linie = [linia]; delete add.miejsce_id; Object.assign(add, meta); uzgodnijKopie(add); }
+    else if (inne) {                         // w tym samym zapisie były inne napoje: ten dostaje własne zdarzenie
+      add.linie = add.linie.filter(l => l.id !== ED.id); uzgodnijKopie(add);
+      const e = zdarzenie('wpis_dodany', Object.assign(meta, { linie: [linia] }));
+      S.kolejka.push(e); S.lokalne.push(JSON.parse(JSON.stringify(e)));
+    } else { add.linie = add.linie.map(l => (l.id === ED.id ? linia : l)); uzgodnijKopie(add); }
+    poZmianie();
+  } else dodajZdarzenie(zdarzenie('wpis_zmieniony', { wpis_id: ED.id, baza_zmieniono: o.zmieniono || null, zmiany: z })), odswiezDane();
+  toast('Zapisano zmiany.');
+  wrocDoKalendarza(ED.data);
+  return true;
+}
+function pytajOUsuniecie() {
+  const o = dane().wpisy.find(x => x.id === ED.id);
+  if (!o) { wrocDoKalendarza(ED.data); return; }
+  $('dPotwTxt').textContent = `Usunąć wpis? ${plPelna(o.data)}: ${opisWpisu(o)}, ${pl(o.gramy)} g czystego alkoholu. Wpis można przywrócić na komputerze z Kosza.`;
+  $('dPotw').style.display = 'block';
+  $('dPotw').scrollIntoView({ block: 'nearest' });
+}
+function usunWpisTelefonu() {
+  if (!ED) return false;
+  if (zablokowany()) { toast('Zaktualizuj aplikację.'); return false; }
+  const o = dane().wpisy.find(x => x.id === ED.id);
+  if (o) {
+    const add = doPoprawienia(ED.id);
+    if (add) { add.linie = add.linie.filter(l => l.id !== ED.id); uzgodnijKopie(add); poZmianie(); }
+    else { dodajZdarzenie(zdarzenie('wpis_usuniety', { wpis_id: ED.id, baza_zmieniono: o.zmieniono || null })); odswiezDane(); }
+    toast('Usunięto wpis.');
+  }
+  wrocDoKalendarza(o ? o.data : ED.data);
+  return true;
+}
+function wrocDoKalendarza(d) {
+  const m = L.miesiacOd(d); ED = null; ustawMiesiac(m.rok, m.mies, d); ekran('kal');
+}
 
 // ====== STATYSTYKI (odpowiednik PRZEGLĄDU z komputera) ======
 const ST = { rodzaj: 'Ostatnie 4 tygodnie', kotwica: null };
@@ -888,10 +1047,12 @@ function rysujOdniesienia(P) {
 }
 
 // ====== cofanie ======
-const potwCofnij = o => { const g = o.linie.reduce((a, l) => a + gramy(l.ilosc, l.ml, l.procent), 0); return `Cofnąć wpis z ${plPelna(o.data)} (${pl(g)} g)?`; };
+const liniePoZmianach = o => { const ids = new Set(o.linie.map(l => l.id)); return wpisy().filter(w => ids.has(w.id)); };
+const potwCofnij = o => { const Lw = liniePoZmianach(o); return `Cofnąć wpis z ${plPelna(Lw[0].data)} (${pl(Lw.reduce((a, w) => a + w.gramy, 0))} g)?`; };
 function rysujCofanie() {
   const o = ostatniWpisTelefonu();
-  const opis = o ? `${plPelna(o.data)}, ${o.linie.map(l => `${pl(l.ilosc, 0)} × ${l.opis}`).join(', ')}` : '';
+  const Lw = o ? liniePoZmianach(o) : [];
+  const opis = o ? `${plPelna(Lw[0].data)}, ${Lw.map(w => `${L.iloscTxt(w.ilosc)} × ${w.nazwa}`).join(', ')}` : '';
   $('cInfo').textContent = o ? `Ostatni wpis z tego telefonu: ${opis}.` : 'Na tym telefonie nie ma wpisu do cofnięcia.';
   $('mCof').textContent = o ? opis : 'brak wpisu do cofnięcia z tego telefonu';
   $('bCofnij').disabled = !o;
@@ -909,7 +1070,7 @@ function cofnij(bezPotwierdzenia) {
   if (!bezPotwierdzenia) { $('cPotwTxt').textContent = potwCofnij(o); $('cPotw').style.display = 'block'; return false; }   // potwierdzenie na ekranie (zamiast okna przeglądarki)
   const widoczne = new Set(wpisy().map(w => w.id));
   const ids = o.linie.map(l => l.id).filter(i => widoczne.has(i));
-  const wKolejce = S.kolejka.findIndex(e => e.id === o.id);
+  const wKolejce = S.kolejka.findIndex(e => e.id === o.id && !e.proba);
   if (wKolejce >= 0) {                                    // jeszcze niewysłany: znika lokalnie
     S.kolejka.splice(wKolejce, 1); S.lokalne = S.lokalne.filter(e => e.id !== o.id);
   } else {                                                // wysłany: zdarzenie wpis_cofniety (PC oznaczy wpis jako usunięty logicznie)
@@ -940,11 +1101,26 @@ let trwa = false, tWys = null, biezaca = null, ponow = false, wymuszone = false,
 async function wyslijKolejke(k) {
   while (S.kolejka.length) {
     const e = S.kolejka[0];
+    e.proba = true; zapisz();           // od tej chwili zdarzenie mogło dotrzeć: zmiany idą osobnym zdarzeniem
+    const tresc = Object.assign({}, e); delete tresc.proba;
     const sciezka = `z_telefonu/${k.dev}/${nazwaPliku(e)}`;
-    const r = await zapytaj(baza(k) + sciezka, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, naglowki(k)), body: JSON.stringify({ message: 'ALKO: ' + e.typ, content: b64(JSON.stringify(e)) }) });
+    const r = await zapytaj(baza(k) + sciezka, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, naglowki(k)), body: JSON.stringify({ message: 'ALKO: ' + e.typ, content: b64(JSON.stringify(tresc)) }) });
     if (!r.ok && r.status !== 422) throw bladHttp(r, k.repo);   // 422 = plik już istnieje (powtórna próba): traktujemy jak wysłany
-    S.kolejka.shift(); zapisz(); odswiezStan();
+    S.kolejka = S.kolejka.filter(x => x.id !== e.id); zapisz(); odswiezStan();
   }
+}
+// C4: telefon zgłasza swoją wersję (plik na urządzenie), tylko gdy się zmieniła
+async function zglosWersje(k) {
+  const znak = `${WERSJA.wersja}|${k.dev}|${k.repo}`;
+  if (S.zgloszona === znak) return;
+  try {
+    const url = baza(k) + `urzadzenia/${k.dev}.json`;
+    const g = await zapytaj(url + '?t=' + Date.now(), { headers: naglowki(k), cache: 'no-store' });
+    const body = { message: 'ALKO: wersja ' + WERSJA.wersja, content: b64(JSON.stringify({ urzadzenie: k.dev, wersja: WERSJA.wersja, data: WERSJA.data, czas: new Date().toISOString() })) };
+    if (g.ok) body.sha = (await g.json()).sha;
+    const r = await zapytaj(url, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, naglowki(k)), body: JSON.stringify(body) });
+    if (r.ok) { S.zgloszona = znak; zapisz(); }
+  } catch (e) { /* spróbujemy przy następnej synchronizacji */ }
 }
 async function pobierzPlik(k, nazwa) {
   const r = await zapytaj(baza(k) + nazwa + '?t=' + Date.now(), { headers: naglowki(k, true), cache: 'no-store' });
@@ -956,12 +1132,13 @@ async function pobierzPlik(k, nazwa) {
 // wymus = true (przycisk Synchronizuj, zapis ustawień): zawsze wysyła i pobiera. wymus = false (start, powrót do aplikacji,
 // zapis, powrót sieci, timer): zawsze wysyła kolejkę, a pobiera stan z komputera najwyżej raz na 60 s.
 function synchronizuj(wymus = true) {
-  if (wymus) wymuszone = true;
+  if (wymus) { wymuszone = true; sprawdzWersje(); }
   if (biezaca) { ponow = true; return biezaca; }
   biezaca = (async () => { let ok; do { ponow = false; const w = wymuszone; wymuszone = false; ok = await cykl(w); } while (ponow); return ok; })().finally(() => { biezaca = null; });
   return biezaca;
 }
 const auto = () => synchronizuj(false);
+const wrocil = () => { sprawdzWersje(); auto(); };
 async function cykl(wymus) {
   const k = S.konfig;
   if (!k.token) { S.blad = 'brak tokenu'; odswiezStan(); return false; }
@@ -969,6 +1146,7 @@ async function cykl(wymus) {
   trwa = true; odswiezStan('trwa');
   try {
     await wyslijKolejke(k);
+    await zglosWersje(k);
     if (!wymus && Date.now() - ostPobranie < ODSTEP_POBRANIA_MS) { S.blad = ''; zapisz(); return true; }
     const sl = await pobierzPlik(k, 'slowniki.json'), sn = await pobierzPlik(k, 'snapshot.json');
     ostPobranie = Date.now();
@@ -992,6 +1170,69 @@ async function cykl(wymus) {
   } finally { trwa = false; odswiezStan(); }
 }
 function planujWysylke() { clearTimeout(tWys); tWys = setTimeout(() => { auto(); }, 1500); }
+
+// ====== wersja aplikacji i aktualizacja (ALKO-T4) ======
+let rejestracja = null, chceAktywacji = false;
+const V = { stan: 'sprawdzanie', nowa: 0 };
+const dataKrotka = d => `${d.slice(8, 10)}.${d.slice(5, 7)}`;
+function rysujWersje() {
+  const t = `Wersja ${WERSJA.wersja} z ${dataKrotka(WERSJA.data)}`;
+  $('wersjaLinia').textContent = V.stan === 'aktualna' ? t + ', aktualna' : V.stan === 'brak' ? `Wersja ${WERSJA.wersja}, nie sprawdzono (brak sieci)` : t;
+  $('nowaWersja').classList.toggle('on', V.stan === 'nowsza');
+  $('nowaTxt').textContent = V.stan === 'nowsza' ? `Jest nowa wersja ${V.nowa}` : '';
+}
+async function sprawdzWersje() {             // z pominięciem pamięci podręcznej; service worker tego nie przechwytuje
+  try {
+    if (navigator.onLine === false) throw new Error('offline');
+    const r = await fetch('wersja.js?sprawdz=' + Date.now(), { cache: 'no-store' });
+    const m = r.ok && /wersja:\s*(\d+)/.exec(await r.text());
+    if (!m) throw new Error('brak pliku wersji');
+    V.nowa = Number(m[1]);
+    V.stan = V.nowa > WERSJA.wersja ? 'nowsza' : 'aktualna';
+    if (rejestracja) {
+      if (V.stan === 'nowsza') rejestracja.update().catch(() => {});          // pobranie w tle
+      else if (rejestracja.active) rejestracja.active.postMessage({ typ: 'uzupelnij' });
+    }
+  } catch (e) { V.stan = 'brak'; }
+  rysujWersje();
+}
+// niezapisane dane w formularzach: wtedy nigdy nie przeładowujemy
+const wTrakcieWpisu = () => Object.values(W.ilosci).some(q => q > 0) || W.inne.length > 0 || aktywny === 'edycja'
+  || !!$('eNazwa').value.trim() || !!$('iNazwa').value.trim();
+function aktywuj(w) { chceAktywacji = true; w.postMessage({ typ: 'aktywuj' }); }
+const zainstalowany = w => new Promise(res => {
+  const spr = () => { if (w.state !== 'installing') res(w.state !== 'redundant'); };
+  w.addEventListener('statechange', spr); spr();
+});
+async function odswiez() {
+  if (wTrakcieWpisu()) { toast('Najpierw zapisz albo wyczyść to, co wpisujesz.'); return false; }
+  const zle = () => { toast('Nie udało się pobrać nowej wersji. Aplikacja działa dalej, spróbuj za kilka minut.'); return false; };
+  if (!rejestracja) { location.reload(); return true; }
+  try {
+    await rejestracja.update();
+    const w = rejestracja.installing;
+    if (w && !(await zainstalowany(w))) return zle();
+  } catch (e) { return zle(); }
+  if (rejestracja.waiting) aktywuj(rejestracja.waiting); else location.reload();
+  return true;
+}
+function rejestrujSW() {
+  if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!chceAktywacji || wTrakcieWpisu()) return;                           // przeładowanie tylko na naszą prośbę, raz
+    chceAktywacji = false;
+    const ost = Number(sessionStorage.getItem('alko-przeladowanie') || 0);
+    if (Date.now() - ost < 15000) return;                                    // zabezpieczenie przed pętlą
+    sessionStorage.setItem('alko-przeladowanie', String(Date.now()));
+    location.reload();
+  });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => {
+    rejestracja = r;
+    // pobrana wcześniej i czekająca wersja uruchamia się przy starcie (zanim cokolwiek zostanie wpisane)
+    if (r.waiting && navigator.serviceWorker.controller && !wTrakcieWpisu()) aktywuj(r.waiting);
+    else sprawdzWersje();
+  }).catch(() => {});
+}
 
 // ====== stan synchronizacji: szczegóły w WIĘCEJ, na pozostałych ekranach mały pasek tylko gdy coś wymaga uwagi ======
 const hhmm = s => { const d = new Date(s); return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
@@ -1052,7 +1293,7 @@ function odswiezWidoki() { rysujNapoje(); rysujKontekst(false); rysujWydarzenie(
 // ====== interfejs ======
 let tT = null;
 function toast(t) { const el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(tT); tT = setTimeout(() => { el.style.display = 'none'; }, 3200); }
-const PODEKRANY = { wyd: 'wiecej', cof: 'wiecej', ust: 'wiecej' };
+const PODEKRANY = { wyd: 'wiecej', cof: 'wiecej', ust: 'wiecej', edycja: 'kal' };
 function ekran(nazwa, bezPrzewijania) {
   aktywny = nazwa;
   document.body.dataset.ekran = nazwa;
@@ -1069,6 +1310,17 @@ document.querySelectorAll('[data-do]').forEach(b => b.onclick = () => ekran(b.da
 $('uwaga').onclick = () => ekran('wiecej');
 $('bSync').onclick = () => synchronizuj();
 $('bZapisz').onclick = zapiszWpis;
+$('bOdswiez').onclick = odswiez;
+$('bEdytZapisz').onclick = zapiszEdycje;
+$('bEdytAnuluj').onclick = () => wrocDoKalendarza(ED ? ED.o.data : dzis());
+$('bEdytUsun').onclick = pytajOUsuniecie;
+$('bUsunTak').onclick = usunWpisTelefonu;
+$('bUsunNie').onclick = () => { $('dPotw').style.display = 'none'; };
+$('dData').onchange = () => { if (!ED || !$('dData').value) return; ED.data = $('dData').value; autoKontekst(); rysujEdycje(); };
+$('dNapoj').onchange = () => { ED.napoj = $('dNapoj').value; sumaEdycji(); };
+$('dIlosc').oninput = sumaEdycji;
+$('dMinus').onclick = () => { $('dIlosc').value = Math.max(0, (parseFloat($('dIlosc').value) || 0) - 1); sumaEdycji(); };
+$('dPlus').onclick = () => { $('dIlosc').value = (parseFloat($('dIlosc').value) || 0) + 1; sumaEdycji(); };
 $('bWyd').onclick = dodajWydarzenie;
 $('bOstatnio').onclick = jakOstatnio;
 $('bCofnij').onclick = () => cofnij(false);
@@ -1099,15 +1351,16 @@ function start() {
   $('wData').value = dzis();
   const m = L.miesiacOd(dzis()); ustawMiesiac(m.rok, m.mies, dzis());
   $('uToken').value = S.konfig.token; $('uRepo').value = S.konfig.repo; $('uDev').value = S.konfig.dev;
-  $('uWersja').textContent = `Wersja aplikacji ${WERSJA_APLIKACJI}, schemat danych ${SCHEMAT}. Dane i token zostają tylko w tym telefonie.`;
+  $('uWersja').textContent = `Wersja aplikacji ${WERSJA.wersja} z ${plDzien(WERSJA.data)}, schemat danych ${SCHEMAT}. Dane i token zostają tylko w tym telefonie.`;
   rysujPory(); rysujNapoje(); rysujKontekst(true); rysujWydarzenie(); rysujCofanie(); przelicz(); odswiezStan();
   if (!S.konfig.token) ekran('ust');
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
-  window.addEventListener('online', () => auto());
-  window.addEventListener('offline', () => { S.blad = 'offline'; odswiezStan('offline'); });
+  rysujWersje(); sprawdzWersje(); rejestrujSW();
+  window.addEventListener('online', () => wrocil());
+  window.addEventListener('offline', () => { S.blad = 'offline'; odswiezStan('offline'); V.stan = 'brak'; rysujWersje(); });
   window.addEventListener('resize', () => { if (aktywny === 'kal') dopasujPaski(); });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) auto(); });
-  setInterval(() => auto(), 120000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) wrocil(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) wrocil(); });
+  setInterval(() => wrocil(), 120000);
   if (S.konfig.token && !/[?&]bezsync=1/.test(location.search)) auto();
   document.documentElement.dataset.gotowe = '1';
 }
@@ -1118,7 +1371,7 @@ window.ALKO = {
   synchronizuj, auto, cofnij: () => cofnij(true), kolejka: () => S.kolejka.slice(), stan: () => stanTekst(), uwaga: () => uwagaTekst(), pamiec: () => S,
   ustawDzis: d => { dzisTest = d || null; },
   ustawDane: (slowniki, snapshot) => { S.slowniki = slowniki; S.snapshot = snapshot; zapisz(); odswiezWidoki(); },
-  ekran, otworzWpis, otworzMiesiac: (r, mm, wyb) => { ustawMiesiac(r, mm, wyb); if (aktywny === 'kal') rysujKalendarz(); },
+  ekran, otworzWpis, otworzEdycje, zapiszEdycje, usunWpisTelefonu, pytajOUsuniecie, sprawdzWersje, odswiez, wersja: () => Object.assign({}, V), otworzMiesiac: (r, mm, wyb) => { ustawMiesiac(r, mm, wyb); if (aktywny === 'kal') rysujKalendarz(); },
   wybierzDzien: d => { K.wyb = d; rysujKalendarz(); },
   ustawOkres: (rodzaj, kotwica) => { ST.rodzaj = rodzaj; ST.kotwica = kotwica || null; if (aktywny === 'stat') rysujStatystyki(); },
   zapiszWpis: (o) => { W.pora = o.pora || 'wieczór'; $('wData').value = o.data || dzis(); W.kontekst = o.kontekst === undefined ? null : o.kontekst; rysujKontekst(false); W.ilosci = o.ilosci || {}; W.inne = o.inne || []; return zapiszWpis(); },
